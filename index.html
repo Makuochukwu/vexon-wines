@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Vexon Wines — Premium Wines &amp; Spirits</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+            --bg: #faf7f5;
+            --card: #fff;
+            --ink: #17100f;
+            --mu: #6f6461;
+            --ln: #e8e0dc;
+            --red: #c8102e;
+            --red2: #8e0b20;
+            --blk: #0d0809;
+            --gold: #d9b46a;
+            --st: radial-gradient(ellipse at 50% 85%, #7a1427 0, #2a0b12 60%, #120709 100%)
+        }
+
+        @media(prefers-color-scheme:dark) {
+            :root:not([data-theme=light]) {
+                --bg: #faf7f5
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 110px
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 15px/1.55 Inter, system-ui, sans-serif
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            margin: 0;
+            font-weight: 700;
+            line-height: 1.05
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer
+        }
+
+        img {
+            max-width: 100%
+        }
+
+        .wrap {
+            padding: 0 5vw
+        }
+
+        .top {
+            background: var(--red);
+            color: #fff;
+            font-size: 12px;
+            text-align: center;
+            padding: 7px 10px
+        }
+
+        header {
+            position: sticky;
+            top: env(safe-area-inset-top, 0px);
+            z-index: 30;
+            background: var(--blk);
+            color: #fff
+        }
+
+        .hr {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            padding: 14px 5vw
+        }
+
+        .logo {
+            font: 700 28px 'Cormorant Garamond', serif;
+            letter-spacing: .16em
+        }
+
+        .logo b {
+            color: var(--red)
+        }
+
+        .logo small {
+            font: 500 10px Inter;
+            letter-spacing: .4em;
+            color: var(--gold);
+            display: block;
+            margin-top: -4px
+        }
+
+        .srch {
+            flex: 1;
+            max-width: 520px;
+            position: relative
+        }
+
+        .srch input {
+            width: 100%;
+            padding: 11px 16px;
+            border-radius: 99px;
+            border: 0;
+            background: #fff1;
+            color: #fff;
+            font: inherit;
+            border: 1px solid #fff3
+        }
+
+        .srch input::placeholder {
+            color: #bbb
+        }
+
+        .ic {
+            display: flex;
+            gap: 12px;
+            margin-left: auto;
+            align-items: center;
+            font-size: 13px
+        }
+
+        .ic select {
+            background: #fff1;
+            color: #fff;
+            border: 1px solid #fff3;
+            border-radius: 6px;
+            padding: 7px
+        }
+
+        .ic option {
+            color: #000
+        }
+
+        .cb {
+            background: var(--red);
+            color: #fff;
+            border: 0;
+            border-radius: 6px;
+            padding: 9px 14px;
+            font-weight: 600
+        }
+
+        nav {
+            display: flex;
+            gap: 26px;
+            padding: 0 5vw;
+            border-top: 1px solid #fff2;
+            font-size: 13px;
+            overflow-x: auto;
+            white-space: nowrap
+        }
+
+        nav a {
+            padding: 11px 0;
+            color: #d8cfcc;
+            border-bottom: 2px solid transparent
+        }
+
+        nav a:hover {
+            color: #fff;
+            border-color: var(--red)
+        }
+
+        .hero {
+            background: radial-gradient(900px 500px at 75% 40%, #5c0d1d, #0d0809 70%);
+            color: #fff;
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 36px;
+            align-items: center;
+            padding: 56px 5vw 42px;
+            overflow: hidden
+        }
+
+        .eb {
+            color: var(--gold);
+            font-size: 12px;
+            letter-spacing: .28em;
+            text-transform: uppercase;
+            font-weight: 600
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 6vw, 84px);
+            margin: 14px 0
+        }
+
+        .hero p {
+            color: #cfc4c1;
+            max-width: 46ch
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--red);
+            color: #fff;
+            border: 0;
+            border-radius: 6px;
+            padding: 13px 24px;
+            font-weight: 600;
+            margin: 14px 10px 0 0;
+            text-align: center;
+            transition: .2s
+        }
+
+        .btn:hover {
+            background: var(--red2)
+        }
+
+        .btn.o {
+            background: none;
+            border: 1px solid var(--gold);
+            color: var(--gold)
+        }
+
+        .btn.o:hover {
+            background: rgba(217, 180, 106, 0.15)
+        }
+
+        .line {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            align-items: center;
+            justify-content: center;
+            padding: 10px
+        }
+
+        .line img {
+            width: 100%;
+            max-height: 280px;
+            object-fit: contain;
+            background: var(--st);
+            border-radius: 14px;
+            border: 1px solid rgba(217, 180, 106, 0.25);
+            box-shadow: 0 12px 24px #000a;
+            padding: 12px;
+            transition: transform .25s ease
+        }
+
+        .line img:hover {
+            transform: scale(1.03)
+        }
+
+        .trust {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            background: #fff;
+            border-bottom: 1px solid var(--ln)
+        }
+
+        .trust div {
+            padding: 18px;
+            text-align: center;
+            font-size: 12.5px;
+            color: var(--mu);
+            border-right: 1px solid var(--ln)
+        }
+
+        .trust b {
+            display: block;
+            color: var(--ink);
+            font-size: 14px
+        }
+
+        section {
+            padding: 60px 5vw
+        }
+
+        h2 {
+            font-size: clamp(30px, 4vw, 44px)
+        }
+
+        .sub {
+            color: var(--mu);
+            margin: 6px 0 24px
+        }
+
+        .cats {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 12px
+        }
+
+        .cat {
+            background: var(--st);
+            color: #fff;
+            border-radius: 10px;
+            padding: 12px 10px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 13px;
+            border: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: .2s
+        }
+
+        .cat img {
+            width: 100%;
+            height: 96px;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 6px 8px #000a
+        }
+
+        .cat:hover,
+        .cat.on {
+            outline: 2px solid var(--red);
+            transform: translateY(-2px)
+        }
+
+        .tb {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 20px
+        }
+
+        .pill {
+            background: #fff;
+            border: 1px solid var(--ln);
+            border-radius: 99px;
+            padding: 7px 16px;
+            font-size: 13px;
+            cursor: pointer
+        }
+
+        .pill.on {
+            background: var(--ink);
+            color: #fff;
+            border-color: var(--ink)
+        }
+
+        .tb select {
+            margin-left: auto;
+            border: 1px solid var(--ln);
+            border-radius: 6px;
+            padding: 8px;
+            background: #fff
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 18px
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--ln);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: .2s
+        }
+
+        .card:hover {
+            box-shadow: 0 14px 34px #0002;
+            transform: translateY(-3px)
+        }
+
+        .stage {
+            background: var(--st);
+            height: 240px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            position: relative;
+            cursor: pointer;
+            overflow: hidden
+        }
+
+        .stage img {
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 10px 14px #0008
+        }
+
+        .bd {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--red);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 99px;
+            z-index: 2
+        }
+
+        .info {
+            padding: 14px 16px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            flex: 1
+        }
+
+        .info h3 {
+            font-size: 20px;
+            line-height: 1.25
+        }
+
+        .mt {
+            font-size: 12.5px;
+            color: var(--mu)
+        }
+
+        .pr {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 10px
+        }
+
+        .pr b {
+            font-size: 18px
+        }
+
+        .pr small {
+            color: var(--mu)
+        }
+
+        .add {
+            background: var(--ink);
+            color: #fff;
+            border: 0;
+            border-radius: 6px;
+            padding: 10px;
+            margin-top: 10px;
+            font-weight: 600;
+            width: 100%
+        }
+
+        .add:hover {
+            background: var(--red)
+        }
+
+        .story {
+            background: var(--blk);
+            color: #fff;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center
+        }
+
+        .story p {
+            color: #cfc4c1
+        }
+
+        .story em {
+            font: italic 600 24px 'Cormorant Garamond', serif;
+            color: var(--gold);
+            display: block;
+            margin: 14px 0
+        }
+
+        .st3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 24px
+        }
+
+        .st3 div {
+            border: 1px solid #fff2;
+            border-radius: 10px;
+            padding: 16px
+        }
+
+        .st3 b {
+            font: 700 34px 'Cormorant Garamond', serif;
+            color: var(--red);
+            display: block
+        }
+
+        .trade {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background: #fff;
+            border-block: 1px solid var(--ln)
+        }
+
+        form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px
+        }
+
+        form .w {
+            grid-column: 1/-1
+        }
+
+        input,
+        textarea,
+        form select {
+            width: 100%;
+            border: 1px solid var(--ln);
+            border-radius: 8px;
+            padding: 11px;
+            font: inherit;
+            background: var(--bg)
+        }
+
+        details {
+            background: #fff;
+            border: 1px solid var(--ln);
+            border-radius: 10px;
+            padding: 14px 18px;
+            margin-bottom: 10px
+        }
+
+        summary {
+            font-weight: 600;
+            cursor: pointer
+        }
+
+        details p {
+            color: var(--mu);
+            margin: 8px 0 0
+        }
+
+        footer {
+            background: var(--blk);
+            color: #bdb2af;
+            padding: 44px 5vw 30px;
+            font-size: 13px
+        }
+
+        .fg {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 30px
+        }
+
+        footer h4 {
+            color: #fff;
+            margin: 0 0 10px
+        }
+
+        footer a {
+            display: block;
+            margin: 6px 0
+        }
+
+        .fb {
+            border-top: 1px solid #fff2;
+            margin-top: 28px;
+            padding-top: 16px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px
+        }
+
+        .ov {
+            position: fixed;
+            inset: 0;
+            background: #000b;
+            z-index: 50;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px
+        }
+
+        .ov.on {
+            display: flex
+        }
+
+        .md {
+            background: #fff;
+            border-radius: 14px;
+            max-width: 820px;
+            width: 100%;
+            max-height: 92vh;
+            overflow: auto;
+            display: grid;
+            grid-template-columns: .85fr 1.15fr;
+            position: relative
+        }
+
+        .md .stage {
+            height: 100%;
+            min-height: 340px;
+            cursor: default
+        }
+
+        .md .bx {
+            padding: 26px
+        }
+
+        .x {
+            position: absolute;
+            right: 12px;
+            top: 8px;
+            background: #fff;
+            border: 0;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            font-size: 20px;
+            z-index: 3;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px #0002
+        }
+
+        .opt {
+            display: flex;
+            gap: 8px;
+            margin: 12px 0
+        }
+
+        .opt button {
+            flex: 1;
+            border: 1px solid var(--ln);
+            background: #fff;
+            border-radius: 8px;
+            padding: 10px;
+            text-align: left;
+            cursor: pointer
+        }
+
+        .opt button.on {
+            border-color: var(--red);
+            background: #fff4f5
+        }
+
+        #dr {
+            position: fixed;
+            top: 0;
+            right: -440px;
+            width: min(420px, 100%);
+            height: 100%;
+            background: #fff;
+            z-index: 60;
+            transition: right .3s;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            padding-top: calc(20px + env(safe-area-inset-top, 0px));
+            box-shadow: -10px 0 40px #0004
+        }
+
+        #dr.on {
+            right: 0
+        }
+
+        .ln {
+            display: flex;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--ln);
+            font-size: 14px;
+            align-items: center
+        }
+
+        .ln img {
+            width: 54px;
+            height: 64px;
+            object-fit: contain;
+            background: var(--st);
+            border-radius: 6px;
+            padding: 3px
+        }
+
+        .ln div {
+            flex: 1
+        }
+
+        .bar {
+            height: 8px;
+            background: var(--ln);
+            border-radius: 99px;
+            overflow: hidden;
+            margin: 6px 0 14px
+        }
+
+        .bar i {
+            display: block;
+            height: 100%;
+            background: var(--red);
+            transition: .3s
+        }
+
+        #t {
+            position: fixed;
+            bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--ink);
+            color: #fff;
+            padding: 11px 20px;
+            border-radius: 8px;
+            font-size: 13px;
+            z-index: 99;
+            display: none
+        }
+
+        .tiny-note {
+            font-size: 11.5px;
+            color: var(--mu);
+            line-height: 1.45;
+            margin-top: 8px
+        }
+
+        .call-box {
+            background: #150b0d;
+            border: 1px solid var(--gold);
+            border-radius: 12px;
+            padding: 18px;
+            text-align: center;
+            color: #fff;
+            margin-top: 14px
+        }
+
+        .call-box b {
+            color: var(--gold);
+            font-size: 22px;
+            display: block;
+            margin: 6px 0 8px
+        }
+
+        .btn-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 12px
+        }
+
+        @media(max-width:860px) {
+
+            .hero,
+            .story,
+            .trade,
+            .md {
+                grid-template-columns: 1fr
+            }
+
+            .cats {
+                grid-template-columns: repeat(3, 1fr)
+            }
+
+            .trust {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .fg {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .srch {
+                display: none
+            }
+
+            .hr {
+                gap: 10px
+            }
+
+            .line {
+                grid-template-columns: 1fr 1fr;
+                padding: 0
+            }
+
+            .ic {
+                margin-left: auto
+            }
+
+            .btn-group {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top">Direct orders open · Call or text <strong>+44 7534 297882</strong> to place an order</div>
+
+    <header>
+        <div class="hr"><a class="logo" href="#">VEX<b>O</b>N<small>WINES</small></a>
+            <div class="srch"><input id="q" placeholder="Search wines, juices, spirits…"
+                    oninput="S.q=this.value;render();location.hash='#shop'"></div>
+            <div class="ic">
+                <select id="cur" onchange="S.cur=this.value;render()">
+                    <option value="GBP">GBP (£)</option>
+                    <option value="USD">USD ($)</option>
+                    <option value="EUR">EUR (€)</option>
+                    <option value="NGN">NGN (₦)</option>
+                </select>
+                <button class="cb" onclick="dr.classList.add('on')">Basket (<span id="n">0</span>)</button>
+            </div>
+        </div>
+        <nav><a href="#shop" onclick="cat('All')">All drinks</a><a href="#shop" onclick="cat('Red')">Red</a><a
+                href="#shop" onclick="cat('Rosé')">Rosé</a><a href="#shop" onclick="cat('Sparkling')">Sparkling</a><a
+                href="#shop" onclick="cat('Spirits')">Spirits</a><a href="#shop" onclick="cat('Non-alcoholic')">Juice
+                (0% Alc)</a><a href="#trade">Trade &amp; events</a><a href="#story">Our story</a><a href="#faq">Help</a>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <div>
+            <div class="eb">Est. 2014 · Vexon Energy Ltd</div>
+            <h1>Where heritage meets bold taste.</h1>
+            <p>Premium wines, sparkling fruit drinks, and fine spirits crafted with history. Order a single bottle, a
+                mixed case, or a full event supply delivered anywhere in the world.</p>
+            <a class="btn" href="#shop">Shop all drinks</a>
+            <a class="btn o" href="#trade">Order for events &amp; trade</a>
+        </div>
+        <div class="line" id="hl"></div>
+    </div>
+
+    <div class="trust">
+        <div><b>Worldwide delivery</b>Tracked &amp; insured</div>
+        <div><b>Direct phone &amp; text</b>Call +44 7534 297882</div>
+        <div><b>Age verified</b>18+ at order &amp; delivery</div>
+        <div><b>Cases &amp; pre-orders</b>Reserve stock in advance</div>
+    </div>
+
+    <section>
+        <div class="eb" style="color:var(--red)">Browse</div>
+        <h2>Shop by category</h2>
+        <p class="sub">Curated wines, non-alcoholic drinks, and spirits for every occasion.</p>
+        <div class="cats" id="cats"></div>
+    </section>
+
+    <section id="shop" style="padding-top:10px">
+        <h2>The collection</h2>
+        <p class="sub"><span id="cn"></span> products · prices displayed in <span id="curLabel">GBP (£)</span></p>
+        <div class="tb" id="tb"></div>
+        <div class="grid" id="g"></div>
+    </section>
+
+    <section class="story" id="story">
+        <div>
+            <div class="eb">Our story</div>
+            <h2 style="margin-top:10px">Timeless heritage. Premium character.</h2><em>We believe wine should never be
+                ordinary.</em>
+            <p>Exceptional wines inspired by generations of expertise and a passion for bold flavour. For the host, the
+                dreamers, the achievers and for those who appreciate heritage and embrace quality.</p>
+            <div class="st3">
+                <div><b>2014</b>Year founded</div>
+                <div><b>15+</b>Labels in the range</div>
+                <div><b>18+</b>Responsible sales</div>
+            </div>
+        </div>
+        <div style="background:var(--st);border-radius:14px;min-height:380px;height:auto;display:flex;align-items:center;justify-content:center;padding:18px;overflow:hidden"
+            id="sb"></div>
+    </section>
+
+    <section class="trade" id="trade">
+        <div>
+            <div class="eb" style="color:var(--red)">Trade, events &amp; bulk</div>
+            <h2 style="margin-top:8px">Supplying restaurants, bars, hotels &amp; events</h2>
+            <p class="sub">Order by the case, reserve stock for an event, or request a quote for wholesale supply. Call
+                or text to confirm right away.</p>
+            <p style="color:var(--mu); font-weight:600;">☎ +44 7534 297882 &nbsp;·&nbsp; ✉ orders@vexonenergy.com</p>
+        </div>
+        <form
+            onsubmit="event.preventDefault(); const formEl = this; requireAge18(() => { openOrderNotice('Trade & Event Order'); formEl.reset(); });">
+            <input placeholder="Name" required><input type="email" placeholder="Email" required><select>
+                <option>Bulk / case order</option>
+                <option>Reserve for an event</option>
+                <option>Wholesale account</option>
+            </select><input type="date"><input placeholder="Company (optional)"><select>
+                <option>United Kingdom</option>
+                <option>Nigeria</option>
+                <option>United States</option>
+                <option>Other</option>
+            </select><textarea class="w" rows="3" placeholder="Which drinks and how many cases?"></textarea><button
+                class="btn w" style="margin:0">Proceed to order / Call to confirm</button></form>
+    </section>
+
+    <section id="faq">
+        <h2>Help &amp; FAQs</h2>
+        <p class="sub">Fast answers for orders, deliveries, and trade accounts.</p>
+        <details>
+            <summary>How do I place an order right now?</summary>
+            <p>Website checkout features are still being developed as automated online payments roll out later. To place
+                an order now, please <strong>call or text +44 7534 297882</strong>.</p>
+        </details>
+        <details>
+            <summary>Where do you deliver?</summary>
+            <p>Worldwide where local alcohol laws permit. Delivery cost and estimated transit times are confirmed when
+                placing your order.</p>
+        </details>
+        <details>
+            <summary>Can I view prices in different currencies?</summary>
+            <p>Yes — use the currency dropdown in the top navigation bar to switch between GBP (£), USD ($), EUR (€),
+                and NGN (₦).</p>
+        </details>
+        <details>
+            <summary>Can I reserve or pre-order a case?</summary>
+            <p>Yes — select your bottles or use the trade &amp; events form to request custom case pricing and event
+                reservations.</p>
+        </details>
+    </section>
+
+    <footer>
+        <div class="fg">
+            <div>
+                <div class="logo" style="color:#fff">VEX<b>O</b>N</div>
+                <p>Vexon Energy Ltd trading as Vexon Wines. Premium wines, juices &amp; spirits crafted with history.
+                </p>
+            </div>
+            <div>
+                <h4>Shop</h4><a href="#shop" onclick="cat('Red')">Red Wines</a><a href="#shop"
+                    onclick="cat('Sparkling')">Sparkling &amp; Sangria</a><a href="#shop" onclick="cat('Spirits')">Vodka
+                    &amp; Spirits</a><a href="#shop" onclick="cat('Non-alcoholic')">Non-alcoholic Juice</a>
+            </div>
+            <div>
+                <h4>Company</h4><a href="#story">Our story</a><a href="#trade">Trade &amp; Bulk</a><a
+                    href="#faq">FAQs</a>
+            </div>
+            <div>
+                <h4>Contact</h4><a>+44 7534 297882</a><a>orders@vexonenergy.com</a>
+            </div>
+        </div>
+        <div class="fb"><span>© 2026 Vexon Energy Ltd · Vexon Wines</span><span>Please drink responsibly. Over 18s
+                only.</span></div>
+    </footer>
+
+    <div class="ov" id="ov" onclick="if(event.target==this)ov.classList.remove('on')">
+        <div class="md" id="md"></div>
+    </div>
+
+    <aside id="dr">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+            <h3 style="font-size:28px">Your basket</h3>
+            <button class="x" style="position:static" onclick="dr.classList.remove('on')">×</button>
+        </div>
+        <small id="fp" style="margin-top:10px"></small>
+        <div class="bar"><i id="bi"></i></div>
+        <div id="L" style="flex:1;overflow:auto"></div>
+        <div class="ln" style="font-weight:700;font-size:17px">
+            <div>Total</div>
+            <span id="T">£0.00</span>
+        </div>
+        <select id="cn2" style="padding:10px;border:1px solid var(--ln);border-radius:8px">
+            <option>Deliver to: United Kingdom</option>
+            <option>Nigeria</option>
+            <option>United States</option>
+            <option>Other country</option>
+        </select>
+        <button class="btn" style="margin:12px 0 0;width:100%"
+            onclick="requireAge18(() => openOrderNotice('Basket Checkout'))">Place Order — Call or Text</button>
+        <p class="tiny-note">Website development is ongoing while full automated online payment checkout is scheduled
+            for later; to place an order right now, click above to call or text +44 7534 297882.</p>
+    </aside>
+
+    <div id="t"></div>
+
+    <script>
+        const DIR = "vexon_product_photos/";
+        const RATES = { GBP: { s: '£', r: 1 }, USD: { s: '$', r: 1.2999 }, EUR: { s: '€', r: 1.1956 }, NGN: { s: '₦', r: 1764.6 } };
+
+        const P = [
+            { id: 1, n: "Alexander The Great Merlot", c: "Red", gbp: 24, desc: "13% Alc · Varietal dry red wine with ripe dark fruit and a velvety finish.", img: DIR + "alexander-the-great-merlot.jpg", bd: "Heritage" },
+            { id: 2, n: "Alexander The Great Cabernet Sauvignon", c: "Red", gbp: 25, desc: "13% Alc · Full-bodied dry red wine with deep ruby color and structured tannins.", img: DIR + "alexander-the-great-cabernet-sauvignon.jpg", bd: "Reserve" },
+            { id: 3, n: "La Reserva Premium Gamza (2017)", c: "Red", gbp: 26, desc: "13% Alc · Premium sweet red wine with notes of cassis, plum, and spice.", img: DIR + "la-reserva-gamza-premium.png", bd: "Vintage 2017" },
+            { id: 4, n: "Varna Semi Sweet Red Wine", c: "Red", gbp: 18, desc: "11% Alc · Smooth semi-sweet red wine crafted with traditional Bulgarian methods.", img: DIR + "varna-semi-sweet-red.jpg", bd: "Classic" },
+            { id: 5, n: "Friends & Family Red Sweet Wine", c: "Red", gbp: 19, desc: "Smooth and full-bodied red sweet wine perfect for sharing and dinner gatherings.", img: DIR + "Redsweetwine.png", bd: "Popular" },
+            { id: 6, n: "Friends & Family Rose Sweet Wine", c: "Rosé", gbp: 19, desc: "Fruity and refreshing rosé sweet wine with delicate floral aromas.", img: DIR + "Rosesweetwine.png", bd: "Refresh" },
+            { id: 7, n: "Friends & Family White Sweet Wine", c: "White", gbp: 19, desc: "Crisp and approachable sweet white wine with balanced citrus undertones.", img: DIR + "Whitesweetwine.png", bd: "Bestseller" },
+            { id: 8, n: "Varna Semi Sweet Rosé Wine", c: "Rosé", gbp: 18, desc: "11% Alc · Elegant semi-sweet rosé wine with crisp strawberry finish.", img: DIR + "varna-semi-sweet-ros.jpg", bd: "Classic" },
+            { id: 9, n: "Velito Sparkling Rosé Fruit Wine", c: "Sparkling", gbp: 22, desc: "9.5% Alc · Fine sparkling fruit wine with bright forest berry aromas.", img: DIR + "velito-sparkling-ros-fruit-wine.jpg", bd: "Sparkling" },
+            { id: 10, n: "Velito Sparkling Red Fruit Wine", c: "Sparkling", gbp: 22, desc: "9.5% Alc · Crisp and lively red sparkling fruit wine for celebrations.", img: DIR + "velito-sparkling-red-fruit-wine.jpg", bd: "Sparkling" },
+            { id: 11, n: "Moratto Frizzsecco Sparkling White", c: "Sparkling", gbp: 23, desc: "11% Alc · Crisp white sparkling wine with green apple and brioche notes.", img: DIR + "moratto.jpg", bd: "Premium" },
+            { id: 12, n: "Friends & Family Sangria (1L)", c: "Sparkling", gbp: 16, desc: "9% Alc · 1L vibrant red fruit drink with refreshing citrus blend.", img: DIR + "Sangria.png", bd: "1 Litre" },
+            { id: 13, n: "Eternia Sparkling Red Grape Juice (Bottle)", c: "Non-alcoholic", gbp: 12, desc: "0% Alc · 100% natural grapes, rich non-alcoholic sparkling red grape juice.", img: DIR + "eternia-sparkling-red-grape-juice-non-alcoholic.jpg", bd: "0% Alcohol" },
+            { id: 14, n: "Eternia Red Grape Juice (Can)", c: "Non-alcoholic", gbp: 8, desc: "0% Alc · Chilled single-serve can of 100% natural red grape juice.", img: DIR + "eternia-red-grape-juice-can-non-alcoholic.jpg", bd: "Can · 0% Alc" },
+            { id: 15, n: "Polar Night Vodka", c: "Spirits", gbp: 29, desc: "40% Alc · Pure grain and spring water vodka, 5x distilled and charcoal filtered.", img: DIR + "polar-night-vodka.jpg", bd: "40% ABV" },
+            { id: 16, n: "Xtaz Ultra-Premium Vodka", c: "Spirits", gbp: 32, desc: "40% Alc · Exceptionally smooth vodka, 7x distilled and 7x charcoal filtered.", img: DIR + "xtaz-extra-premium-vodka.jpg", bd: "7x Distilled" },
+            { id: 17, n: "Xtaz Vodka Premium", c: "Spirits", gbp: 28, desc: "38% Alc · 1.0L · Made from high-quality grain alcohol and demineralised water softened repeatedly for great flavor, with mountain honey added during bottling for extra softness and a unique taste.", img: DIR + "xtaz_vodka.png", bd: "Mountain Honey" },
+            { id: 18, n: "Xtaz Gin", c: "Spirits", gbp: 28, desc: "38% Alc · 1.0L · Sophisticated beverage crafted with classical technology, fresh clean juniper, and a true character made for modern gin connoisseurs.", img: DIR + "xtaz_gin.png", bd: "Juniper Classic" }
+        ];
+
+        let S = { cat: "All", sort: "feat", q: "", cur: "GBP", cart: [], ageVerified: false };
+
+        function imgTag(src, alt, style = "") {
+            return `<img src="${src}" alt="${alt}" style="${style}" onerror="this.style.display='none';">`;
+        }
+
+        function fmt(gbp) {
+            const c = RATES[S.cur] || RATES.GBP;
+            const v = gbp * c.r;
+            return S.cur === 'NGN'
+                ? `${c.s}${Math.round(v).toLocaleString()}`
+                : `${c.s}${v.toFixed(2)}`;
+        }
+
+        function cat(categoryName) {
+            S.cat = categoryName;
+            document.querySelectorAll('.pill').forEach(el => {
+                el.classList.toggle('on', el.textContent.includes(categoryName));
+            });
+            render();
+        }
+
+        function render() {
+            document.getElementById('curLabel').textContent = `${S.cur} (${RATES[S.cur].s})`;
+
+            document.getElementById('hl').innerHTML = `
+    ${imgTag("f&f edit.png", "Friends & Family Collection")}
+    ${imgTag("vexon.png", "Vexon Heritage Collection")}
+  `;
+
+            document.getElementById('sb').innerHTML = imgTag(
+                "vexon.png",
+                "Vexon cellar & heritage",
+                "width:100%; height:100%; max-height:360px; object-fit:contain; border-radius:10px;"
+            );
+
+            const catsList = [
+                { name: "All", img: DIR + "alexander-the-great-merlot.jpg" },
+                { name: "Red", img: DIR + "alexander-the-great-cabernet-sauvignon.jpg" },
+                { name: "Rosé", img: DIR + "Rosesweetwine.png" },
+                { name: "Sparkling", img: DIR + "moratto.jpg" },
+                { name: "Spirits", img: DIR + "xtaz_vodka.png" },
+                { name: "Non-alcoholic", img: DIR + "eternia-sparkling-red-grape-juice-non-alcoholic.jpg" }
+            ];
+            document.getElementById('cats').innerHTML = catsList.map(c => `
+    <button class="cat ${S.cat === c.name ? 'on' : ''}" onclick="cat('${c.name}')">
+      ${imgTag(c.img, c.name)}
+      <span>${c.name}</span>
+    </button>
+  `).join('');
+
+            const navCats = ["All", "Red", "Rosé", "White", "Sparkling", "Spirits", "Non-alcoholic"];
+            document.getElementById('tb').innerHTML = navCats.map(c => `
+    <button class="pill ${S.cat === c ? 'on' : ''}" onclick="cat('${c}')">${c}</button>
+  `).join('') + `
+    <select onchange="S.sort=this.value;render()">
+      <option value="feat">Featured</option>
+      <option value="asc">Price: Low to High</option>
+      <option value="desc">Price: High to Low</option>
+    </select>
+  `;
+
+            let list = P.filter(p => {
+                const okC = S.cat === 'All' || p.c === S.cat || (S.cat === 'White' && p.n.includes('White'));
+                const okQ = !S.q || p.n.toLowerCase().includes(S.q.toLowerCase()) || p.desc.toLowerCase().includes(S.q.toLowerCase());
+                return okC && okQ;
+            });
+
+            if (S.sort === 'asc') list.sort((a, b) => a.gbp - b.gbp);
+            if (S.sort === 'desc') list.sort((a, b) => b.gbp - a.gbp);
+
+            document.getElementById('cn').textContent = list.length;
+            document.getElementById('g').innerHTML = list.map(p => `
+    <article class="card">
+      <div class="stage" onclick="openModal(${p.id})">
+        <span class="bd">${p.bd}</span>
+        ${imgTag(p.img, p.n)}
+      </div>
+      <div class="info">
+        <div class="mt">${p.c}</div>
+        <h3>${p.n}</h3>
+        <p class="mt">${p.desc}</p>
+        <div class="pr">
+          <div>
+            <b>${fmt(p.gbp)}</b>
+            <small style="display:block; font-size:11px;">${S.cur}</small>
+          </div>
+          <button class="add" style="width:auto; padding:8px 14px;" onclick="addCart(${p.id})">Add</button>
+        </div>
+      </div>
+    </article>
+  `).join('');
+
+            renderCart();
+        }
+
+        function addCart(id) {
+            const row = S.cart.find(i => i.id === id);
+            if (row) row.qty += 1;
+            else S.cart.push({ id, qty: 1, type: 'single' });
+            renderCart();
+            dr.classList.add('on');
+        }
+
+        function changeQty(id, delta) {
+            const idx = S.cart.findIndex(i => i.id === id);
+            if (idx === -1) return;
+            S.cart[idx].qty += delta;
+            if (S.cart[idx].qty <= 0) S.cart.splice(idx, 1);
+            renderCart();
+        }
+
+        function renderCart() {
+            const totalQty = S.cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('n').textContent = totalQty;
+
+            let totalGBP = 0;
+            const listContainer = document.getElementById('L');
+
+            if (!S.cart.length) {
+                listContainer.innerHTML = `<p style="color:var(--mu); padding:20px 0; text-align:center;">Your basket is empty.<br>Add items or call/text +44 7534 297882 to order.</p>`;
+                document.getElementById('T').textContent = fmt(0);
+                document.getElementById('fp').textContent = 'Free delivery threshold: ' + fmt(150);
+                document.getElementById('bi').style.width = '0%';
+                return;
+            }
+
+            listContainer.innerHTML = S.cart.map(item => {
+                const p = P.find(prod => prod.id === item.id);
+                if (!p) return '';
+                const itemPrice = item.type === 'case' ? p.gbp * 6 * 0.95 : p.gbp;
+                totalGBP += itemPrice * item.qty;
+                return `
+      <div class="ln">
+        ${imgTag(p.img, p.n)}
+        <div>
+          <div style="font-weight:600;">${p.n}</div>
+          <small style="color:var(--mu);">${item.type === 'case' ? 'Case of 6 (5% off)' : 'Single Bottle'} · ${fmt(itemPrice)} each</small>
+          <div style="display:flex; gap:6px; align-items:center; margin-top:4px;">
+            <button onclick="changeQty(${p.id}, -1)" style="padding:2px 8px;">-</button>
+            <span>${item.qty}</span>
+            <button onclick="changeQty(${p.id}, 1)" style="padding:2px 8px;">+</button>
+          </div>
+        </div>
+        <div style="font-weight:700;">${fmt(itemPrice * item.qty)}</div>
+      </div>
+    `;
+            }).join('');
+
+            document.getElementById('T').textContent = fmt(totalGBP);
+            const pct = Math.min(100, (totalGBP / 150) * 100);
+            document.getElementById('bi').style.width = pct + '%';
+            document.getElementById('fp').textContent = totalGBP >= 150
+                ? 'You qualify for FREE worldwide delivery!'
+                : `Add ${fmt(150 - totalGBP)} more for FREE delivery`;
+        }
+
+        function openModal(id) {
+            const p = P.find(item => item.id === id);
+            if (!p) return;
+            document.getElementById('md').innerHTML = `
+    <button class="x" onclick="ov.classList.remove('on')">×</button>
+    <div class="stage">
+      ${imgTag(p.img, p.n)}
+    </div>
+    <div class="bx">
+      <div class="eb" style="color:var(--red);">${p.c}</div>
+      <h2 style="margin:6px 0 10px;">${p.n}</h2>
+      <b style="font-size:24px; color:var(--ink); display:block; margin-bottom:10px;">${fmt(p.gbp)}</b>
+      <p style="color:var(--mu); margin-bottom:14px;">${p.desc}</p>
+
+      <div class="opt">
+        <button id="optSingle" class="on" onclick="setModalOpt('single')">
+          <strong>Single Bottle</strong><br><small>${fmt(p.gbp)}</small>
+        </button>
+        <button id="optCase" onclick="setModalOpt('case')">
+          <strong>Case of 6 (Save 5%)</strong><br><small>${fmt(p.gbp * 6 * 0.95)}</small>
+        </button>
+      </div>
+
+      <button class="add" style="padding:14px; font-size:16px;" onclick="addCartModal(${p.id})">Add to Basket</button>
+      <button class="btn o" style="width:100%; margin-top:10px;" onclick="requireAge18(() => openOrderNotice('${p.n}'))">Call or Text +44 7534 297882</button>
+    </div>
+  `;
+            ov.modalOpt = 'single';
+            ov.classList.add('on');
+        }
+
+        function setModalOpt(type) {
+            ov.modalOpt = type;
+            document.getElementById('optSingle').classList.toggle('on', type === 'single');
+            document.getElementById('optCase').classList.toggle('on', type === 'case');
+        }
+
+        function addCartModal(id) {
+            const type = ov.modalOpt || 'single';
+            const row = S.cart.find(i => i.id === id && i.type === type);
+            if (row) row.qty += 1;
+            else S.cart.push({ id, qty: 1, type });
+            ov.classList.remove('on');
+            renderCart();
+            dr.classList.add('on');
+        }
+
+        function requireAge18(onConfirmed) {
+            if (S.ageVerified) {
+                onConfirmed();
+                return;
+            }
+            document.getElementById('md').innerHTML = `
+    <button class="x" onclick="ov.classList.remove('on')">×</button>
+    <div class="bx" style="grid-column:1/-1; padding:34px; text-align:center;">
+      <div class="logo">VEX<b>O</b>N<small>WINES</small></div>
+      <h2 style="margin:16px 0 8px;">Are you 18 or over?</h2>
+      <p style="color:var(--mu); max-width:440px; margin:0 auto 18px;">
+        Please confirm that you are of legal drinking age before proceeding with your order.
+      </p>
+      <div class="btn-group" style="max-width:360px; margin:0 auto;">
+        <button class="btn" id="confirm18Btn" style="margin:0;">Yes, I am 18+</button>
+        <a class="btn o" style="margin:0;" href="https://www.drinkaware.co.uk">No</a>
+      </div>
+    </div>
+  `;
+            document.getElementById('confirm18Btn').onclick = () => {
+                S.ageVerified = true;
+                onConfirmed();
+            };
+            ov.classList.add('on');
+        }
+
+        function openOrderNotice(contextName) {
+            const totalQty = S.cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalText = document.getElementById('T').textContent;
+            const summaryLine = totalQty > 0
+                ? `Selected: ${totalQty} item(s) · Estimated total: ${totalText}`
+                : `Topic: ${contextName}`;
+
+            const waText = encodeURIComponent(`Hello Vexon Wines, I would like to place an order (${summaryLine}).`);
+
+            document.getElementById('md').innerHTML = `
+    <button class="x" onclick="ov.classList.remove('on')">×</button>
+    <div class="bx" style="grid-column:1/-1; padding:32px; text-align:center;">
+      <div class="logo">VEX<b>O</b>N<small>WINES</small></div>
+      <h2 style="margin:14px 0 8px;">Ready to Place Your Order?</h2>
+      <p style="color:var(--mu); max-width:480px; margin:0 auto;">
+        To place an order now, call or text our team directly using the buttons below.
+      </p>
+
+      <div class="call-box">
+        <span style="font-size:12px; letter-spacing:0.1em; text-transform:uppercase;">Direct Order Line</span>
+        <b>+44 7534 297882</b>
+        <p style="font-size:13px; color:#cfc4c1; margin:0;">${summaryLine}</p>
+      </div>
+
+      <div class="btn-group">
+        <a class="btn" style="margin:0;" href="tel:+447534297882">Call +44 7534 297882</a>
+        <a class="btn o" style="margin:0;" href="https://wa.me/447534297882?text=${waText}" target="_blank" rel="noopener">Text / WhatsApp</a>
+      </div>
+
+      <p class="tiny-note" style="text-align:center; margin-top:14px;">
+        Website development and full automated online payment checkout are still ongoing and scheduled to expand later; direct call or text ordering is active now.
+      </p>
+    </div>
+  `;
+            ov.classList.add('on');
+        }
+
+        render();
+    </script>
+</body>
+
+</html>
