@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/:name", "destination": "/index.html?ref=:name" }
+  ]
+}
