@@ -73,10 +73,11 @@ footer{background:var(--blk);color:#bdb2af;padding:44px 5vw 30px;font-size:13px}
 .call-box{background:#150b0d;border:1px solid var(--gold);border-radius:12px;padding:18px;text-align:center;color:#fff;margin-top:14px}
 .call-box b{color:var(--gold);font-size:22px;display:block;margin:6px 0 8px}
 .btn-group{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.rep-banner{background:#fff3d4;color:#6d4c00;border:1px solid #ffe08a;padding:8px 12px;border-radius:6px;font-size:12px;font-weight:600;margin-bottom:12px;text-align:center}
 @media(max-width:860px){.hero,.story,.trade,.md{grid-template-columns:1fr}.cats{grid-template-columns:repeat(3,1fr)}.trust{grid-template-columns:1fr 1fr}.fg{grid-template-columns:1fr 1fr}.srch{display:none}.hr{gap:10px}.line{grid-template-columns:1fr 1fr;height:auto;padding:0}.line img{height:190px}.ic{margin-left:auto}.btn-group{grid-template-columns:1fr}}
 </style></head><body>
 
-<div class="top">Direct orders open · Call or text <strong>+44 7534 297882</strong> to place an order</div>
+<div class="top">Direct orders open · Call or text <strong id="topLine">+44 7534 297882</strong> to place an order</div>
 
 <header><div class="hr"><a class="logo" href="#">VEX<b>O</b>N<small>WINES</small></a>
 <div class="srch"><input id="q" placeholder="Search wines, juices, spirits…" oninput="S.q=this.value;render();location.hash='#shop'"></div>
@@ -102,7 +103,7 @@ footer{background:var(--blk);color:#bdb2af;padding:44px 5vw 30px;font-size:13px}
   <div class="line" id="hl"></div>
 </div>
 
-<div class="trust"><div><b>Worldwide delivery</b>Tracked &amp; insured</div><div><b>Direct phone &amp; text</b>Call +44 7534 297882</div><div><b>Age verified</b>18+ at order &amp; delivery</div><div><b>Packs &amp; pre-orders</b>Reserve stock in advance</div></div>
+<div class="trust"><div><b>Worldwide delivery</b>Tracked &amp; insured</div><div><b>Direct phone &amp; text</b>Call <span class="repPhone">+44 7534 297882</span></div><div><b>Challenge 25 Policy</b>18+ ID check at delivery</div><div><b>Packs &amp; pre-orders</b>Reserve stock in advance</div></div>
 
 <section><div class="eb" style="color:var(--red)">Browse</div><h2>Shop by category</h2><p class="sub">Curated wines, non-alcoholic drinks, and spirits for every occasion.</p><div class="cats" id="cats"></div></section>
 
@@ -111,16 +112,16 @@ footer{background:var(--blk);color:#bdb2af;padding:44px 5vw 30px;font-size:13px}
 
 <section class="story" id="story"><div><div class="eb">Our story</div><h2 style="margin-top:10px">Timeless heritage. Premium character.</h2><em>We believe wine should never be ordinary.</em><p>Exceptional wines inspired by generations of expertise and a passion for bold flavour. For the host, the dreamers, the achievers and for those who appreciate heritage and embrace quality.</p><div class="st3"><div><b>2014</b>Year founded</div><div><b>15+</b>Labels in the range</div><div><b>18+</b>Responsible sales</div></div></div><div style="background:var(--st);border-radius:14px;min-height:380px;height:auto;display:flex;align-items:center;justify-content:center;padding:18px;overflow:hidden" id="sb"></div></section>
 
-<section class="trade" id="trade"><div><div class="eb" style="color:var(--red)">Trade, events &amp; bulk</div><h2 style="margin-top:8px">Supplying restaurants, bars, hotels &amp; events</h2><p class="sub">Order by the pack, reserve stock for an event, or request a quote for wholesale supply. Call or text to confirm right away.</p><p style="color:var(--mu); font-weight:600;">☎ +44 7534 297882 &nbsp;·&nbsp; ✉ orders@vexonenergy.com</p></div>
+<section class="trade" id="trade"><div><div class="eb" style="color:var(--red)">Trade, events &amp; bulk</div><h2 style="margin-top:8px">Supplying restaurants, bars, hotels &amp; events</h2><p class="sub">Order by the pack, reserve stock for an event, or request a quote for wholesale supply. Call or text to confirm right away.</p><p style="color:var(--mu); font-weight:600;">☎ <span class="repPhone">+44 7534 297882</span> &nbsp;·&nbsp; ✉ orders@vexonenergy.com</p></div>
 <form onsubmit="event.preventDefault(); const formEl = this; requireAge18(() => { openOrderNotice('Trade & Event Order'); formEl.reset(); });"><input placeholder="Name" required><input type="email" placeholder="Email" required><select><option>Bulk / pack order</option><option>Reserve for an event</option><option>Wholesale account</option></select><input type="date"><input placeholder="Company (optional)"><select><option>United Kingdom</option><option>Nigeria</option><option>United States</option><option>Other</option></select><textarea class="w" rows="3" placeholder="Which drinks and how many packs?"></textarea><button class="btn w" style="margin:0">Proceed to order / Call to confirm</button></form></section>
 
-<section id="faq"><h2>Help &amp; FAQs</h2><p class="sub">Fast answers for orders, deliveries, and trade accounts.</p>
-<details><summary>How do I place an order right now?</summary><p>Website checkout features are still being developed as automated online payments roll out later. To place an order now, please <strong>call or text +44 7534 297882</strong>.</p></details>
+<section id="faq"><h2>Help &amp; FAQs</h2><p class="sub">Fast answers for orders, deliveries, age checks, and trade accounts.</p>
+<details><summary>How do I place an order right now?</summary><p>Website checkout features are still being developed as automated online payments roll out later. To place an order now, please <strong>call or text <span class="repPhone">+44 7534 297882</span></strong>.</p></details>
+<details><summary>How does age verification and delivery work (Challenge 25)?</summary><p>We operate under strict UK alcohol licensing guidelines and a <strong>Challenge 25 policy</strong>. Customers confirm age at order, and physical photo ID (Passport or Driving License) is verified upon delivery if the recipient appears under 25.</p></details>
 <details><summary>Where do you deliver?</summary><p>Worldwide where local alcohol laws permit. Delivery cost and estimated transit times are confirmed when placing your order.</p></details>
-<details><summary>Can I view prices in different currencies?</summary><p>Yes — use the currency dropdown in the top navigation bar to switch between GBP (£), USD ($), EUR (€), and NGN (₦).</p></details>
-<details><summary>Can I reserve or pre-order a pack?</summary><p>Yes — select your available packs or use the trade &amp; events form to request custom pack pricing and event reservations.</p></details></section>
+<details><summary>Can I view prices in different currencies?</summary><p>Yes — use the currency dropdown in the top navigation bar to switch between GBP (£), USD ($), EUR (€), and NGN (₦).</p></details></section>
 
-<footer><div class="fg"><div><div class="logo" style="color:#fff">VEX<b>O</b>N</div><p>Vexon Energy Ltd trading as Vexon Wines. Premium wines, juices &amp; spirits crafted with history.</p></div><div><h4>Shop</h4><a href="#shop" onclick="cat('Red')">Red Wines</a><a href="#shop" onclick="cat('Sparkling')">Sparkling &amp; Sangria</a><a href="#shop" onclick="cat('Spirits')">Vodka &amp; Spirits</a><a href="#shop" onclick="cat('Non-alcoholic')">Non-alcoholic Juice</a></div><div><h4>Company</h4><a href="#story">Our story</a><a href="#trade">Trade &amp; Bulk</a><a href="#faq">FAQs</a></div><div><h4>Contact</h4><a>+44 7534 297882</a><a>orders@vexonenergy.com</a></div></div><div class="fb"><span>© 2026 Vexon Energy Ltd · Vexon Wines</span><span>Please drink responsibly. Over 18s only.</span></div></footer>
+<footer><div class="fg"><div><div class="logo" style="color:#fff">VEX<b>O</b>N</div><p>Vexon Energy Ltd trading as Vexon Wines. Premium wines, juices &amp; spirits crafted with history.</p></div><div><h4>Shop</h4><a href="#shop" onclick="cat('Red')">Red Wines</a><a href="#shop" onclick="cat('Sparkling')">Sparkling &amp; Sangria</a><a href="#shop" onclick="cat('Spirits')">Vodka &amp; Spirits</a><a href="#shop" onclick="cat('Non-alcoholic')">Non-alcoholic Juice</a></div><div><h4>Company</h4><a href="#story">Our story</a><a href="#trade">Trade &amp; Bulk</a><a href="#faq">FAQs</a></div><div><h4>Contact</h4><a class="repPhone">+44 7534 297882</a><a>orders@vexonenergy.com</a></div></div><div class="fb"><span>© 2026 Vexon Energy Ltd · Vexon Wines</span><span>Please drink responsibly. Over 18s only. Challenge 25 policy applies to all deliveries.</span></div></footer>
 
 <div class="ov" id="ov" onclick="if(event.target==this)ov.classList.remove('on')"><div class="md" id="md"></div></div>
 
@@ -143,12 +144,26 @@ footer{background:var(--blk);color:#bdb2af;padding:44px 5vw 30px;font-size:13px}
     <option>Other country</option>
   </select>
   <button class="btn" style="margin:12px 0 0;width:100%" onclick="requireAge18(() => openOrderNotice('Basket Checkout'))">Place Order — Call or Text</button>
-  <p class="tiny-note">Website development is ongoing while full automated online payment checkout is scheduled for later; to place an order right now, click above to call or text +44 7534 297882.</p>
+  <p class="tiny-note">Website development is ongoing while full automated online payment checkout is scheduled for later; to place an order right now, click above to call or text <span class="repPhone">+44 7534 297882</span>.</p>
 </aside>
 
 <div id="t"></div>
 
 <script>
+// Check URL parameters for Sales Rep (e.g., ?ref=charles)
+const urlParams = new URLSearchParams(window.location.search);
+if (urlParams.has('ref')) {
+  localStorage.setItem('vexon_ref', urlParams.get('ref').toLowerCase());
+}
+const currentRef = localStorage.getItem('vexon_ref') || null;
+
+// Sales rep phone directory (you can add rep numbers here when ready)
+const REP_DIRECTORY = {
+  // 'charles': { name: 'Charles', phone: '+447534297882' }
+};
+
+const activeRep = currentRef && REP_DIRECTORY[currentRef] ? REP_DIRECTORY[currentRef] : null;
+
 const DIR = "vexon_product_photos/";
 const RATES = { GBP: { s: '£', r: 1 }, USD: { s: '$', r: 1.2999 }, EUR: { s: '€', r: 1.1956 }, NGN: { s: '₦', r: 1764.6 } };
 
@@ -369,13 +384,13 @@ function requireAge18(onConfirmed) {
     <button class="x" onclick="ov.classList.remove('on')">×</button>
     <div class="bx" style="grid-column:1/-1; padding:34px; text-align:center;">
       <div class="logo">VEX<b>O</b>N<small>WINES</small></div>
-      <h2 style="margin:16px 0 8px;">Are you 18 or over?</h2>
-      <p style="color:var(--mu); max-width:440px; margin:0 auto 18px;">
-        Please confirm that you are of legal drinking age before proceeding with your order.
+      <h2 style="margin:16px 0 8px;">Age Verification (18+)</h2>
+      <p style="color:var(--mu); max-width:460px; margin:0 auto 14px; font-size:13.5px;">
+        In compliance with UK alcohol licensing regulations, please confirm that you and the recipient are at least 18 years old. Valid photo ID (Passport / Driving License) is required at delivery under Challenge 25 policy.
       </p>
       <div class="btn-group" style="max-width:360px; margin:0 auto;">
-        <button class="btn" id="confirm18Btn" style="margin:0;">Yes, I am 18+</button>
-        <a class="btn o" style="margin:0;" href="https://www.drinkaware.co.uk">No</a>
+        <button class="btn" id="confirm18Btn" style="margin:0;">I am 18+ — Confirm</button>
+        <a class="btn o" style="margin:0;" href="https://www.drinkaware.co.uk">Cancel</a>
       </div>
     </div>
   `;
@@ -389,10 +404,14 @@ function requireAge18(onConfirmed) {
 function openOrderNotice(contextName) {
   const totalQty = S.cart.reduce((sum, item) => sum + item.qty, 0);
   const totalText = document.getElementById('T').textContent;
+  const repTag = currentRef ? `Ref: ${currentRef.toUpperCase()}` : 'Direct';
+  
   const summaryLine = totalQty > 0
-    ? `Selected: ${totalQty} pack(s) · Estimated total: ${totalText}`
-    : `Topic: ${contextName}`;
+    ? `Selected: ${totalQty} pack(s) · Total: ${totalText} · ${repTag}`
+    : `Topic: ${contextName} · ${repTag}`;
 
+  const targetPhone = activeRep ? activeRep.phone : '+447534297882';
+  const displayPhone = activeRep ? activeRep.phone : '+44 7534 297882';
   const waText = encodeURIComponent(`Hello Vexon Wines, I would like to place an order (${summaryLine}).`);
 
   document.getElementById('md').innerHTML = `
@@ -404,19 +423,21 @@ function openOrderNotice(contextName) {
         To place an order now, call or text our team directly using the buttons below.
       </p>
 
+      ${currentRef ? `<div class="rep-banner">Assigned Sales Partner: ${currentRef.toUpperCase()} (Quote code #${currentRef.toUpperCase()} when calling)</div>` : ''}
+
       <div class="call-box">
         <span style="font-size:12px; letter-spacing:0.1em; text-transform:uppercase;">Direct Order Line</span>
-        <b>+44 7534 297882</b>
+        <b>${displayPhone}</b>
         <p style="font-size:13px; color:#cfc4c1; margin:0;">${summaryLine}</p>
       </div>
 
       <div class="btn-group">
-        <a class="btn" style="margin:0;" href="tel:+447534297882">Call +44 7534 297882</a>
-        <a class="btn o" style="margin:0;" href="https://wa.me/447534297882?text=${waText}" target="_blank" rel="noopener">Text / WhatsApp</a>
+        <a class="btn" style="margin:0;" href="tel:${targetPhone}">Call ${displayPhone}</a>
+        <a class="btn o" style="margin:0;" href="https://wa.me/${targetPhone.replace('+','')}?text=${waText}" target="_blank" rel="noopener">Text / WhatsApp</a>
       </div>
 
       <p class="tiny-note" style="text-align:center; margin-top:14px;">
-        Website development and full automated online payment checkout are still ongoing and scheduled to expand later; direct call or text ordering is active now.
+        Challenge 25 policy applies: Photo ID required upon delivery. Automated online payments scheduled for later phase.
       </p>
     </div>
   `;
