@@ -168,8 +168,10 @@ const rawRef = (
 
 if (rawRef) {
   localStorage.setItem('vexon_ref', rawRef);
+} else {
+  localStorage.removeItem('vexon_ref');
 }
-const currentRef = rawRef || localStorage.getItem('vexon_ref') || null;
+const currentRef = rawRef || null;
 
 const activeRep = currentRef
   ? (REP_DIRECTORY[currentRef] || {
@@ -437,20 +439,20 @@ function openOrderNotice(contextName) {
         To place an order now, call or text our team directly using the buttons below.
       </p>
 
-      ${activeRep ? `<div class="rep-banner">Referred by: ${activeRep.name} (Quote "${activeRep.name}" or /${currentRef} when calling)</div>` : ''}
+      ${activeRep ? `<div class="rep-banner" style="margin-top:14px;">Referred by: ${activeRep.name} (Quote "${activeRep.name}" or /${currentRef} when calling)</div>` : ''}
 
       <div class="call-box">
-        <span style="font-size:12px; letter-spacing:0.1em; text-transform:uppercase;">Direct Order Line</span>
+        <div style="font-size:11px; letter-spacing:.2em; color:var(--mu); text-transform:uppercase;">Direct Order Line</div>
         <b>${displayPhone}</b>
-        <p style="font-size:13px; color:#cfc4c1; margin:0;">${summaryLine}</p>
+        <small style="color:#cfc4c1; display:block;">${summaryLine}</small>
       </div>
 
-      <div class="btn-group">
+      <div class="btn-group" style="max-width:440px; margin:14px auto 0;">
         <a class="btn" style="margin:0;" href="tel:${targetPhone}">Call ${displayPhone}</a>
-        <a class="btn o" style="margin:0;" href="https://wa.me/${targetPhone.replace('+','')}?text=${waText}" target="_blank" rel="noopener">Text / WhatsApp</a>
+        <a class="btn o" style="margin:0; color:var(--ink); border-color:var(--ln);" target="_blank" rel="noopener" href="https://wa.me/${targetPhone.replace(/\D/g, '')}?text=${waText}">Text / WhatsApp</a>
       </div>
 
-      <p class="tiny-note" style="text-align:center; margin-top:14px;">
+      <p class="tiny-note" style="max-width:460px; margin:14px auto 0;">
         Challenge 25 policy applies: Photo ID required upon delivery. Automated online payments scheduled for later phase.
       </p>
     </div>
@@ -459,6 +461,4 @@ function openOrderNotice(contextName) {
 }
 
 render();
-</script>
-</body>
-</html>
+</script></body></html>
