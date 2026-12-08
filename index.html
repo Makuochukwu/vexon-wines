@@ -154,19 +154,27 @@ footer{background:var(--blk);color:#bdb2af;padding:44px 5vw 30px;font-size:13px}
 <div id="t"></div>
 
 <script>
-// Check URL parameters for Sales Rep (e.g., ?ref=charles)
+// Referral slug -> full display name & optional dedicated phone
+const REP_DIRECTORY = {
+  'pm': { name: 'Premium Milestones', phone: '+447534297882' }
+};
+
+// Capture ?ref= (e.g., from /pm rewrite -> ?ref=pm)
 const urlParams = new URLSearchParams(window.location.search);
 if (urlParams.has('ref')) {
-  localStorage.setItem('vexon_ref', urlParams.get('ref').toLowerCase());
+  const cleanSlug = urlParams.get('ref').trim().toLowerCase();
+  if (cleanSlug) {
+    localStorage.setItem('vexon_ref', cleanSlug);
+  }
 }
 const currentRef = localStorage.getItem('vexon_ref') || null;
 
-// Sales rep phone directory (you can add rep numbers here when ready)
-const REP_DIRECTORY = {
-  // 'charles': { name: 'Charles', phone: '+447534297882' }
-};
-
-const activeRep = currentRef && REP_DIRECTORY[currentRef] ? REP_DIRECTORY[currentRef] : null;
+const activeRep = currentRef
+  ? (REP_DIRECTORY[currentRef] || {
+      name: currentRef.split(/[-_]+/).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' '),
+      phone: '+447534297882'
+    })
+  : null;
 
 const DIR = "vexon_product_photos/";
 const RATES = { GBP: { s: '£', r: 1 }, USD: { s: '$', r: 1.2999 }, EUR: { s: '€', r: 1.1956 }, NGN: { s: '₦', r: 1764.6 } };
@@ -408,11 +416,11 @@ function requireAge18(onConfirmed) {
 function openOrderNotice(contextName) {
   const totalQty = S.cart.reduce((sum, item) => sum + item.qty, 0);
   const totalText = document.getElementById('T').textContent;
-  const repTag = currentRef ? `Ref: ${currentRef.toUpperCase()}` : 'Direct';
-  
+  const repLabel = activeRep ? `Referral: ${activeRep.name} (/${currentRef})` : 'Referral: Direct';
+
   const summaryLine = totalQty > 0
-    ? `Selected: ${totalQty} pack(s) · Total: ${totalText} · ${repTag}`
-    : `Topic: ${contextName} · ${repTag}`;
+    ? `Selected: ${totalQty} pack(s) · Total: ${totalText} · ${repLabel}`
+    : `Topic: ${contextName} · ${repLabel}`;
 
   const targetPhone = activeRep ? activeRep.phone : '+447534297882';
   const displayPhone = activeRep ? activeRep.phone : '+44 7534 297882';
@@ -427,7 +435,7 @@ function openOrderNotice(contextName) {
         To place an order now, call or text our team directly using the buttons below.
       </p>
 
-      ${currentRef ? `<div class="rep-banner">Assigned Sales Partner: ${currentRef.toUpperCase()} (Quote code #${currentRef.toUpperCase()} when calling)</div>` : ''}
+      ${activeRep ? `<div class="rep-banner">Referred by: ${activeRep.name} (Quote "${activeRep.name}" or /${currentRef} when calling)</div>` : ''}
 
       <div class="call-box">
         <span style="font-size:12px; letter-spacing:0.1em; text-transform:uppercase;">Direct Order Line</span>
