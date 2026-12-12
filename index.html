@@ -67,19 +67,51 @@ footer{background:var(--blk);color:#bdb2af;padding:44px 5vw 30px;font-size:13px}
 .x{position:absolute;right:12px;top:8px;background:#fff;border:0;border-radius:50%;width:32px;height:32px;font-size:20px;z-index:3;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px #0002}
 .opt{display:flex;gap:8px;margin:12px 0}.opt button{flex:1;border:1px solid var(--ln);background:#fff;border-radius:8px;padding:10px;text-align:left;cursor:pointer}.opt button.on{border-color:var(--red);background:#fff4f5}
 
-#dr{position:fixed;top:0;right:-440px;width:min(420px,100%);height:100%;background:#fff;z-index:60;transition:right .3s;display:flex;flex-direction:column;padding:20px;padding-top:calc(20px + env(safe-area-inset-top,0px));box-shadow:-10px 0 40px #0004}#dr.on{right:0}
-.ln{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--ln);font-size:14px;align-items:center}.ln img{width:54px;height:64px;object-fit:contain;background:var(--st);border-radius:6px;padding:3px}.ln div{flex:1}
-.bar{height:8px;background:var(--ln);border-radius:99px;overflow:hidden;margin:6px 0 14px}.bar i{display:block;height:100%;background:var(--red);transition:.3s}
+/* Basket Drawer & Pickup/Delivery Fulfilment Engine */
+#dr{position:fixed;top:0;right:-480px;width:min(460px,100%);height:100%;background:#fff;z-index:60;transition:right .3s;display:flex;flex-direction:column;padding:18px 20px;padding-top:calc(18px + env(safe-area-inset-top,0px));box-shadow:-10px 0 40px #0004}#dr.on{right:0}
+.ln{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--ln);font-size:14px;align-items:center}.ln img{width:50px;height:60px;object-fit:contain;background:var(--st);border-radius:6px;padding:3px}.ln div{flex:1}
+.bar{height:7px;background:var(--ln);border-radius:99px;overflow:hidden;margin:6px 0 10px}.bar i{display:block;height:100%;background:var(--red);transition:.3s}
+
+.pf-box{background:#faf7f5;border:1px solid var(--ln);border-radius:10px;padding:11px;margin-top:8px}
+.mode-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#ece4e0;padding:4px;border-radius:8px;margin-bottom:9px}
+.mode-tab{border:0;background:transparent;padding:7px 10px;border-radius:6px;font-size:12.5px;font-weight:600;color:var(--mu);transition:.15s}
+.mode-tab.on{background:#fff;color:var(--ink);box-shadow:0 2px 6px #0001}
+.pf-row{display:grid;grid-template-columns:1.2fr 1fr;gap:8px;margin-bottom:8px}
+.pf-row select,.pf-row input{width:100%;padding:8px 10px;border:1px solid var(--ln);border-radius:7px;font-size:12.5px;background:#fff;color:var(--ink)}
+.pf-opts{display:flex;flex-direction:column;gap:6px}
+.pf-opt{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border:1px solid var(--ln);border-radius:8px;background:#fff;cursor:pointer;text-align:left;transition:.15s}
+.pf-opt:hover{border-color:#c9bdb9}
+.pf-opt.on{border-color:var(--red);background:#fff5f6;box-shadow:0 2px 8px rgba(200,16,46,0.08)}
+.pf-opt b{display:block;font-size:12.5px;color:var(--ink)}
+.pf-opt small{display:block;font-size:11px;color:var(--mu);line-height:1.35}
+.pf-price{font-weight:700;font-size:13px;color:var(--ink);white-space:nowrap;margin-left:8px}
+.pf-law{background:#fff8eb;border:1px solid #f2d49b;color:#664500;font-size:11px;line-height:1.4;padding:7px 9px;border-radius:7px;margin-top:8px}
+.pf-totals{border-top:1px solid var(--ln);margin-top:8px;padding-top:8px;font-size:13px}
+.pf-totals div{display:flex;justify-content:space-between;margin-bottom:3px}
+.pf-totals .grand{font-weight:700;font-size:16px;color:var(--ink);border-top:1px dashed var(--ln);padding-top:6px;margin-top:4px}
+
+.addr-form{text-align:left;max-width:460px;margin:14px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.addr-form .w{grid-column:1/-1}
+.addr-form label{display:block;font-size:11.5px;font-weight:600;color:var(--mu);margin-bottom:3px}
+.addr-form input{background:#fff;padding:10px 12px;font-size:13.5px}
+
+.ship-band{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:24px;margin-top:26px;display:grid;grid-template-columns:1.1fr 1.4fr;gap:24px;align-items:center}
+.ship-tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ship-tier{background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:14px}
+.ship-tier b{display:block;font-size:14px;margin-bottom:4px;color:var(--ink)}
+.ship-tier span{display:inline-block;font-size:11px;font-weight:700;color:var(--red);margin-bottom:6px}
+.ship-tier p{margin:0;font-size:12px;color:var(--mu);line-height:1.45}
+
 #t{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 20px;border-radius:8px;font-size:13px;z-index:99;display:none}
-.tiny-note{font-size:11.5px;color:var(--mu);line-height:1.45;margin-top:8px}
+.tiny-note{font-size:11px;color:var(--mu);line-height:1.4;margin-top:6px}
 .call-box{background:#150b0d;border:1px solid var(--gold);border-radius:12px;padding:18px;text-align:center;color:#fff;margin-top:14px}
 .call-box b{color:var(--gold);font-size:22px;display:block;margin:6px 0 8px}
 .btn-group{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .rep-banner{background:#fff3d4;color:#6d4c00;border:1px solid #ffe08a;padding:8px 12px;border-radius:6px;font-size:12px;font-weight:600;margin-bottom:12px;text-align:center}
-@media(max-width:860px){.hero,.story,.trade,.md{grid-template-columns:1fr}.cats{grid-template-columns:repeat(3,1fr)}.trust{grid-template-columns:1fr 1fr}.fg{grid-template-columns:1fr 1fr}.srch{display:none}.hr{gap:10px}.line{grid-template-columns:1fr 1fr;height:auto;padding:0}.line img{height:190px}.ic{margin-left:auto}.btn-group{grid-template-columns:1fr}}
+@media(max-width:860px){.hero,.story,.trade,.md,.ship-band{grid-template-columns:1fr}.ship-tiers{grid-template-columns:1fr}.cats{grid-template-columns:repeat(3,1fr)}.trust{grid-template-columns:1fr 1fr}.fg{grid-template-columns:1fr 1fr}.srch{display:none}.hr{gap:10px}.line{grid-template-columns:1fr 1fr;height:auto;padding:0}.line img{height:190px}.ic{margin-left:auto}.btn-group,.addr-form{grid-template-columns:1fr}}
 </style></head><body>
 
-<div class="top">Direct orders open · Call or text <strong id="topLine">+44 7534 297882</strong> to place an order</div>
+<div class="top">Pickup at Wickford (SS11 8XR) · Vexon Direct &amp; Parcelforce Delivery · Call or text <strong id="topLine">+44 7534 297882</strong></div>
 
 <header><div class="hr"><a class="logo" href="/">VEX<b>O</b>N<small>WINES</small></a>
 <div class="srch"><input id="q" placeholder="Search wines, juices, spirits…" oninput="S.q=this.value;render();location.hash='#shop'"></div>
@@ -92,61 +124,104 @@ footer{background:var(--blk);color:#bdb2af;padding:44px 5vw 30px;font-size:13px}
   </select>
   <button class="cb" onclick="dr.classList.add('on')">Basket (<span id="n">0</span>)</button>
 </div></div>
-<nav><a href="#shop" onclick="cat('All')">All drinks</a><a href="#shop" onclick="cat('Red')">Red</a><a href="#shop" onclick="cat('Rosé')">Rosé</a><a href="#shop" onclick="cat('Sparkling')">Sparkling</a><a href="#shop" onclick="cat('Spirits')">Spirits</a><a href="#shop" onclick="cat('Non-alcoholic')">Juice (0% Alc)</a><a href="#trade">Trade &amp; events</a><a href="#story">Our story</a><a href="#faq">Help</a></nav></header>
+<nav><a href="#shop" onclick="cat('All')">All drinks</a><a href="#shop" onclick="cat('Red')">Red</a><a href="#shop" onclick="cat('Rosé')">Rosé</a><a href="#shop" onclick="cat('Sparkling')">Sparkling</a><a href="#shop" onclick="cat('Spirits')">Spirits</a><a href="#shop" onclick="cat('Non-alcoholic')">Juice (0% Alc)</a><a href="#delivery">Pickup &amp; Delivery</a><a href="#trade">Trade &amp; events</a><a href="#story">Our story</a><a href="#faq">Help</a></nav></header>
 
 <div class="hero">
   <div>
     <div class="eb">Est. 2014 · Vexon Energy Ltd</div>
     <h1>Where heritage meets bold taste.</h1>
-    <p>Premium wines, sparkling fruit drinks, and fine spirits crafted with history. Order packs, mixed cases, or full event supply delivered anywhere in the world.</p>
+    <p>Premium wines, sparkling fruit drinks, and fine spirits crafted with history. Collect free from our Wickford shop, arrange a custom pickup, or order direct Vexon &amp; Parcelforce delivery.</p>
     <a class="btn" href="#shop">Shop all drinks</a>
     <a class="btn o" href="#trade">Order for events &amp; trade</a>
   </div>
   <div class="line" id="hl"></div>
 </div>
 
-<div class="trust"><div><b>Worldwide delivery</b>Tracked &amp; insured</div><div><b>Direct phone &amp; text</b>Call <span class="repPhone">+44 7534 297882</span></div><div><b>Challenge 25 Policy</b>18+ ID check at delivery</div><div><b>Packs &amp; pre-orders</b>Reserve stock in advance</div></div>
+<div class="trust"><div><b>Free Shop Pickup</b>4-5 Hodgson Court, Wickford</div><div><b>Vexon &amp; Parcelforce</b>Local £10 flat rate &amp; UK courier</div><div><b>Challenge 25 Policy</b>18+ photo ID at pickup or door</div><div><b>Direct phone &amp; text</b>Call <span class="repPhone">+44 7534 297882</span></div></div>
 
 <section><div class="eb" style="color:var(--red)">Browse</div><h2>Shop by category</h2><p class="sub">Curated wines, non-alcoholic drinks, and spirits for every occasion.</p><div class="cats" id="cats"></div></section>
 
 <section id="shop" style="padding-top:10px"><h2>The collection</h2><p class="sub"><span id="cn"></span> products · prices displayed in <span id="curLabel">GBP (£)</span></p>
-<div class="tb" id="tb"></div><div class="grid" id="g"></div></section>
+<div class="tb" id="tb"></div><div class="grid" id="g"></div>
+
+<div class="ship-band" id="delivery">
+  <div>
+    <div class="eb" style="color:var(--red)">Flexible Fulfilment</div>
+    <h3 style="font-size:30px;margin:6px 0 8px;">Shop Pickup, Vexon Delivery &amp; Parcelforce</h3>
+    <p style="color:var(--mu);font-size:13.5px;margin:0;">Choose free collection from our Wickford hub (<strong>4-5 Hodgson Court, Wickford, SS11 8XR</strong>), arrange a custom pickup point by phone, or have your cases delivered straight to your door. Under UK licensing laws, Challenge 25 physical photo ID is required upon collection or delivery.</p>
+  </div>
+  <div class="ship-tiers">
+    <div class="ship-tier">
+      <span>FREE · Collection</span>
+      <b>Pickup @ Vexon Shop</b>
+      <p>Collect directly from <strong>4-5 Hodgson Court, Wickford, SS11 8XR</strong> or call to arrange a convenient collection location.</p>
+    </div>
+    <div class="ship-tier">
+      <span>£10 Flat Rate · Direct</span>
+      <b>Delivery by Vexon</b>
+      <p>Direct delivery from Vexon (£10.00 flat rate depending on location · <strong>FREE on orders £150+</strong>).</p>
+    </div>
+    <div class="ship-tier">
+      <span>UK &amp; Worldwide Courier</span>
+      <b>Parcelforce Worldwide</b>
+      <p>Nationwide UK age-verified courier (express48 / express24) and Global Priority export in protective bottle dividers.</p>
+    </div>
+  </div>
+</div>
+</section>
 
 <section class="story" id="story"><div><div class="eb">Our story</div><h2 style="margin-top:10px">Timeless heritage. Premium character.</h2><em>We believe wine should never be ordinary.</em><p>Exceptional wines inspired by generations of expertise and a passion for bold flavour. For the host, the dreamers, the achievers and for those who appreciate heritage and embrace quality.</p><div class="st3"><div><b>2014</b>Year founded</div><div><b>15+</b>Labels in the range</div><div><b>18+</b>Responsible sales</div></div></div><div style="background:var(--st);border-radius:14px;min-height:380px;height:auto;display:flex;align-items:center;justify-content:center;padding:18px;overflow:hidden" id="sb"></div></section>
 
-<section class="trade" id="trade"><div><div class="eb" style="color:var(--red)">Trade, events &amp; bulk</div><h2 style="margin-top:8px">Supplying restaurants, bars, hotels &amp; events</h2><p class="sub">Order by the pack, reserve stock for an event, or request a quote for wholesale supply. Call or text to confirm right away.</p><p style="color:var(--mu); font-weight:600;">☎ <span class="repPhone">+44 7534 297882</span> &nbsp;·&nbsp; ✉ francis.onwuka@vexonenergy.com</p></div>
+<section class="trade" id="trade"><div><div class="eb" style="color:var(--red)">Trade, events &amp; bulk</div><h2 style="margin-top:8px">Supplying restaurants, bars, hotels &amp; events</h2><p class="sub">Order by the pack, reserve stock for an event, or request a quote for wholesale supply. Call or text to confirm right away.</p><p style="color:var(--mu); font-weight:600;">☎ <span class="repPhone">+44 7534 297882</span> &nbsp;·&nbsp; ✉ francis.onwuka@vexonenergy.com<br><span style="font-size:13px;font-weight:400;">📍 Vexon, 4-5 Hodgson Court, Wickford, SS11 8XR</span></p></div>
 <form onsubmit="event.preventDefault(); const formEl = this; requireAge18(() => { openOrderNotice('Trade & Event Order'); formEl.reset(); });"><input placeholder="Name" required><input type="email" placeholder="Email" required><select><option>Bulk / pack order</option><option>Reserve for an event</option><option>Wholesale account</option></select><input type="date"><input placeholder="Company (optional)"><select><option>United Kingdom</option><option>Nigeria</option><option>United States</option><option>Other</option></select><textarea class="w" rows="3" placeholder="Which drinks and how many packs?"></textarea><button class="btn w" style="margin:0">Proceed to order / Call to confirm</button></form></section>
 
-<section id="faq"><h2>Help &amp; FAQs</h2><p class="sub">Fast answers for orders, deliveries, age checks, and trade accounts.</p>
-<details><summary>How do I place an order right now?</summary><p>Website checkout features are still being developed as automated online payments roll out later. To place an order now, please <strong>call or text <span class="repPhone">+44 7534 297882</span></strong>.</p></details>
-<details><summary>How does age verification and delivery work (Challenge 25)?</summary><p>We operate under strict UK alcohol licensing guidelines and a <strong>Challenge 25 policy</strong>. Customers confirm age at order, and physical photo ID (Passport or Driving License) is verified upon delivery if the recipient appears under 25.</p></details>
-<details><summary>Where do you deliver?</summary><p>Worldwide where local alcohol laws permit. Delivery cost and estimated transit times are confirmed when placing your order.</p></details>
-<details><summary>Can I view prices in different currencies?</summary><p>Yes — use the currency dropdown in the top navigation bar to switch between GBP (£), USD ($), EUR (€), and NGN (₦).</p></details></section>
+<section id="faq"><h2>Help &amp; FAQs</h2><p class="sub">Fast answers for shop pickup, Vexon delivery, Parcelforce courier, and age checks.</p>
+<details><summary>Where is the Vexon Shop pickup location?</summary><p>You can collect your order free of charge from <strong>Vexon, 4-5 Hodgson Court, Wickford, SS11 8XR</strong>, or choose <strong>Call to Arrange Location</strong> inside the basket to agree on a convenient handover spot when placing your order.</p></details>
+<details><summary>How does Delivery by Vexon vs. Parcelforce work?</summary><p><strong>Delivery by Vexon</strong> offers a £10.00 flat-rate direct delivery (subject to location, and FREE on orders over £150). For wider UK mainland next-day/2-day courier or international shipping, select <strong>Parcelforce Worldwide</strong> inside your basket.</p></details>
+<details><summary>How does age verification (Challenge 25) work?</summary><p>We operate under strict UK alcohol licensing laws and a <strong>Challenge 25 policy</strong>. Whether collecting at our Wickford shop, receiving Delivery by Vexon, or signing for Parcelforce, valid physical photo ID (Passport or Driving Licence) is required if the recipient appears under 25.</p></details>
+<details><summary>Can I view prices in different currencies?</summary><p>Yes — use the currency dropdown in the top navigation bar to switch between GBP (£), USD ($), EUR (€), and NGN (₦) across both product prices and delivery fees.</p></details></section>
 
-<footer><div class="fg"><div><div class="logo" style="color:#fff">VEX<b>O</b>N</div><p>Vexon Energy Ltd trading as Vexon Wines. Premium wines, juices &amp; spirits crafted with history.</p></div><div><h4>Shop</h4><a href="#shop" onclick="cat('Red')">Red Wines</a><a href="#shop" onclick="cat('Sparkling')">Sparkling &amp; Sangria</a><a href="#shop" onclick="cat('Spirits')">Vodka &amp; Spirits</a><a href="#shop" onclick="cat('Non-alcoholic')">Non-alcoholic Juice</a></div><div><h4>Company</h4><a href="#story">Our story</a><a href="#trade">Trade &amp; Bulk</a><a href="#faq">FAQs</a></div><div><h4>Contact</h4><a class="repPhone">+44 7534 297882</a><a>francis.onwuka@vexonenergy.com</a></div></div><div class="fb"><span>© 2026 Vexon Energy Ltd · Vexon Wines</span><span>Please drink responsibly. Over 18s only. Challenge 25 policy applies to all deliveries.</span></div></footer>
+<footer><div class="fg"><div><div class="logo" style="color:#fff">VEX<b>O</b>N</div><p>Vexon Energy Ltd trading as Vexon Wines.<br>4-5 Hodgson Court, Wickford, SS11 8XR, United Kingdom.</p></div><div><h4>Shop</h4><a href="#shop" onclick="cat('Red')">Red Wines</a><a href="#shop" onclick="cat('Sparkling')">Sparkling &amp; Sangria</a><a href="#shop" onclick="cat('Spirits')">Vodka &amp; Spirits</a><a href="#shop" onclick="cat('Non-alcoholic')">Non-alcoholic Juice</a></div><div><h4>Company</h4><a href="#delivery">Pickup &amp; Delivery</a><a href="#story">Our story</a><a href="#trade">Trade &amp; Bulk</a><a href="#faq">FAQs</a></div><div><h4>Contact</h4><a class="repPhone">+44 7534 297882</a><a>francis.onwuka@vexonenergy.com</a><a>4-5 Hodgson Court, Wickford, SS11 8XR</a></div></div><div class="fb"><span>© 2026 Vexon Energy Ltd · Vexon Wines</span><span>Please drink responsibly. Over 18s only. Challenge 25 ID verification applies to all alcohol pickups &amp; deliveries.</span></div></footer>
 
 <div class="ov" id="ov" onclick="if(event.target==this)ov.classList.remove('on')"><div class="md" id="md"></div></div>
 
 <aside id="dr">
   <div style="display:flex;justify-content:space-between;align-items:center">
-    <h3 style="font-size:28px">Your basket</h3>
+    <h3 style="font-size:26px">Your basket</h3>
     <button class="x" style="position:static" onclick="dr.classList.remove('on')">×</button>
   </div>
-  <small id="fp" style="margin-top:10px"></small>
+  <small id="fp" style="margin-top:6px;font-weight:500;"></small>
   <div class="bar"><i id="bi"></i></div>
-  <div id="L" style="flex:1;overflow:auto"></div>
-  <div class="ln" style="font-weight:700;font-size:17px">
-    <div>Total</div>
-    <span id="T">£0.00</span>
+  <div id="L" style="flex:1;overflow:auto;min-height:90px"></div>
+
+  <div class="pf-box" id="pfSection">
+    <div class="mode-tabs">
+      <button type="button" id="tabPickup" class="mode-tab on" onclick="setFulfilMode('pickup')">Pickup (FREE)</button>
+      <button type="button" id="tabDelivery" class="mode-tab" onclick="setFulfilMode('delivery')">Delivery</button>
+    </div>
+
+    <div id="deliveryGeoRow" class="pf-row" style="display:none;">
+      <select id="shipCountry" onchange="setShipCountry(this.value)">
+        <option value="UK">United Kingdom</option>
+        <option value="NG">Nigeria</option>
+        <option value="US">United States</option>
+        <option value="EU">Europe / International</option>
+      </select>
+      <input id="shipPostcode" placeholder="UK Postcode (e.g. SS11 8XR)" oninput="setShipPostcode(this.value)">
+    </div>
+
+    <div class="pf-opts" id="pfOptions"></div>
+    <div class="pf-law" id="pfLawNote"></div>
   </div>
-  <select id="cn2" style="padding:10px;border:1px solid var(--ln);border-radius:8px">
-    <option>Deliver to: United Kingdom</option>
-    <option>Nigeria</option>
-    <option>United States</option>
-    <option>Other country</option>
-  </select>
-  <button class="btn" style="margin:12px 0 0;width:100%" onclick="requireAge18(() => openOrderNotice('Basket Checkout'))">Place Order — Call or Text</button>
-  <p class="tiny-note">Website development is ongoing while full automated online payment checkout is scheduled for later; to place an order right now, click above to call or text <span class="repPhone">+44 7534 297882</span>.</p>
+
+  <div class="pf-totals">
+    <div><span style="color:var(--mu);">Subtotal</span><span id="subT">£0.00</span></div>
+    <div><span style="color:var(--mu);" id="shipLabel">Pickup</span><span id="shipT">FREE</span></div>
+    <div class="grand"><span>Total</span><span id="T">£0.00</span></div>
+  </div>
+
+  <button class="btn" style="margin:10px 0 0;width:100%" onclick="proceedCheckout()">Place Order — Call or Text</button>
+  <p class="tiny-note">Automated card payment checkout rolls out in Phase 2; click above to send your order details to <span class="repPhone">+44 7534 297882</span>.</p>
 </aside>
 
 <div id="t"></div>
@@ -160,7 +235,7 @@ const urlParams = new URLSearchParams(window.location.search);
 const pathSegment = decodeURIComponent(window.location.pathname || '')
   .split('/')
   .filter(Boolean)[0] || '';
-const reservedPaths = new Set(['index.html', 'shop', 'trade', 'story', 'faq']);
+const reservedPaths = new Set(['index.html', 'shop', 'delivery', 'trade', 'story', 'faq']);
 const rawRef = (
   urlParams.get('ref') ||
   (!reservedPaths.has(pathSegment.toLowerCase()) ? pathSegment : '')
@@ -184,24 +259,38 @@ const DIR = "/vexon_product_photos/";
 const RATES = { GBP: { s: '£', r: 1 }, USD: { s: '$', r: 1.2999 }, EUR: { s: '€', r: 1.1956 }, NGN: { s: '₦', r: 1764.6 } };
 
 const P = [
-  { id: 1, n: "Alexander The Great Merlot", c: "Red", gbp: 48, unit: "Pack of 6", inStock: true, desc: "13% Alc · Pack of 6 · Varietal dry red wine with ripe dark fruit and a velvety finish.", img: DIR + "alexander-the-great-merlot.jpg", bd: "Pack of 6" },
-  { id: 2, n: "Alexander The Great Cabernet Sauvignon", c: "Red", gbp: 48, unit: "Pack of 6", inStock: true, desc: "13% Alc · Pack of 6 · Full-bodied dry red wine with deep ruby color and structured tannins.", img: DIR + "alexander-the-great-cabernet-sauvignon.jpg", bd: "Pack of 6" },
-  { id: 3, n: "La Reserva Premium Gamza (2017)", c: "Red", gbp: 48, unit: "Pack of 6", inStock: true, desc: "13% Alc · Pack of 6 · Premium sweet red wine with notes of cassis, plum, and spice.", img: DIR + "la-reserva-gamza-premium.png", bd: "Pack of 6" },
-  { id: 4, n: "Varna Semi Sweet Red Wine", c: "Red", gbp: 48, unit: "Pack of 6", inStock: true, desc: "11% Alc · Pack of 6 · Smooth semi-sweet red wine crafted with traditional Bulgarian methods.", img: DIR + "varna-semi-sweet-red.jpg", bd: "Pack of 6" },
-  { id: 5, n: "Friends & Family Red Sweet Wine", c: "Red", gbp: 40, unit: "Pack of 6", inStock: true, desc: "Pack of 6 · Smooth and full-bodied red sweet wine perfect for sharing and dinner gatherings.", img: DIR + "Redsweetwine.png", bd: "Pack of 6" },
-  { id: 6, n: "Friends & Family Rose Sweet Wine", c: "Rosé", gbp: 40, unit: "Pack of 6", inStock: true, desc: "Pack of 6 · Fruity and refreshing rosé sweet wine with delicate floral aromas.", img: DIR + "Rosesweetwine.png", bd: "Pack of 6" },
-  { id: 7, n: "Friends & Family White Sweet Wine", c: "White", gbp: 40, unit: "Pack of 6", inStock: true, desc: "Pack of 6 · Crisp and approachable sweet white wine with balanced citrus undertones.", img: DIR + "Whitesweetwine.png", bd: "Pack of 6" },
-  { id: 8, n: "Varna Semi Sweet Rosé Wine", c: "Rosé", gbp: 45, unit: "Pack of 6", inStock: true, desc: "11% Alc · Pack of 6 · Elegant semi-sweet rosé wine with crisp strawberry finish.", img: DIR + "varna-semi-sweet-ros.jpg", bd: "Pack of 6" },
-  { id: 9, n: "Velito Sparkling Rosé Fruit Wine", c: "Sparkling", gbp: 35, unit: "Pack of 6", inStock: true, desc: "9.5% Alc · Pack of 6 · Fine sparkling fruit wine with bright forest berry aromas.", img: DIR + "velito-sparkling-ros-fruit-wine.jpg", bd: "Pack of 6" },
-  { id: 10, n: "Velito Sparkling Red Fruit Wine", c: "Sparkling", gbp: 35, unit: "Pack of 6", inStock: true, desc: "9.5% Alc · Pack of 6 · Crisp and lively red sparkling fruit wine for celebrations.", img: DIR + "velito-sparkling-red-fruit-wine.jpg", bd: "Pack of 6" },
-  { id: 12, n: "Friends & Family Sangria (1L)", c: "Sparkling", gbp: 35, unit: "Pack of 12", inStock: true, desc: "9% Alc · Pack of 12 (1L) · Vibrant red fruit drink with refreshing citrus blend.", img: DIR + "Sangria.png", bd: "Pack of 12" },
-  { id: 13, n: "Eternia Sparkling Red Grape Juice (Bottle)", c: "Non-alcoholic", gbp: 12, unit: "Bottle", inStock: false, desc: "0% Alc · Currently out of stock · 100% natural grapes, rich non-alcoholic sparkling red grape juice.", img: DIR + "eternia-sparkling-red-grape-juice-non-alcoholic.jpg", bd: "Out of Stock" },
-  { id: 14, n: "Eternia Red Grape Juice (Can)", c: "Non-alcoholic", gbp: 8, unit: "Can", inStock: false, desc: "0% Alc · Currently out of stock · Chilled single-serve can of 100% natural red grape juice.", img: DIR + "eternia-red-grape-juice-can-non-alcoholic.jpg", bd: "Out of Stock" },
-  { id: 17, n: "Xtaz Vodka Premium", c: "Spirits", gbp: 28, unit: "1.0L", inStock: false, desc: "38% Alc · 1.0L · Currently out of stock · Mountain honey vodka.", img: DIR + "xtaz_vodka.png", bd: "Out of Stock" },
-  { id: 18, n: "Xtaz Gin", c: "Spirits", gbp: 28, unit: "1.0L", inStock: false, desc: "38% Alc · 1.0L · Currently out of stock · Classic juniper gin.", img: DIR + "xtaz_gin.png", bd: "Out of Stock" }
+  { id: 1, n: "Alexander The Great Merlot", c: "Red", gbp: 48, abv: 13, unit: "Pack of 6", inStock: true, desc: "13% Alc · Pack of 6 · Varietal dry red wine with ripe dark fruit and a velvety finish.", img: DIR + "alexander-the-great-merlot.jpg", bd: "Pack of 6" },
+  { id: 2, n: "Alexander The Great Cabernet Sauvignon", c: "Red", gbp: 48, abv: 13, unit: "Pack of 6", inStock: true, desc: "13% Alc · Pack of 6 · Full-bodied dry red wine with deep ruby color and structured tannins.", img: DIR + "alexander-the-great-cabernet-sauvignon.jpg", bd: "Pack of 6" },
+  { id: 3, n: "La Reserva Premium Gamza (2017)", c: "Red", gbp: 48, abv: 13, unit: "Pack of 6", inStock: true, desc: "13% Alc · Pack of 6 · Premium sweet red wine with notes of cassis, plum, and spice.", img: DIR + "la-reserva-gamza-premium.png", bd: "Pack of 6" },
+  { id: 4, n: "Varna Semi Sweet Red Wine", c: "Red", gbp: 48, abv: 11, unit: "Pack of 6", inStock: true, desc: "11% Alc · Pack of 6 · Smooth semi-sweet red wine crafted with traditional Bulgarian methods.", img: DIR + "varna-semi-sweet-red.jpg", bd: "Pack of 6" },
+  { id: 5, n: "Friends & Family Red Sweet Wine", c: "Red", gbp: 40, abv: 11, unit: "Pack of 6", inStock: true, desc: "Pack of 6 · Smooth and full-bodied red sweet wine perfect for sharing and dinner gatherings.", img: DIR + "Redsweetwine.png", bd: "Pack of 6" },
+  { id: 6, n: "Friends & Family Rose Sweet Wine", c: "Rosé", gbp: 40, abv: 11, unit: "Pack of 6", inStock: true, desc: "Pack of 6 · Fruity and refreshing rosé sweet wine with delicate floral aromas.", img: DIR + "Rosesweetwine.png", bd: "Pack of 6" },
+  { id: 7, n: "Friends & Family White Sweet Wine", c: "White", gbp: 40, abv: 11, unit: "Pack of 6", inStock: true, desc: "Pack of 6 · Crisp and approachable sweet white wine with balanced citrus undertones.", img: DIR + "Whitesweetwine.png", bd: "Pack of 6" },
+  { id: 8, n: "Varna Semi Sweet Rosé Wine", c: "Rosé", gbp: 48, abv: 11, unit: "Pack of 6", inStock: true, desc: "11% Alc · Pack of 6 · Elegant semi-sweet rosé wine with crisp strawberry finish.", img: DIR + "varna-semi-sweet-ros.jpg", bd: "Pack of 6" },
+  { id: 9, n: "Velito Sparkling Rosé Fruit Wine", c: "Sparkling", gbp: 35, abv: 9.5, unit: "Pack of 6", inStock: true, desc: "9.5% Alc · Pack of 6 · Fine sparkling fruit wine with bright forest berry aromas.", img: DIR + "velito-sparkling-ros-fruit-wine.jpg", bd: "Pack of 6" },
+  { id: 10, n: "Velito Sparkling Red Fruit Wine", c: "Sparkling", gbp: 35, abv: 9.5, unit: "Pack of 6", inStock: true, desc: "9.5% Alc · Pack of 6 · Crisp and lively red sparkling fruit wine for celebrations.", img: DIR + "velito-sparkling-red-fruit-wine.jpg", bd: "Pack of 6" },
+  { id: 12, n: "Friends & Family Sangria (1L)", c: "Sparkling", gbp: 35, abv: 9, unit: "Pack of 12", inStock: true, desc: "9% Alc · Pack of 12 (1L) · Vibrant red fruit drink with refreshing citrus blend.", img: DIR + "Sangria.png", bd: "Pack of 12" },
+  { id: 13, n: "Eternia Sparkling Red Grape Juice (Bottle)", c: "Non-alcoholic", gbp: 12, abv: 0, unit: "Bottle", inStock: false, desc: "0% Alc · Currently out of stock · 100% natural grapes, rich non-alcoholic sparkling red grape juice.", img: DIR + "eternia-sparkling-red-grape-juice-non-alcoholic.jpg", bd: "Out of Stock" },
+  { id: 14, n: "Eternia Red Grape Juice (Can)", c: "Non-alcoholic", gbp: 8, abv: 0, unit: "Can", inStock: false, desc: "0% Alc · Currently out of stock · Chilled single-serve can of 100% natural red grape juice.", img: DIR + "eternia-red-grape-juice-can-non-alcoholic.jpg", bd: "Out of Stock" },
+  { id: 17, n: "Xtaz Vodka Premium", c: "Spirits", gbp: 28, abv: 38, unit: "1.0L", inStock: false, desc: "38% Alc · 1.0L · Currently out of stock · Mountain honey vodka.", img: DIR + "xtaz_vodka.png", bd: "Out of Stock" },
+  { id: 18, n: "Xtaz Gin", c: "Spirits", gbp: 28, abv: 38, unit: "1.0L", inStock: false, desc: "38% Alc · 1.0L · Currently out of stock · Classic juniper gin.", img: DIR + "xtaz_gin.png", bd: "Out of Stock" }
 ];
 
-let S = { cat: "All", sort: "feat", q: "", cur: "GBP", cart: [], ageVerified: false };
+let S = {
+  cat: "All",
+  sort: "feat",
+  q: "",
+  cur: "GBP",
+  cart: [],
+  ageVerified: false,
+  fulfilMode: "pickup",
+  shipCountry: "UK",
+  shipPostcode: "",
+  shipTier: "pickup_shop",
+  customerName: "",
+  customerAddress: "",
+  customerCity: ""
+};
 
 function imgTag(src, alt, style = "") {
   return `<img src="${src}" alt="${alt}" style="${style}" onerror="this.style.display='none';">`;
@@ -213,6 +302,101 @@ function fmt(gbp) {
   return S.cur === 'NGN'
     ? `${c.s}${Math.round(v).toLocaleString()}`
     : `${c.s}${v.toFixed(2)}`;
+}
+
+function showToast(msg) {
+  const el = document.getElementById('t');
+  el.textContent = msg;
+  el.style.display = 'block';
+  clearTimeout(window._tTimer);
+  window._tTimer = setTimeout(() => { el.style.display = 'none'; }, 3400);
+}
+
+function isValidUKPostcode(pc) {
+  const clean = (pc || '').trim().toUpperCase();
+  return /^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/.test(clean);
+}
+
+function getFulfilmentOptions(subtotalGBP, totalPacks) {
+  if (totalPacks === 0) return [];
+
+  if (S.fulfilMode === 'pickup') {
+    return [
+      {
+        id: 'pickup_shop',
+        name: 'Pickup @ Vexon Shop (Wickford)',
+        eta: 'Vexon, 4-5 Hodgson Court, Wickford, SS11 8XR',
+        gbp: 0
+      },
+      {
+        id: 'pickup_arrange',
+        name: 'Pickup — Call to Arrange Location',
+        eta: 'Agree on a convenient collection location directly by phone/text',
+        gbp: 0
+      }
+    ];
+  }
+
+  const extraPacks = Math.max(0, totalPacks - 1);
+  if (S.shipCountry === 'UK') {
+    const isFree = subtotalGBP >= 150;
+    const surcharge = extraPacks * 2.50;
+    return [
+      {
+        id: 'vexon_direct',
+        name: 'Delivery by Vexon (Direct)',
+        eta: '£10 flat rate depending on location (FREE over £150)',
+        gbp: isFree ? 0 : 10.00
+      },
+      {
+        id: 'pf_48',
+        name: 'Parcelforce express48 · UK Courier',
+        eta: '2 working days · Age-Verified Tracked (FREE over £150)',
+        gbp: isFree ? 0 : +(8.99 + surcharge).toFixed(2)
+      },
+      {
+        id: 'pf_24',
+        name: 'Parcelforce express24 · Next Day',
+        eta: 'Next working day · Age-Verified Tracked',
+        gbp: +((isFree ? 5.99 : 12.99) + surcharge).toFixed(2)
+      }
+    ];
+  }
+
+  const baseIntl = S.shipCountry === 'EU' ? 24.99 : (S.shipCountry === 'US' ? 34.99 : 39.99);
+  const perPackIntl = S.shipCountry === 'EU' ? 9.50 : 14.00;
+  return [
+    {
+      id: 'pf_global',
+      name: 'Parcelforce Global Priority (DDU)',
+      eta: '4–7 working days · Insured Air + Adult Signature',
+      gbp: +(baseIntl + extraPacks * perPackIntl).toFixed(2)
+    }
+  ];
+}
+
+function setFulfilMode(mode) {
+  S.fulfilMode = mode;
+  S.shipTier = mode === 'pickup' ? 'pickup_shop' : (S.shipCountry === 'UK' ? 'vexon_direct' : 'pf_global');
+  renderCart();
+}
+
+function setShipCountry(val) {
+  S.shipCountry = val;
+  S.shipTier = val === 'UK' ? 'vexon_direct' : 'pf_global';
+  const pcInput = document.getElementById('shipPostcode');
+  pcInput.placeholder = val === 'UK' ? 'UK Postcode (e.g. SS11 8XR)' : 'City / Postal Code';
+  renderCart();
+}
+
+function setShipPostcode(val) {
+  S.shipPostcode = val;
+  renderCart();
+}
+
+function selectShipTier(id) {
+  S.shipTier = id;
+  renderCart();
 }
 
 function cat(categoryName) {
@@ -319,44 +503,194 @@ function renderCart() {
   const totalQty = S.cart.reduce((sum, item) => sum + item.qty, 0);
   document.getElementById('n').textContent = totalQty;
 
-  let totalGBP = 0;
+  let subtotalGBP = 0;
+  let hasAlcohol = false;
   const listContainer = document.getElementById('L');
+  const pfSection = document.getElementById('pfSection');
 
   if (!S.cart.length) {
-    listContainer.innerHTML = `<p style="color:var(--mu); padding:20px 0; text-align:center;">Your basket is empty.<br>Add items or call/text +44 7534 297882 to order.</p>`;
+    listContainer.innerHTML = `<p style="color:var(--mu); padding:22px 0; text-align:center;">Your basket is empty.<br>Add items to choose Pickup or Delivery.</p>`;
+    pfSection.style.display = 'none';
+    document.getElementById('subT').textContent = fmt(0);
+    document.getElementById('shipLabel').textContent = 'Pickup / Delivery';
+    document.getElementById('shipT').textContent = 'FREE';
     document.getElementById('T').textContent = fmt(0);
-    document.getElementById('fp').textContent = 'Free delivery threshold: ' + fmt(150);
+    document.getElementById('fp').textContent = 'Free UK delivery on orders over ' + fmt(150);
     document.getElementById('bi').style.width = '0%';
     return;
   }
 
+  pfSection.style.display = 'block';
+  document.getElementById('tabPickup').classList.toggle('on', S.fulfilMode === 'pickup');
+  document.getElementById('tabDelivery').classList.toggle('on', S.fulfilMode === 'delivery');
+  document.getElementById('deliveryGeoRow').style.display = S.fulfilMode === 'delivery' ? 'grid' : 'none';
+
   listContainer.innerHTML = S.cart.map(item => {
     const p = P.find(prod => prod.id === item.id);
     if (!p) return '';
-    totalGBP += p.gbp * item.qty;
+    if (p.abv > 0) hasAlcohol = true;
+    subtotalGBP += p.gbp * item.qty;
     return `
       <div class="ln">
         ${imgTag(p.img, p.n)}
         <div>
-          <div style="font-weight:600;">${p.n}</div>
+          <div style="font-weight:600;font-size:13px;">${p.n}</div>
           <small style="color:var(--mu);">${p.unit} · ${fmt(p.gbp)} each</small>
           <div style="display:flex; gap:6px; align-items:center; margin-top:4px;">
-            <button onclick="changeQty(${p.id}, -1)" style="padding:2px 8px;">-</button>
-            <span>${item.qty}</span>
-            <button onclick="changeQty(${p.id}, 1)" style="padding:2px 8px;">+</button>
+            <button onclick="changeQty(${p.id}, -1)" style="padding:1px 8px;border:1px solid var(--ln);border-radius:4px;background:#fff;">-</button>
+            <span style="font-size:13px;font-weight:600;">${item.qty}</span>
+            <button onclick="changeQty(${p.id}, 1)" style="padding:1px 8px;border:1px solid var(--ln);border-radius:4px;background:#fff;">+</button>
           </div>
         </div>
-        <div style="font-weight:700;">${fmt(p.gbp * item.qty)}</div>
+        <div style="font-weight:700;font-size:13.5px;">${fmt(p.gbp * item.qty)}</div>
       </div>
     `;
   }).join('');
 
-  document.getElementById('T').textContent = fmt(totalGBP);
-  const pct = Math.min(100, (totalGBP / 150) * 100);
-  document.getElementById('bi').style.width = pct + '%';
-  document.getElementById('fp').textContent = totalGBP >= 150
-    ? 'You qualify for FREE worldwide delivery!'
-    : `Add ${fmt(150 - totalGBP)} more for FREE delivery`;
+  const options = getFulfilmentOptions(subtotalGBP, totalQty);
+  if (!options.some(o => o.id === S.shipTier)) {
+    S.shipTier = options[0].id;
+  }
+  const activeOpt = options.find(o => o.id === S.shipTier) || options[0];
+
+  document.getElementById('pfOptions').innerHTML = options.map(opt => `
+    <button type="button" class="pf-opt ${opt.id === activeOpt.id ? 'on' : ''}" onclick="selectShipTier('${opt.id}')">
+      <div>
+        <b>${opt.name}</b>
+        <small>${opt.eta}</small>
+      </div>
+      <div class="pf-price">${opt.gbp === 0 ? '<span style="color:var(--red);">FREE</span>' : fmt(opt.gbp)}</div>
+    </button>
+  `).join('');
+
+  const lawBox = document.getElementById('pfLawNote');
+  if (S.fulfilMode === 'pickup') {
+    if (activeOpt.id === 'pickup_shop') {
+      lawBox.innerHTML = `<strong>Collection Address:</strong> Vexon, 4-5 Hodgson Court, Wickford, SS11 8XR.${hasAlcohol ? '<br><strong>Challenge 25 Policy:</strong> Valid photo ID required upon shop pickup.' : ''}`;
+    } else {
+      lawBox.innerHTML = `<strong>Arranged Pickup:</strong> Call or text us after confirming to agree on your collection point.${hasAlcohol ? '<br><strong>Challenge 25 Policy:</strong> Valid photo ID required at handover.' : ''}`;
+    }
+  } else if (S.shipCountry === 'UK') {
+    const pcClean = S.shipPostcode.trim().toUpperCase();
+    const pcStatus = pcClean
+      ? (isValidUKPostcode(pcClean)
+          ? `<strong>Postcode ${pcClean} verified:</strong> Full street address will be confirmed in the next step.`
+          : `<span style="color:var(--red);font-weight:600;">Please enter a valid UK postcode (e.g. SS11 8XR).</span>`)
+      : `Enter your UK postcode above; full street address is requested at checkout.`;
+    const rateNote = activeOpt.id === 'vexon_direct'
+      ? ` Flat rate £10.00 from Wickford (outlying areas confirmed on call).`
+      : '';
+    lawBox.innerHTML = `${pcStatus}${rateNote}${hasAlcohol ? '<br><strong>Challenge 25 Policy:</strong> Photo ID required at the door. Cannot be left in a safe place.' : ''}`;
+  } else {
+    lawBox.innerHTML = `<strong>Parcelforce Export (DDU):</strong> Full international delivery address requested at next step. Recipient settles local import/excise duties.`;
+  }
+
+  document.getElementById('subT').textContent = fmt(subtotalGBP);
+  document.getElementById('shipLabel').textContent = activeOpt.name.split('·')[0].trim();
+  document.getElementById('shipT').textContent = activeOpt.gbp === 0 ? 'FREE' : fmt(activeOpt.gbp);
+  document.getElementById('T').textContent = fmt(subtotalGBP + activeOpt.gbp);
+
+  if (S.fulfilMode === 'pickup') {
+    document.getElementById('bi').style.width = '100%';
+    document.getElementById('fp').textContent = 'FREE collection selected (Wickford or arranged location)';
+  } else if (S.shipCountry === 'UK') {
+    const pct = Math.min(100, (subtotalGBP / 150) * 100);
+    document.getElementById('bi').style.width = pct + '%';
+    document.getElementById('fp').textContent = subtotalGBP >= 150
+      ? 'Unlocked: FREE UK delivery on your order!'
+      : `Add ${fmt(150 - subtotalGBP)} more for FREE UK delivery`;
+  } else {
+    document.getElementById('bi').style.width = '100%';
+    document.getElementById('fp').textContent = 'Parcelforce Global Priority insured air dispatch';
+  }
+}
+
+function proceedCheckout() {
+  if (!S.cart.length) {
+    showToast('Add at least one pack to your basket first.');
+    return;
+  }
+  if (S.fulfilMode === 'delivery') {
+    if (S.shipCountry === 'UK' && !isValidUKPostcode(S.shipPostcode)) {
+      const pcInput = document.getElementById('shipPostcode');
+      pcInput.focus();
+      pcInput.style.borderColor = 'var(--red)';
+      showToast('Please enter a valid UK postcode (e.g. SS11 8XR) first.');
+      return;
+    }
+    if (S.shipCountry !== 'UK' && !S.shipPostcode.trim()) {
+      const pcInput = document.getElementById('shipPostcode');
+      pcInput.focus();
+      pcInput.style.borderColor = 'var(--red)';
+      showToast('Please enter your destination city or postal code.');
+      return;
+    }
+  }
+  document.getElementById('shipPostcode').style.borderColor = 'var(--ln)';
+  requireAge18(() => {
+    if (S.fulfilMode === 'delivery') {
+      openDeliveryAddressModal();
+    } else {
+      openOrderNotice('Basket Pickup');
+    }
+  });
+}
+
+function openDeliveryAddressModal() {
+  const pcFormatted = S.shipPostcode.trim().toUpperCase();
+  document.getElementById('md').innerHTML = `
+    <button class="x" onclick="ov.classList.remove('on')">×</button>
+    <div class="bx" style="grid-column:1/-1; padding:30px; text-align:center;">
+      <div class="logo">VEX<b>O</b>N<small>WINES</small></div>
+      <div class="eb" style="color:var(--red); margin-top:12px;">Step 2 of 2 · Delivery Details</div>
+      <h2 style="margin:6px 0 8px;">Where Should We Deliver?</h2>
+      <p style="color:var(--mu); max-width:460px; margin:0 auto; font-size:13.5px;">
+        Enter the recipient's full street address for your <strong>${S.shipTier === 'vexon_direct' ? 'Delivery by Vexon' : 'Parcelforce'}</strong> dispatch.
+      </p>
+
+      <form class="addr-form" onsubmit="event.preventDefault(); saveDeliveryAddress();">
+        <div class="w">
+          <label>Recipient Full Name *</label>
+          <input id="delName" required placeholder="Full name (must match photo ID at door)" value="${S.customerName}">
+        </div>
+        <div class="w">
+          <label>House Number &amp; Street Address *</label>
+          <input id="delStreet" required placeholder="e.g. 14 High Street, Flat 2" value="${S.customerAddress}">
+        </div>
+        <div>
+          <label>Town / City *</label>
+          <input id="delCity" required placeholder="e.g. Wickford / London" value="${S.customerCity}">
+        </div>
+        <div>
+          <label>${S.shipCountry === 'UK' ? 'UK Postcode *' : 'Postal Code / Country *'}</label>
+          <input id="delPostcode" required value="${pcFormatted}" placeholder="e.g. SS11 8XR">
+        </div>
+        <button type="submit" class="btn w" style="margin:6px 0 0;">Continue to Order Summary</button>
+      </form>
+    </div>
+  `;
+  ov.classList.add('on');
+}
+
+function saveDeliveryAddress() {
+  const name = document.getElementById('delName').value.trim();
+  const street = document.getElementById('delStreet').value.trim();
+  const city = document.getElementById('delCity').value.trim();
+  const pc = document.getElementById('delPostcode').value.trim().toUpperCase();
+
+  if (S.shipCountry === 'UK' && !isValidUKPostcode(pc)) {
+    showToast('Please enter a valid UK postcode (e.g. SS11 8XR).');
+    return;
+  }
+
+  S.customerName = name;
+  S.customerAddress = street;
+  S.customerCity = city;
+  S.shipPostcode = pc;
+  const sidePc = document.getElementById('shipPostcode');
+  if (sidePc) sidePc.value = pc;
+  renderCart();
+  openOrderNotice('Basket Delivery');
 }
 
 function openModal(id) {
@@ -371,7 +705,10 @@ function openModal(id) {
       <div class="eb" style="color:var(--red);">${p.c} · ${p.unit}</div>
       <h2 style="margin:6px 0 10px;">${p.n}</h2>
       <b style="font-size:24px; color:var(--ink); display:block; margin-bottom:10px;">${fmt(p.gbp)} <small style="font-size:13px; font-weight:500; color:var(--mu);">(${p.inStock ? p.unit : 'Out of Stock'})</small></b>
-      <p style="color:var(--mu); margin-bottom:14px;">${p.desc}</p>
+      <p style="color:var(--mu); margin-bottom:10px;">${p.desc}</p>
+      <div style="background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:10px 12px;font-size:12px;color:var(--mu);margin-bottom:14px;">
+        <strong style="color:var(--ink);">Pickup or Delivery:</strong> Free collection from Wickford (SS11 8XR), £10 flat-rate Delivery by Vexon, or Parcelforce UK &amp; Worldwide courier.
+      </div>
 
       <button class="add" style="padding:14px; font-size:16px;" ${p.inStock ? `onclick="addCartModal(${p.id})"` : 'disabled'}>${p.inStock ? `Add ${p.unit} to Basket` : 'Out of Stock'}</button>
       <button class="btn o" style="width:100%; margin-top:10px;" onclick="requireAge18(() => openOrderNotice('${p.n}'))">Call or Text +44 7534 297882</button>
@@ -402,7 +739,7 @@ function requireAge18(onConfirmed) {
       <div class="logo">VEX<b>O</b>N<small>WINES</small></div>
       <h2 style="margin:16px 0 8px;">Age Verification (18+)</h2>
       <p style="color:var(--mu); max-width:460px; margin:0 auto 14px; font-size:13.5px;">
-        In compliance with UK alcohol licensing regulations, please confirm that you and the recipient are at least 18 years old. Valid photo ID (Passport / Driving License) is required at delivery under Challenge 25 policy.
+        In compliance with UK alcohol licensing regulations, please confirm that you and the recipient are at least 18 years old. Valid photo ID (Passport / Driving License) is required at pickup or delivery under Challenge 25 policy.
       </p>
       <div class="btn-group" style="max-width:360px; margin:0 auto;">
         <button class="btn" id="confirm18Btn" style="margin:0;">I am 18+ — Confirm</button>
@@ -419,11 +756,36 @@ function requireAge18(onConfirmed) {
 
 function openOrderNotice(contextName) {
   const totalQty = S.cart.reduce((sum, item) => sum + item.qty, 0);
+  const subtotalGBP = S.cart.reduce((sum, item) => {
+    const p = P.find(prod => prod.id === item.id);
+    return sum + (p ? p.gbp * item.qty : 0);
+  }, 0);
+  const options = getFulfilmentOptions(subtotalGBP, totalQty);
+  const activeOpt = options.find(o => o.id === S.shipTier) || options[0];
   const totalText = document.getElementById('T').textContent;
   const repLabel = activeRep ? `Referral: ${activeRep.name} (/${currentRef})` : 'Referral: Direct';
 
+  let fulfilmentDetail = '';
+  if (totalQty > 0 && activeOpt) {
+    if (S.fulfilMode === 'pickup') {
+      const place = activeOpt.id === 'pickup_shop'
+        ? 'Vexon, 4-5 Hodgson Court, Wickford, SS11 8XR'
+        : 'Call to arrange location';
+      fulfilmentDetail = ` · Fulfilment: ${activeOpt.name} (${place})`;
+    } else {
+      const shipCost = activeOpt.gbp === 0 ? 'FREE' : fmt(activeOpt.gbp);
+      const fullAddr = [S.customerName, S.customerAddress, S.customerCity, S.shipPostcode.trim().toUpperCase(), S.shipCountry !== 'UK' ? S.shipCountry : ''].filter(Boolean).join(', ');
+      fulfilmentDetail = ` · Fulfilment: ${activeOpt.name.split('·')[0].trim()} (${shipCost}) · Deliver to: ${fullAddr}`;
+    }
+  }
+
+  const itemLines = S.cart.map(item => {
+    const p = P.find(prod => prod.id === item.id);
+    return p ? `${item.qty}x ${p.n}` : '';
+  }).filter(Boolean).join(', ');
+
   const summaryLine = totalQty > 0
-    ? `Selected: ${totalQty} pack(s) · Total: ${totalText} · ${repLabel}`
+    ? `Items: ${itemLines}${fulfilmentDetail} · Total: ${totalText} · ${repLabel}`
     : `Topic: ${contextName} · ${repLabel}`;
 
   const targetPhone = activeRep ? activeRep.phone : '+447534297882';
@@ -442,9 +804,9 @@ function openOrderNotice(contextName) {
       ${activeRep ? `<div class="rep-banner" style="margin-top:14px;">Referred by: ${activeRep.name} (Quote "${activeRep.name}" or /${currentRef} when calling)</div>` : ''}
 
       <div class="call-box">
-        <div style="font-size:11px; letter-spacing:.2em; color:var(--mu); text-transform:uppercase;">Direct Order Line</div>
+        <div style="font-size:11px; letter-spacing:.2em; color:var(--mu); text-transform:uppercase;">Vexon Order Ticket</div>
         <b>${displayPhone}</b>
-        <small style="color:#cfc4c1; display:block;">${summaryLine}</small>
+        <small style="color:#cfc4c1; display:block; line-height:1.5;">${summaryLine}</small>
       </div>
 
       <div class="btn-group" style="max-width:440px; margin:14px auto 0;">
@@ -453,7 +815,7 @@ function openOrderNotice(contextName) {
       </div>
 
       <p class="tiny-note" style="max-width:460px; margin:14px auto 0;">
-        Challenge 25 policy applies: Photo ID required upon delivery. Automated online payments scheduled for later phase.
+        Challenge 25 policy applies: Physical photo ID required upon pickup or delivery. Automated online payments scheduled for Phase 2.
       </p>
     </div>
   `;
