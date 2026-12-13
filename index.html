@@ -354,746 +354,908 @@ const P = [
   { id: 5, n: "Friends & Family Red Sweet Wine", c: "Red", gbp: 40, abv: 11, unit: "Pack of 6", inStock: true, desc: "Pack of 6 · Smooth and full-bodied red sweet wine perfect for sharing and dinner gatherings.", img: DIR + "Redsweetwine.png", bd: "Pack of 6" },
   { id: 6, n: "Friends & Family Rose Sweet Wine", c: "Rosé", gbp: 40, abv: 11, unit: "Pack of 6", inStock: true, desc: "Pack of 6 · Fruity and refreshing rosé sweet wine with delicate floral aromas.", img: DIR + "Rosesweetwine.png", bd: "Pack of 6" },
   { id: 7, n: "Friends & Family White Sweet Wine", c: "White", gbp: 40, abv: 11, unit: "Pack of 6", inStock: true, desc: "Pack of 6 · Crisp and approachable sweet white wine with balanced citrus undertones.", img: DIR + "Whitesweetwine.png", bd: "Pack of 6" },
-  { id: 8, n: "Vexon Sparkling White Sangria", c: "Sparkling", gbp: 36, abv: 8, unit: "Pack of 6", inStock: true, desc: "8% Alc · Pack of 6 · Crisp sparkling white sangria with bright citrus and orchard notes.", img: DIR + "sparkling-white-sangria.png", bd: "Sparkling" },
-  { id: 9, n: "Vexon Sparkling Red Sangria", c: "Sparkling", gbp: 36, abv: 8, unit: "Pack of 6", inStock: true, desc: "8% Alc · Pack of 6 · Lively sparkling red sangria with ripe berry and spiced warmth.", img: DIR + "sparkling-red-sangria.png", bd: "Sparkling" },
-  { id: 10, n: "Vexon Pure Apple Juice (0% Alc)", c: "Non-alcoholic", gbp: 24, abv: 0, unit: "Pack of 6", inStock: true, desc: "0% Alc · Pack of 6 · Crisp pressed apple juice for alcohol-free toasts and celebrations.", img: DIR + "pure-apple-juice.png", bd: "0% Alc" },
-  { id: 11, n: "Vexon Pure Grape Juice (0% Alc)", c: "Non-alcoholic", gbp: 24, abv: 0, unit: "Pack of 6", inStock: true, desc: "0% Alc · Pack of 6 · Rich, naturally sweet grape juice with zero alcohol.", img: DIR + "pure-grape-juice.png", bd: "0% Alc" },
-  { id: 12, n: "Vexon Pure Mango Juice (0% Alc)", c: "Non-alcoholic", gbp: 24, abv: 0, unit: "Pack of 6", inStock: true, desc: "0% Alc · Pack of 6 · Tropical Alphonso-style mango juice with zero alcohol.", img: DIR + "pure-mango-juice.png", bd: "0% Alc" },
-  { id: 13, n: "Vexon Pure Pineapple Juice (0% Alc)", c: "Non-alcoholic", gbp: 24, abv: 0, unit: "Pack of 6", inStock: true, desc: "0% Alc · Pack of 6 · Bright, refreshing pineapple juice with zero alcohol.", img: DIR + "pure-pineapple-juice.png", bd: "0% Alc" },
-  { id: 14, n: "Vexon Reserve Vodka", c: "Spirits", gbp: 54, abv: 40, unit: "Pack of 6", inStock: true, desc: "40% Alc · Pack of 6 · Clean, crisp small-batch style vodka suited for cocktails and events.", img: DIR + "vexon-vodka.png", bd: "40% Alc" },
-  { id: 15, n: "Vexon Heritage Cognac / Brandy", c: "Spirits", gbp: 62, abv: 40, unit: "Pack of 6", inStock: true, desc: "40% Alc · Pack of 6 · Warm oak, dried fruit, and smooth finish for evening pours.", img: DIR + "vexon-cognac.png", bd: "40% Alc" }
+  { id: 8, n: "Varna Semi Sweet Rosé Wine", c: "Rosé", gbp: 48, abv: 11, unit: "Pack of 6", inStock: true, desc: "11% Alc · Pack of 6 · Elegant semi-sweet rosé wine with crisp strawberry finish.", img: DIR + "varna-semi-sweet-ros.jpg", bd: "Pack of 6" },
+  { id: 9, n: "Velito Sparkling Rosé Fruit Wine", c: "Sparkling", gbp: 35, abv: 9.5, unit: "Pack of 6", inStock: true, desc: "9.5% Alc · Pack of 6 · Fine sparkling fruit wine with bright forest berry aromas.", img: DIR + "velito-sparkling-ros-fruit-wine.jpg", bd: "Pack of 6" },
+  { id: 10, n: "Velito Sparkling Red Fruit Wine", c: "Sparkling", gbp: 35, abv: 9.5, unit: "Pack of 6", inStock: true, desc: "9.5% Alc · Pack of 6 · Crisp and lively red sparkling fruit wine for celebrations.", img: DIR + "velito-sparkling-red-fruit-wine.jpg", bd: "Pack of 6" },
+  { id: 12, n: "Friends & Family Sangria (1L)", c: "Sparkling", gbp: 35, abv: 9, unit: "Pack of 12", inStock: true, desc: "9% Alc · Pack of 12 (1L) · Vibrant red fruit drink with refreshing citrus blend.", img: DIR + "Sangria.png", bd: "Pack of 12" },
+  { id: 13, n: "Eternia Sparkling Red Grape Juice (Bottle)", c: "Non-alcoholic", gbp: 12, abv: 0, unit: "Bottle", inStock: false, desc: "0% Alc · Currently out of stock · 100% natural grapes, rich non-alcoholic sparkling red grape juice.", img: DIR + "eternia-sparkling-red-grape-juice-non-alcoholic.jpg", bd: "Out of Stock" },
+  { id: 14, n: "Eternia Red Grape Juice (Can)", c: "Non-alcoholic", gbp: 8, abv: 0, unit: "Can", inStock: false, desc: "0% Alc · Currently out of stock · Chilled single-serve can of 100% natural red grape juice.", img: DIR + "eternia-red-grape-juice-can-non-alcoholic.jpg", bd: "Out of Stock" },
+  { id: 17, n: "Xtaz Vodka Premium", c: "Spirits", gbp: 28, abv: 38, unit: "1.0L", inStock: false, desc: "38% Alc · 1.0L · Currently out of stock · Mountain honey vodka.", img: DIR + "xtaz_vodka.png", bd: "Out of Stock" },
+  { id: 18, n: "Xtaz Gin", c: "Spirits", gbp: 28, abv: 38, unit: "1.0L", inStock: false, desc: "38% Alc · 1.0L · Currently out of stock · Classic juniper gin.", img: DIR + "xtaz_gin.png", bd: "Out of Stock" }
 ];
 
-const CATS = ["All", "Red", "Rosé", "Sparkling", "Spirits", "Non-alcoholic"];
-const CAT_IMGS = {
-  "All": DIR + "alexander-the-great-merlot.jpg",
-  "Red": DIR + "alexander-the-great-cabernet-sauvignon.jpg",
-  "Rosé": DIR + "Rosesweetwine.png",
-  "Sparkling": DIR + "sparkling-red-sangria.png",
-  "Spirits": DIR + "vexon-vodka.png",
-  "Non-alcoholic": DIR + "pure-grape-juice.png"
-};
-
-const DELIVERY_RATES = {
-  "London": 10,
-  "Wessex": 12,
-  "West Midlands": 12,
-  "Others": 15
-};
-
 let S = {
-  c: "All",
-  q: "",
+  cat: "All",
   sort: "feat",
+  q: "",
   cur: "GBP",
   cart: [],
+  ageVerified: false,
+  termsAccepted: false,
   fulfilMode: "pickup",
-  pickupMethod: "shop",
-  deliveryRegion: "London",
-  postcode: "",
+  shipRegion: "London",
+  shipPostcode: "",
+  shipTier: "pickup_shop",
   customerName: "",
   customerEmail: "",
   customerPhone: "",
   customerAddress: "",
-  paymentMethod: "card",
-  legalAccepted: false,
-  activeLegalTab: "privacy"
+  customerCity: "",
+  payMethod: "stripe"
 };
 
+function imgTag(src, alt, style = "") {
+  return `<img src="${src}" alt="${alt}" style="${style}" onerror="this.style.display='none';">`;
+}
+
 function fmt(gbp) {
-  const r = RATES[S.cur] || RATES.GBP;
-  const val = gbp * r.r;
-  if (S.cur === 'NGN') return r.s + Math.round(val).toLocaleString();
-  return r.s + val.toFixed(2);
+  const c = RATES[S.cur] || RATES.GBP;
+  const v = gbp * c.r;
+  return S.cur === 'NGN'
+    ? `${c.s}${Math.round(v).toLocaleString()}`
+    : `${c.s}${v.toFixed(2)}`;
 }
 
-function subtotalGBP() {
-  return S.cart.reduce((sum, item) => {
-    const prod = P.find(x => x.id === item.id);
-    return sum + (prod ? prod.gbp * item.qty : 0);
-  }, 0);
-}
-
-function shippingGBP() {
-  if (S.cart.length === 0) return 0;
-  if (S.fulfilMode === 'pickup') return 0;
-  return DELIVERY_RATES[S.deliveryRegion] ?? 10;
-}
-
-function grandTotalGBP() {
-  return subtotalGBP() + shippingGBP();
-}
-
-function toast(msg) {
+function showToast(msg) {
   const el = document.getElementById('t');
   el.textContent = msg;
   el.style.display = 'block';
-  clearTimeout(toast._tm);
-  toast._tm = setTimeout(() => { el.style.display = 'none'; }, 2800);
+  clearTimeout(window._tTimer);
+  window._tTimer = setTimeout(() => { el.style.display = 'none'; }, 3200);
 }
 
-function cat(c) {
-  S.c = c;
-  render();
-}
-
-function setFulfilMode(mode) {
-  S.fulfilMode = mode;
-  renderCart();
-}
-
-function setPickupMethod(m) {
-  S.pickupMethod = m;
-  renderCart();
-}
-
-function setShipRegion(reg) {
-  S.deliveryRegion = reg;
-  renderCart();
-}
-
-function setShipPostcode(val) {
-  S.postcode = val;
-  updateDeliveryAlerts();
-}
-
-function updateDeliveryAlerts() {
-  const note = document.getElementById('vxOutOfRangeNote');
-  if (!note) return;
-  if (S.fulfilMode === 'delivery' && S.deliveryRegion === 'Others') {
-    note.style.display = 'block';
-    note.innerHTML = '<strong>Outside core zones (Others):</strong> Please call or text <strong>+44 7534 297882</strong> to confirm delivery feasibility and timing for your postcode before completing payment.';
+function copyShopAddress() {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(SHOP_ADDRESS).then(() => showToast('Wickford shop address copied'));
   } else {
-    note.style.display = 'none';
-    note.innerHTML = '';
+    showToast(SHOP_ADDRESS);
   }
 }
 
-function renderHeroAndStory() {
-  const hl = document.getElementById('hl');
-  if (hl) {
-    hl.innerHTML = `
-      <img src="${DIR}alexander-the-great-merlot.jpg" alt="Alexander The Great Merlot">
-      <img src="${DIR}sparkling-white-sangria.png" alt="Vexon Sparkling White Sangria">
-    `;
-  }
-  const sb = document.getElementById('sb');
-  if (sb) {
-    sb.innerHTML = `<img src="${DIR}la-reserva-gamza-premium.png" alt="La Reserva Premium Gamza" style="max-height:340px;object-fit:contain;border-radius:10px;box-shadow:0 16px 32px #0009">`;
-  }
-}
+function openLegalModal(tab = 'privacy', afterAccept = null) {
+  const renderSheet = (activeTab) => {
+    const isPriv = activeTab === 'privacy';
+    document.getElementById('md').innerHTML = `
+      <button class="x" onclick="ov.classList.remove('on')">×</button>
+      <div class="bx" style="grid-column:1/-1; padding:30px; text-align:center;">
+        <div class="logo">VEX<b>O</b>N<small>WINES</small></div>
+        <div class="eb" style="color:var(--red); margin-top:10px;">Vexon Energy Ltd · UK</div>
+        <h2 style="margin:6px 0 12px;">Privacy &amp; Terms</h2>
 
-function renderCats() {
-  const el = document.getElementById('cats');
-  if (!el) return;
-  el.innerHTML = CATS.map(c => `
-    <button type="button" class="cat ${S.c === c ? 'on' : ''}" onclick="cat('${c}');location.hash='#shop'">
-      <img src="${CAT_IMGS[c] || DIR + 'alexander-the-great-merlot.jpg'}" alt="${c}">
-      <span>${c === 'Non-alcoholic' ? 'Juice (0% Alc)' : c}</span>
-    </button>
-  `).join('');
-}
-
-function renderToolbar() {
-  const tb = document.getElementById('tb');
-  if (!tb) return;
-  tb.innerHTML = `
-    ${CATS.map(c => `<button type="button" class="pill ${S.c === c ? 'on' : ''}" onclick="cat('${c}')">${c === 'Non-alcoholic' ? 'Juice (0% Alc)' : c}</button>`).join('')}
-    <select onchange="S.sort=this.value;render()">
-      <option value="feat" ${S.sort === 'feat' ? 'selected' : ''}>Featured</option>
-      <option value="low" ${S.sort === 'low' ? 'selected' : ''}>Price: Low to High</option>
-      <option value="high" ${S.sort === 'high' ? 'selected' : ''}>Price: High to Low</option>
-    </select>
-  `;
-}
-
-function filteredProducts() {
-  let list = P.slice();
-  if (S.c && S.c !== 'All') {
-    list = list.filter(x => x.c === S.c);
-  }
-  if (S.q && S.q.trim()) {
-    const q = S.q.trim().toLowerCase();
-    list = list.filter(x =>
-      x.n.toLowerCase().includes(q) ||
-      x.c.toLowerCase().includes(q) ||
-      x.desc.toLowerCase().includes(q)
-    );
-  }
-  if (S.sort === 'low') list.sort((a, b) => a.gbp - b.gbp);
-  if (S.sort === 'high') list.sort((a, b) => b.gbp - a.gbp);
-  return list;
-}
-
-function renderGrid() {
-  const list = filteredProducts();
-  document.getElementById('cn').textContent = list.length;
-  document.getElementById('curLabel').textContent = `${S.cur} (${RATES[S.cur]?.s || '£'})`;
-  const g = document.getElementById('g');
-  if (!list.length) {
-    g.innerHTML = `<p style="grid-column:1/-1;color:var(--mu)">No drinks match your current filter.</p>`;
-    return;
-  }
-  g.innerHTML = list.map(item => `
-    <div class="card ${item.inStock ? '' : 'oos'}">
-      <div class="stage" onclick="openProductModal(${item.id})">
-        <span class="bd ${item.inStock ? '' : 'oos-bd'}">${item.inStock ? item.bd : 'Sold Out'}</span>
-        <img src="${item.img}" alt="${item.n}">
-      </div>
-      <div class="info">
-        <div class="mt">${item.c} · ${item.abv}% ABV</div>
-        <h3 onclick="openProductModal(${item.id})" style="cursor:pointer">${item.n}</h3>
-        <div class="mt">${item.unit}</div>
-        <div class="pr"><b>${fmt(item.gbp)}</b><small>${item.inStock ? 'In stock' : 'Unavailable'}</small></div>
-        <button type="button" class="add" ${item.inStock ? '' : 'disabled'} onclick="addToCart(${item.id})">${item.inStock ? 'Add to basket' : 'Out of stock'}</button>
-      </div>
-    </div>
-  `).join('');
-}
-
-function addToCart(id) {
-  const prod = P.find(x => x.id === id);
-  if (!prod || !prod.inStock) return;
-  const existing = S.cart.find(x => x.id === id);
-  if (existing) existing.qty += 1;
-  else S.cart.push({ id, qty: 1 });
-  renderCart();
-  toast(`${prod.n} added to basket`);
-}
-
-function changeQty(id, delta) {
-  const idx = S.cart.findIndex(x => x.id === id);
-  if (idx === -1) return;
-  S.cart[idx].qty += delta;
-  if (S.cart[idx].qty <= 0) S.cart.splice(idx, 1);
-  renderCart();
-}
-
-function continueShopping() {
-  dr.classList.remove('on');
-  const shopEl = document.getElementById('shop');
-  if (shopEl) shopEl.scrollIntoView({ behavior: 'smooth' });
-}
-
-function renderCart() {
-  const totalCount = S.cart.reduce((s, x) => s + x.qty, 0);
-  document.getElementById('n').textContent = totalCount;
-
-  const sub = subtotalGBP();
-  const ship = shippingGBP();
-  const grand = grandTotalGBP();
-
-  const freeThreshold = 120;
-  const pct = Math.min(100, Math.round((sub / freeThreshold) * 100));
-  document.getElementById('bi').style.width = pct + '%';
-  document.getElementById('fp').textContent = S.fulfilMode === 'pickup'
-    ? 'Shop & arranged pickup from Wickford is always FREE.'
-    : (sub >= freeThreshold
-        ? 'Order qualifies for priority Vexon dispatch.'
-        : `Add ${fmt(Math.max(0, freeThreshold - sub))} more toward £120+ bundle tier.`);
-
-  const listEl = document.getElementById('L');
-  if (!S.cart.length) {
-    listEl.innerHTML = `<p style="color:var(--mu);font-size:13px;padding:14px 0">Your basket is empty. Add bottles or packs from the collection.</p>`;
-  } else {
-    listEl.innerHTML = S.cart.map(item => {
-      const prod = P.find(x => x.id === item.id);
-      if (!prod) return '';
-      return `
-        <div class="ln">
-          <img src="${prod.img}" alt="${prod.n}">
-          <div>
-            <strong style="display:block;font-size:13px">${prod.n}</strong>
-            <small style="color:var(--mu)">${fmt(prod.gbp)} each</small>
-          </div>
-          <div style="display:flex;align-items:center;gap:6px">
-            <button type="button" onclick="changeQty(${prod.id},-1)" style="width:24px;height:24px;border-radius:50%;border:1px solid var(--ln);background:#fff">−</button>
-            <span style="min-width:18px;text-align:center;font-weight:600">${item.qty}</span>
-            <button type="button" onclick="changeQty(${prod.id},1)" style="width:24px;height:24px;border-radius:50%;border:1px solid var(--ln);background:#fff">+</button>
-          </div>
+        <div class="legal-tabs" style="max-width:520px;margin:0 auto 12px;">
+          <button type="button" class="legal-tab ${isPriv ? 'on' : ''}" id="tabPriv">Privacy Policy</button>
+          <button type="button" class="legal-tab ${!isPriv ? 'on' : ''}" id="tabTerms">Terms &amp; Conditions</button>
         </div>
-      `;
-    }).join('');
-  }
 
-  const tabPickup = document.getElementById('tabPickup');
-  const tabDelivery = document.getElementById('tabDelivery');
-  const geoRow = document.getElementById('deliveryGeoRow');
-  const optsEl = document.getElementById('vxOptions');
-  const lawEl = document.getElementById('vxLawNote');
-
-  if (S.fulfilMode === 'pickup') {
-    tabPickup.classList.add('on');
-    tabDelivery.classList.remove('on');
-    geoRow.style.display = 'none';
-    optsEl.innerHTML = `
-      <button type="button" class="vx-opt ${S.pickupMethod === 'shop' ? 'on' : ''}" onclick="setPickupMethod('shop')">
-        <div><b>Pickup @ Vexon Shop</b><small>${SHOP_ADDRESS}</small></div>
-        <span class="vx-price">FREE</span>
-      </button>
-      <button type="button" class="vx-opt ${S.pickupMethod === 'arrange' ? 'on' : ''}" onclick="setPickupMethod('arrange')">
-        <div><b>Call to Arrange Location</b><small>Call/text +44 7534 297882 to agree collection spot</small></div>
-        <span class="vx-price">FREE</span>
-      </button>
-    `;
-    document.getElementById('shipLabel').textContent = S.pickupMethod === 'arrange' ? 'Arranged Pickup' : 'Shop Pickup';
-    document.getElementById('shipT').textContent = 'FREE';
-  } else {
-    tabPickup.classList.remove('on');
-    tabDelivery.classList.add('on');
-    geoRow.style.display = 'grid';
-    document.getElementById('shipRegion').value = S.deliveryRegion;
-    document.getElementById('shipPostcode').value = S.postcode;
-    const rateGBP = DELIVERY_RATES[S.deliveryRegion] ?? 10;
-    optsEl.innerHTML = `
-      <div class="vx-opt on">
-        <div><b>Delivery by Vexon (${S.deliveryRegion})</b><small>Direct Vexon delivery · Postcode &amp; address at next step</small></div>
-        <span class="vx-price">${fmt(rateGBP)}</span>
-      </div>
-    `;
-    document.getElementById('shipLabel').textContent = `Delivery (${S.deliveryRegion})`;
-    document.getElementById('shipT').textContent = fmt(rateGBP);
-  }
-
-  lawEl.innerHTML = '<strong>UK Age &amp; Licensing Notice:</strong> Alcohol sales are strictly 18+ under the Licensing Act 2003. Challenge 25 photo ID may be required at collection or delivery.';
-  updateDeliveryAlerts();
-
-  document.getElementById('subT').textContent = fmt(sub);
-  document.getElementById('T').textContent = fmt(grand);
-}
-
-function render() {
-  renderHeroAndStory();
-  renderCats();
-  renderToolbar();
-  renderGrid();
-  renderCart();
-}
-
-function openProductModal(id) {
-  const item = P.find(x => x.id === id);
-  if (!item) return;
-  const md = document.getElementById('md');
-  md.style.gridTemplateColumns = '.85fr 1.15fr';
-  md.innerHTML = `
-    <button type="button" class="x" onclick="ov.classList.remove('on')">×</button>
-    <div class="stage"><img src="${item.img}" alt="${item.n}"></div>
-    <div class="bx">
-      <div class="eb" style="color:var(--red)">${item.c} · ${item.abv}% ABV</div>
-      <h2 style="font-size:32px;margin:8px 0">${item.n}</h2>
-      <div class="mt" style="margin-bottom:12px">${item.unit} · ${item.inStock ? 'In stock' : 'Out of stock'}</div>
-      <p style="color:var(--mu);font-size:14px">${item.desc}</p>
-      <div style="font-size:24px;font-weight:700;margin:16px 0">${fmt(item.gbp)}</div>
-      <button type="button" class="btn" style="margin:0" ${item.inStock ? '' : 'disabled'} onclick="addToCart(${item.id});ov.classList.remove('on');dr.classList.add('on')">Add to basket</button>
-    </div>
-  `;
-  document.getElementById('ov').classList.add('on');
-}
-
-function getLegalHtml(tab) {
-  if (tab === 'terms') {
-    return `
-      <strong>Vexon Wines — Terms &amp; Conditions</strong>
-      <ul>
-        <li><strong>Age Requirement (18+):</strong> By ordering alcohol, you confirm you are aged 18 or over. Under Challenge 25, physical photo ID may be checked at pickup or delivery.</li>
-        <li><strong>Pickup &amp; Delivery by Vexon:</strong> Free pickup is available from 4-5 Hodgson Court, Wickford, SS11 8XR or by arranged handover. Delivery by Vexon covers London, Wessex, West Midlands, and Others (please contact +44 7534 297882 for Others).</li>
-        <li><strong>Orders &amp; Payment:</strong> Order tickets are confirmed upon receipt of payment or arranged terms with Vexon Energy Ltd.</li>
-      </ul>
-    `;
-  }
-  return `
-    <strong>Vexon Wines — Privacy Policy</strong>
-    <ul>
-      <li><strong>Data We Collect:</strong> We collect your name, email, phone number (when required for arranged/out-of-zone delivery), and delivery/pickup details solely to process and fulfill your order or trade enquiry.</li>
-      <li><strong>Notifications:</strong> Order notifications are sent directly to the store recipient address configured for Vexon Wines.</li>
-      <li><strong>Retention &amp; Contact:</strong> Contact <strong>francis.onwuka@vexonenergy.com</strong> regarding data requests.</li>
-    </ul>
-  `;
-}
-
-function openLegalModal(initialTab = 'privacy') {
-  S.activeLegalTab = initialTab;
-  const md = document.getElementById('md');
-  md.style.gridTemplateColumns = '1fr';
-  md.innerHTML = `
-    <button type="button" class="x" onclick="ov.classList.remove('on')">×</button>
-    <div class="bx">
-      <div class="eb" style="color:var(--red)">Vexon Energy Ltd</div>
-      <h2 style="font-size:32px;margin:6px 0 14px">Privacy Policy &amp; Terms</h2>
-      <div class="legal-tabs">
-        <button type="button" id="ltPrivacy" class="legal-tab ${initialTab === 'privacy' ? 'on' : ''}" onclick="switchLegalTab('privacy')">Privacy Policy</button>
-        <button type="button" id="ltTerms" class="legal-tab ${initialTab === 'terms' ? 'on' : ''}" onclick="switchLegalTab('terms')">Terms &amp; Conditions</button>
-      </div>
-      <div class="legal-sheet" id="legalSheetBody">${getLegalHtml(initialTab)}</div>
-      <button type="button" class="btn" style="margin-top:14px" onclick="ov.classList.remove('on')">Close</button>
-    </div>
-  `;
-  document.getElementById('ov').classList.add('on');
-}
-
-function switchLegalTab(tab) {
-  S.activeLegalTab = tab;
-  document.getElementById('ltPrivacy').classList.toggle('on', tab === 'privacy');
-  document.getElementById('ltTerms').classList.toggle('on', tab === 'terms');
-  document.getElementById('legalSheetBody').innerHTML = getLegalHtml(tab);
-}
-
-function start18Gate(onVerified) {
-  const md = document.getElementById('md');
-  md.style.gridTemplateColumns = '1fr';
-  md.innerHTML = `
-    <button type="button" class="x" onclick="ov.classList.remove('on')">×</button>
-    <div class="bx" style="text-align:center;max-width:480px;margin:0 auto">
-      <div class="eb" style="color:var(--red)">UK Licensing Act 2003 · Challenge 25</div>
-      <h2 style="font-size:34px;margin:8px 0">Are you 18 or over?</h2>
-      <p style="color:var(--mu);font-size:13.5px">Please confirm you meet the legal age requirement to purchase or receive alcohol in the UK. Photo ID may be checked on arrival.</p>
-      <div class="btn-group">
-        <button type="button" class="btn" style="margin:0" id="btnYes18">Yes, I am 18+</button>
-        <button type="button" class="btn o" style="margin:0;color:var(--ink);border-color:var(--ln)" onclick="ov.classList.remove('on');toast('Under-18 alcohol orders are not permitted')">Under 18</button>
-      </div>
-    </div>
-  `;
-  document.getElementById('btnYes18').onclick = () => {
-    ov.classList.remove('on');
-    onVerified();
-  };
-  document.getElementById('ov').classList.add('on');
-}
-
-function beginBasketCheckout() {
-  if (!S.cart.length) {
-    toast('Your basket is empty');
-    return;
-  }
-  dr.classList.remove('on');
-  start18Gate(() => openCustomerInfoStep('Basket Order'));
-}
-
-function openCustomerInfoStep(sourceLabel) {
-  const needsPhone = S.fulfilMode === 'delivery' && S.deliveryRegion === 'Others';
-  const needsAddress = S.fulfilMode === 'delivery';
-  const md = document.getElementById('md');
-  md.style.gridTemplateColumns = '1fr';
-  md.innerHTML = `
-    <button type="button" class="x" onclick="ov.classList.remove('on')">×</button>
-    <div class="bx">
-      <div class="eb" style="color:var(--red)">${sourceLabel}</div>
-      <h2 style="font-size:32px;margin:6px 0 6px">Customer &amp; fulfilment details</h2>
-      <p style="color:var(--mu);font-size:13px;margin:0 0 12px">
-        Mode: <strong>${S.fulfilMode === 'pickup' ? (S.pickupMethod === 'arrange' ? 'Call to Arrange Pickup (FREE)' : 'Pickup @ Vexon Shop (FREE)') : `Delivery by Vexon — ${S.deliveryRegion} (${S.postcode || 'Postcode'})`}</strong> · Total: <strong>${fmt(grandTotalGBP())}</strong>
-      </p>
-      <form id="custForm" class="co-form" onsubmit="event.preventDefault(); submitOrderTicket('${sourceLabel.replace(/'/g, "\\'")}');">
-        <div>
-          <label>Full Name *</label>
-          <input id="coName" value="${S.customerName.replace(/"/g, '&quot;')}" required placeholder="Your full name">
+        <div class="legal-sheet" style="max-width:520px;margin:0 auto;">
+          ${isPriv ? `
+            <strong>Privacy Policy</strong>
+            <ul>
+              <li>We collect your name, email, phone/WhatsApp, order items, and delivery address/postcode (when delivery is selected) to process and fulfil your order.</li>
+              <li>Data is handled in line with UK data protection standards (UK GDPR &amp; Data Protection Act 2018) and is never sold to third parties.</li>
+              <li>Card payments are handled securely via Stripe; card details are never stored on this site.</li>
+              <li>Questions or data requests: <strong>francis.onwuka@vexonenergy.com</strong> or <strong>+44 7534 297882</strong>.</li>
+            </ul>
+          ` : `
+            <strong>Terms &amp; Conditions</strong>
+            <ul>
+              <li><strong>18+ &amp; Challenge 25:</strong> Alcohol is strictly for ages 18+ under the UK Licensing Act 2003. Photo ID may be requested at collection or delivery; alcohol is never left unattended.</li>
+              <li><strong>Pickup &amp; Delivery:</strong> Free shop pickup at 4-5 Hodgson Court, Wickford, SS11 8XR, or arranged collection. Delivery covers London, Wessex, West Midlands, and Others (please call or text +44 7534 297882 for Others).</li>
+              <li><strong>Orders &amp; Pricing:</strong> Totals reflect your selected items and delivery option; stock is subject to availability.</li>
+              <li>Please drink responsibly — <a href="https://www.drinkaware.co.uk" target="_blank" rel="noopener" style="text-decoration:underline;color:var(--red)">drinkaware.co.uk</a>.</li>
+            </ul>
+          `}
         </div>
-        <div>
-          <label>Email Address *</label>
-          <input id="coEmail" type="email" value="${S.customerEmail.replace(/"/g, '&quot;')}" required placeholder="you@example.com">
-        </div>
-        ${needsPhone ? `
-          <div class="w">
-            <label>Phone / Text Number (Required for Others zone) *</label>
-            <input id="coPhone" type="tel" value="${S.customerPhone.replace(/"/g, '&quot;')}" required placeholder="+44 ...">
-          </div>
-        ` : ''}
-        ${needsAddress ? `
-          <div class="w">
-            <label>Delivery Street Address &amp; Postcode *</label>
-            <input id="coAddr" value="${(S.customerAddress || S.postcode).replace(/"/g, '&quot;')}" required placeholder="Street address, town, postcode">
-          </div>
-        ` : ''}
-        <div class="w">
-          <label>Payment Method</label>
-          <div class="pay-methods">
-            <button type="button" id="pmCard" class="pay-m ${S.paymentMethod === 'card' ? 'on' : ''}" onclick="S.paymentMethod='card';document.getElementById('pmCard').classList.add('on');document.getElementById('pmArrange').classList.remove('on')">Card / Stripe</button>
-            <button type="button" id="pmArrange" class="pay-m ${S.paymentMethod === 'arrange' ? 'on' : ''}" onclick="S.paymentMethod='arrange';document.getElementById('pmArrange').classList.add('on');document.getElementById('pmCard').classList.remove('on')">Confirm with Vexon</button>
-          </div>
-        </div>
-        <label class="chk-row w">
-          <input type="checkbox" id="coLegalChk" ${S.legalAccepted ? 'checked' : ''} required>
-          <span>I confirm I am 18+ and agree to the <a href="#legal" onclick="ov.classList.remove('on');openLegalModal('privacy')" style="text-decoration:underline;color:var(--red)">Privacy Policy</a> and <a href="#legal" onclick="ov.classList.remove('on');openLegalModal('terms')" style="text-decoration:underline;color:var(--red)">Terms &amp; Conditions</a>.</span>
+
+        <label class="chk-row" style="max-width:520px;margin:12px auto 0;">
+          <input type="checkbox" id="modalAgreeChk" ${S.termsAccepted ? 'checked' : ''}>
+          <span>I have read and agree to the <strong>Privacy Policy</strong> and <strong>Terms &amp; Conditions</strong> (including 18+ Challenge 25 rules).</span>
         </label>
-        <button type="submit" class="btn w" id="btnCreateTicket" style="margin:6px 0 0">Create Ticket &amp; Proceed</button>
-      </form>
-    </div>
-  `;
-  document.getElementById('ov').classList.add('on');
-}
 
-function loadTrackedOrders() {
-  try {
-    return JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || '[]');
-  } catch (_) {
-    return [];
-  }
-}
-
-function saveTrackedOrder(order) {
-  const list = loadTrackedOrders();
-  list.unshift(order);
-  localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(list.slice(0, 30)));
-}
-
-async function submitOrderTicket(sourceLabel) {
-  const name = (document.getElementById('coName')?.value || '').trim();
-  const email = (document.getElementById('coEmail')?.value || '').trim();
-  const phone = (document.getElementById('coPhone')?.value || S.customerPhone || '').trim();
-  const address = (document.getElementById('coAddr')?.value || S.customerAddress || S.postcode || '').trim();
-  const agreed = Boolean(document.getElementById('coLegalChk')?.checked);
-
-  if (!name || !email || !agreed) {
-    toast('Please complete required fields and accept terms');
-    return;
-  }
-
-  S.customerName = name;
-  S.customerEmail = email;
-  S.customerPhone = phone;
-  S.customerAddress = address;
-  S.legalAccepted = agreed;
-
-  const btn = document.getElementById('btnCreateTicket');
-  if (btn) {
-    btn.disabled = true;
-    btn.textContent = 'Creating Ticket…';
-  }
-
-  const orderId = 'VX-' + Math.floor(100000 + Math.random() * 900000);
-  const itemsSummary = S.cart.length
-    ? S.cart.map(c => {
-        const prod = P.find(x => x.id === c.id);
-        return `${c.qty}x ${prod ? prod.n : 'Item #' + c.id}`;
-      }).join(' | ')
-    : sourceLabel;
-
-  const subFormatted = fmt(subtotalGBP());
-  const shipFormatted = shippingGBP() === 0 ? 'FREE' : fmt(shippingGBP());
-  const totalFormatted = fmt(grandTotalGBP());
-  const fulfilmentSummary = S.fulfilMode === 'pickup'
-    ? (S.pickupMethod === 'arrange' ? 'Pickup (Call to Arrange)' : `Pickup @ Vexon Shop (${SHOP_ADDRESS})`)
-    : `Delivery by Vexon (${S.deliveryRegion}${S.postcode ? ', ' + S.postcode : ''})`;
-
-  const orderRecord = {
-    orderId,
-    createdAt: new Date().toISOString(),
-    source: sourceLabel,
-    customerName: name,
-    customerEmail: email,
-    customerPhone: phone,
-    customerAddress: address,
-    fulfilment: fulfilmentSummary,
-    paymentMethod: S.paymentMethod,
-    paymentStatus: 'Pending Payment / Ticket Created',
-    items: itemsSummary,
-    subtotal: subFormatted,
-    shipping: shipFormatted,
-    total: totalFormatted,
-    ref: currentRef || 'direct'
+        <div style="max-width:520px;margin:12px auto 0;">
+          <button type="button" class="btn" id="modalAcceptBtn" style="margin:0;width:100%;">Accept &amp; Continue</button>
+        </div>
+      </div>
+    `;
+    document.getElementById('tabPriv').onclick = () => renderSheet('privacy');
+    document.getElementById('tabTerms').onclick = () => renderSheet('terms');
+    document.getElementById('modalAcceptBtn').onclick = () => {
+      const checked = document.getElementById('modalAgreeChk')?.checked;
+      if (!checked) {
+        showToast('Please tick the box to accept first.');
+        return;
+      }
+      S.termsAccepted = true;
+      if (typeof afterAccept === 'function') {
+        afterAccept();
+      } else {
+        ov.classList.remove('on');
+        showToast('Privacy & Terms accepted');
+      }
+    };
   };
 
-  saveTrackedOrder(orderRecord);
-
-  const payload = {
-    access_key: WEB3FORMS_ACCESS_KEY,
-    subject: `Vexon Order ${orderId} — ${name} (${totalFormatted})`,
-    from_name: "Vexon Wines",
-    replyto: email,
-    order_id: orderId,
-    source: sourceLabel,
-    customer_name: name,
-    customer_email: email,
-    customer_phone: phone || "N/A",
-    fulfilment: fulfilmentSummary,
-    delivery_address: address || "N/A",
-    payment_method: S.paymentMethod,
-    items: itemsSummary,
-    subtotal: subFormatted,
-    shipping: shipFormatted,
-    total: totalFormatted,
-    referral: currentRef || "direct"
-  };
-
-  let emailSent = false;
-  try {
-    const res = await fetch(ORDER_DISPATCH_ENDPOINT, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json'
-      },
-      body: JSON.stringify(payload)
-    });
-    const data = await res.json().catch(() => ({}));
-    emailSent = Boolean(res.ok && data.success);
-  } catch (_) {
-    emailSent = false;
-  }
-
-  let stripeSessionUrl = STRIPE_CONFIG.paymentLinkUrl || '';
-  if (S.paymentMethod === 'card' && !stripeSessionUrl && STRIPE_CONFIG.createSessionEndpoint) {
-    try {
-      const sRes = await fetch(STRIPE_CONFIG.createSessionEndpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          orderId,
-          customerName: name,
-          customerEmail: email,
-          amountGBP: grandTotalGBP(),
-          currency: S.cur,
-          items: S.cart,
-          fulfilment: fulfilmentSummary
-        })
-      });
-      if (sRes.ok) {
-        const sData = await sRes.json().catch(() => ({}));
-        if (sData.url) stripeSessionUrl = sData.url;
-      }
-    } catch (_) {}
-  }
-
-  S.cart = [];
-  renderCart();
-
-  const md = document.getElementById('md');
-  md.style.gridTemplateColumns = '1fr';
-  md.innerHTML = `
-    <button type="button" class="x" onclick="ov.classList.remove('on')">×</button>
-    <div class="bx">
-      <div class="eb" style="color:var(--red)">Order Ticket Created</div>
-      <h2 style="font-size:32px;margin:6px 0">Reference ${orderId}</h2>
-      <div class="receipt-box">
-        <b>${orderId} · ${totalFormatted}</b>
-        <div><strong>Customer:</strong> ${name} (${email})</div>
-        <div><strong>Fulfilment:</strong> ${fulfilmentSummary}</div>
-        <div><strong>Items:</strong> ${itemsSummary}</div>
-        <div><strong>Order Email Dispatch:</strong> ${emailSent ? 'Sent via Web3Forms' : 'Recorded locally (check Web3Forms if offline)'}</div>
-      </div>
-      ${stripeSessionUrl ? `
-        <a class="btn" style="width:100%;margin-top:12px" href="${stripeSessionUrl}" target="_blank" rel="noopener">Proceed to Stripe Payment</a>
-      ` : `
-        <p style="color:var(--mu);font-size:12.5px;margin-top:12px">Keep Order ID <strong>${orderId}</strong> to track status via <strong>Track Order</strong> in the header, or contact <strong>+44 7534 297882</strong> for payment/fulfilment coordination.</p>
-      `}
-      <div class="btn-group">
-        <button type="button" class="btn" style="margin:0" onclick="openTrackModal('${orderId}')">Track This Order</button>
-        <button type="button" class="btn o" style="margin:0;color:var(--ink);border-color:var(--ln)" onclick="ov.classList.remove('on')">Done</button>
-      </div>
-    </div>
-  `;
+  renderSheet(tab);
+  ov.classList.add('on');
 }
 
-function openTrackModal(prefillId = '') {
-  const md = document.getElementById('md');
-  md.style.gridTemplateColumns = '1fr';
-  md.innerHTML = `
-    <button type="button" class="x" onclick="ov.classList.remove('on')">×</button>
-    <div class="bx">
-      <div class="eb" style="color:var(--red)">Order Lookup</div>
-      <h2 style="font-size:32px;margin:6px 0 10px">Track your order</h2>
-      <div style="display:flex;gap:8px">
-        <input id="trkInput" value="${prefillId.replace(/"/g, '&quot;')}" placeholder="Enter Order ID (e.g. VX-123456) or email">
-        <button type="button" class="btn" style="margin:0;white-space:nowrap" onclick="runOrderLookup()">Lookup</button>
-      </div>
-      <div id="trkResult"></div>
-    </div>
-  `;
-  document.getElementById('ov').classList.add('on');
-  if (prefillId) runOrderLookup();
-}
-
-async function runOrderLookup() {
-  const query = (document.getElementById('trkInput')?.value || '').trim().toLowerCase();
-  const resEl = document.getElementById('trkResult');
-  if (!resEl) return;
-  const orders = loadTrackedOrders();
-  const match = orders.find(o =>
-    o.orderId.toLowerCase() === query ||
-    o.customerEmail.toLowerCase() === query ||
-    (o.customerPhone && o.customerPhone.toLowerCase().includes(query))
-  ) || (query ? orders.find(o => o.orderId.toLowerCase().includes(query)) : orders[0]);
-
-  if (!match) {
-    resEl.innerHTML = `<div class="trk-card">No matching order found on this device. Check your Order ID or email address.</div>`;
-    return;
-  }
-
-  let statusText = match.paymentStatus || 'Ticket Created';
-  if (STRIPE_CONFIG.orderStatusEndpoint) {
-    try {
-      const r = await fetch(`${STRIPE_CONFIG.orderStatusEndpoint}?orderId=${encodeURIComponent(match.orderId)}`);
-      if (r.ok) {
-        const d = await r.json().catch(() => ({}));
-        if (d.status) statusText = d.status;
-      }
-    } catch (_) {}
-  }
-
-  resEl.innerHTML = `
-    <div class="trk-card">
-      <span class="trk-badge">${match.orderId}</span>
-      <div><strong>Status:</strong> ${statusText}</div>
-      <div><strong>Customer:</strong> ${match.customerName} (${match.customerEmail})</div>
-      <div><strong>Fulfilment:</strong> ${match.fulfilment}</div>
-      <div><strong>Items:</strong> ${match.items}</div>
-      <div><strong>Total:</strong> ${match.total}</div>
-      <div class="trk-steps">
-        <div class="trk-step done"><strong>1. Ticket Created</strong><br>Order logged</div>
-        <div class="trk-step ${statusText.toLowerCase().includes('paid') ? 'done' : ''}"><strong>2. Payment</strong><br>${statusText}</div>
-        <div class="trk-step"><strong>3. Fulfilment</strong><br>Vexon dispatch / pickup</div>
-      </div>
-    </div>
-  `;
-}
-
-function loadReviews() {
+function getReviews() {
   try {
     const saved = JSON.parse(localStorage.getItem(REVIEWS_STORAGE_KEY) || 'null');
     return Array.isArray(saved) && saved.length ? saved : DEFAULT_REVIEWS;
-  } catch (_) {
+  } catch (e) {
     return DEFAULT_REVIEWS;
   }
 }
 
 function renderReviews() {
-  const el = document.getElementById('revList');
-  if (!el) return;
-  const list = loadReviews();
-  el.innerHTML = list.map(r => {
+  const list = getReviews();
+  const box = document.getElementById('revList');
+  if (!box) return;
+  box.innerHTML = list.map(r => {
     const stars = '★'.repeat(Number(r.rating) || 5) + '☆'.repeat(Math.max(0, 5 - (Number(r.rating) || 5)));
     return `
       <div class="rev-card">
         <div class="rev-stars">${stars}</div>
-        <p class="rev-quote">“${r.comment}”</p>
-        <div class="rev-author">${r.author}</div>
+        <p class="rev-quote">"${r.comment}"</p>
+        <div class="rev-author">— ${r.author}</div>
       </div>
     `;
   }).join('');
 }
 
 function addCustomerReview(formEl) {
-  const author = (formEl.author?.value || '').trim();
-  const rating = Number(formEl.rating?.value || 5);
-  const comment = (formEl.comment?.value || '').trim();
+  const author = (formEl.author.value || '').trim();
+  const rating = Number(formEl.rating.value || 5);
+  const comment = (formEl.comment.value || '').trim();
   if (!author || !comment) return;
-  const list = loadReviews();
-  list.unshift({ author, rating, comment });
-  localStorage.setItem(REVIEWS_STORAGE_KEY, JSON.stringify(list.slice(0, 20)));
+  const next = [{ author, rating, comment }, ...getReviews()].slice(0, 20);
+  localStorage.setItem(REVIEWS_STORAGE_KEY, JSON.stringify(next));
   formEl.reset();
   renderReviews();
-  toast('Review posted');
+  showToast('Review added');
 }
 
-if (activeRep && activeRep.phone) {
-  const topLine = document.getElementById('topLine');
-  if (topLine) topLine.textContent = activeRep.phone;
+function getSavedOrders() {
+  try {
+    return JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || '[]');
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveTrackedOrder(record) {
+  const existing = getSavedOrders().filter(item => item.orderId !== record.orderId);
+  existing.unshift(record);
+  localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(existing.slice(0, 50)));
+}
+
+function updateTrackedOrderStatus(orderId, newStatus, paidFlag) {
+  const list = getSavedOrders();
+  const updated = list.map(o => o.orderId === orderId
+    ? { ...o, status: newStatus, paymentConfirmed: Boolean(paidFlag) }
+    : o
+  );
+  localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(updated));
+  return updated;
+}
+
+function getFulfilmentOptions(subtotalGBP, totalPacks) {
+  if (totalPacks === 0) return [];
+
+  if (S.fulfilMode === 'pickup') {
+    return [
+      {
+        id: 'pickup_shop',
+        name: 'Pickup @ Vexon Shop',
+        eta: '4-5 Hodgson Court, Wickford, SS11 8XR · FREE',
+        gbp: 0
+      },
+      {
+        id: 'pickup_arrange',
+        name: 'Call to Arrange Location',
+        eta: 'Agree on a convenient collection spot by phone/text · FREE',
+        gbp: 0
+      }
+    ];
+  }
+
+  if (subtotalGBP >= 150) {
+    return [
+      {
+        id: 'vexon_free',
+        name: `Delivery by Vexon (${S.shipRegion})`,
+        eta: 'Complimentary delivery on orders £150+',
+        gbp: 0
+      }
+    ];
+  }
+
+  const regionRates = {
+    'London': { rate: 10.00, note: '£10.00 flat rate for London delivery' },
+    'Wessex': { rate: 12.00, note: '£12.00 flat rate for Wessex delivery' },
+    'West Midlands': { rate: 12.00, note: '£12.00 flat rate for West Midlands delivery' },
+    'Others': { rate: 15.00, note: 'Outside core zones — call to arrange & confirm delivery' }
+  };
+  const chosen = regionRates[S.shipRegion] || regionRates['Others'];
+
+  return [
+    {
+      id: 'vexon_region_flat',
+      name: `Delivery by Vexon (${S.shipRegion})`,
+      eta: chosen.note,
+      gbp: chosen.rate
+    }
+  ];
+}
+
+function setFulfilMode(mode) {
+  S.fulfilMode = mode;
+  S.shipTier = mode === 'pickup' ? 'pickup_shop' : 'vexon_region_flat';
+  renderCart();
+}
+
+function setShipRegion(val) {
+  S.shipRegion = val;
+  S.shipTier = 'vexon_region_flat';
+  renderCart();
+}
+
+function setShipPostcode(val) {
+  S.shipPostcode = val;
+  renderCart();
+}
+
+function selectShipTier(id) {
+  S.shipTier = id;
+  renderCart();
+}
+
+function continueShopping() {
+  dr.classList.remove('on');
+  document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
+}
+
+function cat(categoryName) {
+  S.cat = categoryName;
+  document.querySelectorAll('.pill').forEach(el => {
+    el.classList.toggle('on', el.textContent.includes(categoryName));
+  });
+  render();
+}
+
+function render() {
+  document.getElementById('curLabel').textContent = `${S.cur} (${RATES[S.cur].s})`;
+
+  document.getElementById('hl').innerHTML = `
+    ${imgTag("/f&f edit.png", "Friends & Family Collection")}
+    ${imgTag("/vexon.png", "Vexon Wines Collection")}
+  `;
+
+  document.getElementById('sb').innerHTML = imgTag(
+    "/IMG_4188.jpg",
+    "Vexon cellar & heritage collection",
+    "width:100%; height:100%; max-height:360px; object-fit:contain; border-radius:10px;"
+  );
+
+  const catsList = [
+    { name: "All", img: DIR + "alexander-the-great-merlot.jpg" },
+    { name: "Red", img: DIR + "alexander-the-great-cabernet-sauvignon.jpg" },
+    { name: "Rosé", img: DIR + "Rosesweetwine.png" },
+    { name: "Sparkling", img: DIR + "velito-sparkling-ros-fruit-wine.jpg" },
+    { name: "Spirits", img: DIR + "xtaz_vodka.png" },
+    { name: "Non-alcoholic", img: DIR + "eternia-sparkling-red-grape-juice-non-alcoholic.jpg" }
+  ];
+  document.getElementById('cats').innerHTML = catsList.map(c => `
+    <button class="cat ${S.cat === c.name ? 'on' : ''}" onclick="cat('${c.name}')">
+      ${imgTag(c.img, c.name)}
+      <span>${c.name}</span>
+    </button>
+  `).join('');
+
+  const navCats = ["All", "Red", "Rosé", "White", "Sparkling", "Spirits", "Non-alcoholic"];
+  document.getElementById('tb').innerHTML = navCats.map(c => `
+    <button class="pill ${S.cat === c ? 'on' : ''}" onclick="cat('${c}')">${c}</button>
+  `).join('') + `
+    <select onchange="S.sort=this.value;render()">
+      <option value="feat">Featured</option>
+      <option value="asc">Price: Low to High</option>
+      <option value="desc">Price: High to Low</option>
+    </select>
+  `;
+
+  let list = P.filter(p => {
+    const okC = S.cat === 'All' || p.c === S.cat || (S.cat === 'White' && p.n.includes('White'));
+    const okQ = !S.q || p.n.toLowerCase().includes(S.q.toLowerCase()) || p.desc.toLowerCase().includes(S.q.toLowerCase());
+    return okC && okQ;
+  });
+
+  if (S.sort === 'asc') list.sort((a,b) => a.gbp - b.gbp);
+  if (S.sort === 'desc') list.sort((a,b) => b.gbp - a.gbp);
+
+  document.getElementById('cn').textContent = list.length;
+  document.getElementById('g').innerHTML = list.map(p => `
+    <article class="card ${p.inStock ? '' : 'oos'}">
+      <div class="stage" onclick="openModal(${p.id})">
+        <span class="bd ${p.inStock ? '' : 'oos-bd'}">${p.bd}</span>
+        ${imgTag(p.img, p.n)}
+      </div>
+      <div class="info">
+        <div class="mt">${p.c} · ${p.unit}</div>
+        <h3>${p.n}</h3>
+        <p class="mt">${p.desc}</p>
+        <div class="pr">
+          <div>
+            <b>${fmt(p.gbp)}</b>
+            <small style="display:block; font-size:11px;">${p.inStock ? `${S.cur} · ${p.unit}` : 'Out of Stock'}</small>
+          </div>
+          <button class="add" style="width:auto; padding:8px 14px;" ${p.inStock ? `onclick="addCart(${p.id})"` : 'disabled'}>${p.inStock ? 'Add' : 'Out of Stock'}</button>
+        </div>
+      </div>
+    </article>
+  `).join('');
+
+  renderReviews();
+  renderCart();
+}
+
+function addCart(id) {
+  const p = P.find(item => item.id === id);
+  if (!p || !p.inStock) return;
+  const row = S.cart.find(i => i.id === id);
+  if (row) row.qty += 1;
+  else S.cart.push({ id, qty: 1 });
+  renderCart();
+  showToast(`Added ${p.n} to basket`);
+}
+
+function changeQty(id, delta) {
+  const idx = S.cart.findIndex(i => i.id === id);
+  if (idx === -1) return;
+  S.cart[idx].qty += delta;
+  if (S.cart[idx].qty <= 0) S.cart.splice(idx, 1);
+  renderCart();
+}
+
+function renderCart() {
+  const totalQty = S.cart.reduce((sum, item) => sum + item.qty, 0);
+  document.getElementById('n').textContent = totalQty;
+
+  let subtotalGBP = 0;
+  let hasAlcohol = false;
+  const listContainer = document.getElementById('L');
+  const vxSection = document.getElementById('vxSection');
+  const outOfRangeBox = document.getElementById('vxOutOfRangeNote');
+
+  if (!S.cart.length) {
+    listContainer.innerHTML = `<p style="color:var(--mu); padding:22px 0; text-align:center;">Your basket is empty.<br>Select drinks and click <strong>Add</strong> to build your order.</p>`;
+    vxSection.style.display = 'none';
+    outOfRangeBox.style.display = 'none';
+    document.getElementById('subT').textContent = fmt(0);
+    document.getElementById('shipLabel').textContent = 'Pickup / Delivery';
+    document.getElementById('shipT').textContent = 'FREE';
+    document.getElementById('T').textContent = fmt(0);
+    document.getElementById('fp').textContent = 'Free Delivery by Vexon on orders over ' + fmt(150);
+    document.getElementById('bi').style.width = '0%';
+    return;
+  }
+
+  vxSection.style.display = 'block';
+  document.getElementById('tabPickup').classList.toggle('on', S.fulfilMode === 'pickup');
+  document.getElementById('tabDelivery').classList.toggle('on', S.fulfilMode === 'delivery');
+  document.getElementById('deliveryGeoRow').style.display = S.fulfilMode === 'delivery' ? 'grid' : 'none';
+
+  listContainer.innerHTML = S.cart.map(item => {
+    const p = P.find(prod => prod.id === item.id);
+    if (!p) return '';
+    if (p.abv > 0) hasAlcohol = true;
+    subtotalGBP += p.gbp * item.qty;
+    return `
+      <div class="ln">
+        ${imgTag(p.img, p.n)}
+        <div>
+          <div style="font-weight:600;font-size:13px;">${p.n}</div>
+          <small style="color:var(--mu);">${p.unit} · ${fmt(p.gbp)} each</small>
+          <div style="display:flex; gap:6px; align-items:center; margin-top:4px;">
+            <button onclick="changeQty(${p.id}, -1)" style="padding:1px 8px;border:1px solid var(--ln);border-radius:4px;background:#fff;">-</button>
+            <span style="font-size:13px;font-weight:600;">${item.qty}</span>
+            <button onclick="changeQty(${p.id}, 1)" style="padding:1px 8px;border:1px solid var(--ln);border-radius:4px;background:#fff;">+</button>
+          </div>
+        </div>
+        <div style="font-weight:700;font-size:13.5px;">${fmt(p.gbp * item.qty)}</div>
+      </div>
+    `;
+  }).join('');
+
+  const options = getFulfilmentOptions(subtotalGBP, totalQty);
+  if (!options.some(o => o.id === S.shipTier)) {
+    S.shipTier = options[0].id;
+  }
+  const activeOpt = options.find(o => o.id === S.shipTier) || options[0];
+
+  document.getElementById('vxOptions').innerHTML = options.map(opt => `
+    <button type="button" class="vx-opt ${opt.id === activeOpt.id ? 'on' : ''}" onclick="selectShipTier('${opt.id}')">
+      <div>
+        <b>${opt.name}</b>
+        <small>${opt.eta}</small>
+      </div>
+      <div class="vx-price">${opt.gbp === 0 ? '<span style="color:var(--red);">FREE</span>' : fmt(opt.gbp)}</div>
+    </button>
+  `).join('');
+
+  const lawBox = document.getElementById('vxLawNote');
+  const idRule = hasAlcohol
+    ? '<br><strong>UK Challenge 25:</strong> 18+ only. Photo ID required if under 25; never left unattended.'
+    : '';
+
+  if (S.fulfilMode === 'pickup') {
+    outOfRangeBox.style.display = 'none';
+    lawBox.innerHTML = activeOpt.id === 'pickup_shop'
+      ? `<strong>Vexon Shop:</strong> ${SHOP_ADDRESS} <button type="button" class="copy-link" onclick="copyShopAddress()">Copy</button>${idRule}`
+      : `<strong>Arranged Pickup:</strong> We confirm your collection spot directly after checkout.${idRule}`;
+  } else {
+    const pcClean = S.shipPostcode.trim().toUpperCase();
+    lawBox.innerHTML = `${pcClean ? `<strong>Postcode:</strong> ${pcClean} (${S.shipRegion})` : `Region: <strong>${S.shipRegion}</strong>`} · Street address captured at next step.${idRule}`;
+
+    if (S.shipRegion === 'Others') {
+      outOfRangeBox.style.display = 'block';
+      outOfRangeBox.innerHTML = `<strong>Area Outside Standard Zones:</strong> Please kindly call or text <strong>+44 7534 297882</strong> to arrange and confirm delivery before completing payment.`;
+    } else {
+      outOfRangeBox.style.display = 'none';
+    }
+  }
+
+  document.getElementById('subT').textContent = fmt(subtotalGBP);
+  document.getElementById('shipLabel').textContent = activeOpt.name;
+  document.getElementById('shipT').textContent = activeOpt.gbp === 0 ? 'FREE' : fmt(activeOpt.gbp);
+  document.getElementById('T').textContent = fmt(subtotalGBP + activeOpt.gbp);
+
+  const pct = Math.min(100, (subtotalGBP / 150) * 100);
+  document.getElementById('bi').style.width = pct + '%';
+  document.getElementById('fp').textContent = subtotalGBP >= 150
+    ? 'Unlocked: FREE Delivery by Vexon on this order!'
+    : `Add ${fmt(150 - subtotalGBP)} more for FREE Delivery by Vexon`;
+}
+
+function beginBasketCheckout() {
+  if (!S.cart.length) {
+    showToast('Your basket is empty. Add drinks first.');
+    return;
+  }
+  dr.classList.remove('on');
+  start18Gate(() => openCustomerInfoStep('Basket Order'));
+}
+
+function openModal(id) {
+  const p = P.find(item => item.id === id);
+  if (!p) return;
+  document.getElementById('md').innerHTML = `
+    <button class="x" onclick="ov.classList.remove('on')">×</button>
+    <div class="stage">
+      ${imgTag(p.img, p.n)}
+    </div>
+    <div class="bx">
+      <div class="eb" style="color:var(--red);">${p.c} · ${p.unit}</div>
+      <h2 style="margin:6px 0 10px;">${p.n}</h2>
+      <b style="font-size:24px; color:var(--ink); display:block; margin-bottom:10px;">${fmt(p.gbp)} <small style="font-size:13px; font-weight:500; color:var(--mu);">(${p.inStock ? p.unit : 'Out of Stock'})</small></b>
+      <p style="color:var(--mu); margin-bottom:10px;">${p.desc}</p>
+      <div style="background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:10px 12px;font-size:12px;color:var(--mu);margin-bottom:14px;">
+        <strong style="color:var(--ink);">Pickup or Delivery by Vexon:</strong> Free pickup at Wickford (SS11 8XR) or call to arrange location; Delivery by Vexon across London, Wessex, West Midlands &amp; Others.
+      </div>
+      <button class="add" style="padding:14px; font-size:16px;" ${p.inStock ? `onclick="addCart(${p.id}); ov.classList.remove('on');"` : 'disabled'}>${p.inStock ? `Add ${p.unit} to Basket` : 'Out of Stock'}</button>
+    </div>
+  `;
+  ov.classList.add('on');
+}
+
+function start18Gate(onConfirmed) {
+  if (S.ageVerified) {
+    onConfirmed();
+    return;
+  }
+  document.getElementById('md').innerHTML = `
+    <button class="x" onclick="ov.classList.remove('on')">×</button>
+    <div class="bx" style="grid-column:1/-1; padding:34px; text-align:center;">
+      <div class="logo">VEX<b>O</b>N<small>WINES</small></div>
+      <div class="eb" style="color:var(--red); margin-top:12px;">Step 1 · Age Verification (18+)</div>
+      <h2 style="margin:6px 0 10px;">UK Alcohol Age Confirmation</h2>
+      <p style="color:var(--mu); max-width:460px; margin:0 auto 16px; font-size:13.5px;">
+        Under UK licensing laws, you and the recipient must be 18 or over. Valid photo ID may be checked under Challenge 25 at pickup or delivery, and alcohol is never left unattended.
+      </p>
+      <div class="btn-group" style="max-width:380px; margin:0 auto;">
+        <button class="btn" id="confirm18Btn" style="margin:0;">I am 18+ — Confirm</button>
+        <button class="btn o" style="margin:0; color:var(--ink); border-color:var(--ln);" onclick="ov.classList.remove('on')">Cancel</button>
+      </div>
+    </div>
+  `;
+  document.getElementById('confirm18Btn').onclick = () => {
+    S.ageVerified = true;
+    onConfirmed();
+  };
+  ov.classList.add('on');
+}
+
+function openCustomerInfoStep(sourceLabel) {
+  const isDelivery = S.fulfilMode === 'delivery';
+  const pcFormatted = S.shipPostcode.trim().toUpperCase();
+
+  document.getElementById('md').innerHTML = `
+    <button class="x" onclick="ov.classList.remove('on')">×</button>
+    <div class="bx" style="grid-column:1/-1; padding:30px; text-align:center;">
+      <div class="logo">VEX<b>O</b>N<small>WINES</small></div>
+      <div class="eb" style="color:var(--red); margin-top:10px;">Step 2 · Customer &amp; Delivery Information</div>
+      <h2 style="margin:6px 0 8px;">Your Details</h2>
+      <p style="color:var(--mu); max-width:480px; margin:0 auto; font-size:13.5px;">
+        ${isDelivery
+          ? `Delivery by Vexon (${S.shipRegion}) — enter your contact details, postcode, and street address.`
+          : `Pickup (${S.shipTier === 'pickup_shop' ? 'Vexon Shop, Wickford' : 'Call to Arrange Location'}) — enter your contact details.`}
+      </p>
+
+      ${isDelivery && S.shipRegion === 'Others' ? `
+        <div class="vx-alert" style="max-width:520px; margin:12px auto 0; text-align:left;">
+          <strong>Area Outside Standard Zones:</strong> Your selected area (<strong>Others</strong>) is outside our standard zones. Please kindly call or text <strong>+44 7534 297882</strong> to arrange and confirm delivery.
+        </div>
+      ` : ''}
+
+      <form class="co-form" onsubmit="event.preventDefault(); saveCustomerInfo('${sourceLabel.replace(/'/g, "\\'")}');">
+        <div>
+          <label>Full Name *</label>
+          <input id="coName" required placeholder="Full name" value="${S.customerName}">
+        </div>
+        <div>
+          <label>Phone / WhatsApp *</label>
+          <input id="coPhone" required placeholder="+44..." value="${S.customerPhone}">
+        </div>
+        <div class="w">
+          <label>Email Address (for order &amp; tracking updates) *</label>
+          <input id="coEmail" type="email" required placeholder="you@example.com" value="${S.customerEmail}">
+        </div>
+        ${isDelivery ? `
+          <div>
+            <label>Delivery Location / Region *</label>
+            <select id="coRegion" onchange="S.shipRegion=this.value; openCustomerInfoStep('${sourceLabel.replace(/'/g, "\\'")}');">
+              <option value="London" ${S.shipRegion === 'London' ? 'selected' : ''}>London</option>
+              <option value="Wessex" ${S.shipRegion === 'Wessex' ? 'selected' : ''}>Wessex</option>
+              <option value="West Midlands" ${S.shipRegion === 'West Midlands' ? 'selected' : ''}>West Midlands</option>
+              <option value="Others" ${S.shipRegion === 'Others' ? 'selected' : ''}>Others</option>
+            </select>
+          </div>
+          <div>
+            <label>Postcode *</label>
+            <input id="coPostcode" required placeholder="e.g. SS11 8XR" value="${pcFormatted}">
+          </div>
+          <div class="w">
+            <label>Delivery Street Address *</label>
+            <input id="coAddress" required placeholder="House/flat number and street name" value="${S.customerAddress}">
+          </div>
+          <div class="w">
+            <label>Town / City *</label>
+            <input id="coCity" required placeholder="Town or city" value="${S.customerCity}">
+          </div>
+        ` : ''}
+
+        <label class="w chk-row" style="margin:2px 0 0;">
+          <input type="checkbox" id="coAgreeChk" required ${S.termsAccepted ? 'checked' : ''}>
+          <span>I agree to the <a href="#legal" onclick="event.preventDefault(); openLegalModal('terms')" style="text-decoration:underline;color:var(--red)">Terms &amp; Conditions</a> and <a href="#legal" onclick="event.preventDefault(); openLegalModal('privacy')" style="text-decoration:underline;color:var(--red)">Privacy Policy</a>.</span>
+        </label>
+
+        <button type="submit" class="btn w" style="margin:6px 0 0;">Continue to Payment</button>
+      </form>
+    </div>
+  `;
+  ov.classList.add('on');
+}
+
+function saveCustomerInfo(sourceLabel) {
+  S.customerName = document.getElementById('coName').value.trim();
+  S.customerPhone = document.getElementById('coPhone').value.trim();
+  S.customerEmail = document.getElementById('coEmail').value.trim();
+  S.termsAccepted = Boolean(document.getElementById('coAgreeChk')?.checked);
+
+  if (S.fulfilMode === 'delivery') {
+    S.shipRegion = document.getElementById('coRegion').value;
+    S.shipPostcode = document.getElementById('coPostcode').value.trim().toUpperCase();
+    S.customerAddress = document.getElementById('coAddress').value.trim();
+    S.customerCity = document.getElementById('coCity').value.trim();
+    const sidePc = document.getElementById('shipPostcode');
+    if (sidePc) sidePc.value = S.shipPostcode;
+    const sideReg = document.getElementById('shipRegion');
+    if (sideReg) sideReg.value = S.shipRegion;
+    renderCart();
+  }
+
+  openPaymentStep(sourceLabel);
+}
+
+function openPaymentStep(sourceLabel) {
+  const totalQty = S.cart.reduce((sum, item) => sum + item.qty, 0);
+  const subtotalGBP = S.cart.reduce((sum, item) => {
+    const p = P.find(prod => prod.id === item.id);
+    return sum + (p ? p.gbp * item.qty : 0);
+  }, 0);
+  const options = getFulfilmentOptions(subtotalGBP, totalQty);
+  const activeOpt = options.find(o => o.id === S.shipTier) || options[0];
+  const grandGBP = subtotalGBP + (activeOpt ? activeOpt.gbp : 0);
+  const outOfRange = S.fulfilMode === 'delivery' && S.shipRegion === 'Others';
+  const amountDisplay = totalQty > 0 ? fmt(grandGBP) : sourceLabel;
+
+  const lineBreakdown = S.cart.map(item => {
+    const p = P.find(prod => prod.id === item.id);
+    return p ? `${item.qty}x ${p.n} (${fmt(p.gbp * item.qty)})` : '';
+  }).filter(Boolean).join(', ');
+
+  document.getElementById('md').innerHTML = `
+    <button class="x" onclick="ov.classList.remove('on')">×</button>
+    <div class="bx" style="grid-column:1/-1; padding:30px; text-align:center;">
+      <div class="logo">VEX<b>O</b>N<small>WINES</small></div>
+      <div class="eb" style="color:var(--red); margin-top:10px;">Step 3 · Payment</div>
+      <h2 style="margin:6px 0 8px;">Complete Your Payment</h2>
+      <p style="color:var(--mu); max-width:500px; margin:0 auto 12px; font-size:13.5px;">
+        Customer: <strong style="color:var(--ink);">${S.customerName}</strong> · Calculated Total: <strong style="color:var(--ink);">${amountDisplay}</strong>
+      </p>
+
+      ${outOfRange ? `
+        <div class="vx-alert" style="max-width:520px; margin:0 auto 14px; text-align:left;">
+          <strong>Area Outside Standard Zones:</strong> Please kindly call or text <strong>+44 7534 297882</strong> to arrange and confirm delivery for <strong>Others</strong>.
+        </div>
+      ` : ''}
+
+      <form class="co-form" onsubmit="event.preventDefault(); submitOrderTicket('${sourceLabel.replace(/'/g, "\\'")}', ${grandGBP});">
+        <div class="w pay-methods">
+          <button type="button" class="pay-m ${S.payMethod === 'stripe' ? 'on' : ''}" onclick="S.payMethod='stripe'; openPaymentStep('${sourceLabel.replace(/'/g, "\\'")}')">💳 Stripe Checkout</button>
+          <button type="button" class="pay-m ${S.payMethod === 'link' ? 'on' : ''}" onclick="S.payMethod='link'; openPaymentStep('${sourceLabel.replace(/'/g, "\\'")}')">🔗 Stripe Payment Link</button>
+        </div>
+
+        <div class="w" style="background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:12px;font-size:12.5px;color:var(--mu);">
+          <div><strong style="color:var(--ink);">Order Summary:</strong> ${lineBreakdown || sourceLabel}</div>
+          <div><strong style="color:var(--ink);">Fulfilment:</strong> ${activeOpt ? `${activeOpt.name} (${activeOpt.gbp === 0 ? 'FREE' : fmt(activeOpt.gbp)})` : sourceLabel}</div>
+          <div style="margin-top:4px;"><strong style="color:var(--ink);">Total Due:</strong> ${amountDisplay}</div>
+        </div>
+
+        <button type="submit" class="btn w" style="margin:6px 0 0;">Create Ticket &amp; Proceed (${amountDisplay})</button>
+      </form>
+    </div>
+  `;
+  ov.classList.add('on');
+}
+
+async function submitOrderTicket(sourceLabel, grandGBP) {
+  const totalQty = S.cart.reduce((sum, item) => sum + item.qty, 0);
+  const subtotalGBP = S.cart.reduce((sum, item) => {
+    const p = P.find(prod => prod.id === item.id);
+    return sum + (p ? p.gbp * item.qty : 0);
+  }, 0);
+  const options = getFulfilmentOptions(subtotalGBP, totalQty);
+  const activeOpt = options.find(o => o.id === S.shipTier) || options[0];
+  const repLabel = activeRep ? `${activeRep.name} (/${currentRef})` : 'Direct';
+
+  const orderId = `VX-${Math.floor(100000 + Math.random() * 900000)}`;
+  const payRef = `PAY-${Math.random().toString(36).substring(2, 8).toUpperCase()}`;
+  const outOfRange = S.fulfilMode === 'delivery' && S.shipRegion === 'Others';
+  const orderStatus = outOfRange
+    ? 'Awaiting Delivery Confirmation (Others)'
+    : 'Ticket Created · Awaiting Stripe Webhook';
+
+  const itemsText = S.cart.map(item => {
+    const p = P.find(prod => prod.id === item.id);
+    return p ? `${item.qty}x ${p.n} (${fmt(p.gbp * item.qty)})` : '';
+  }).filter(Boolean).join('; ') || sourceLabel;
+
+  const fulfilmentText = S.fulfilMode === 'pickup'
+    ? (S.shipTier === 'pickup_shop' ? `Pickup @ Vexon Shop (${SHOP_ADDRESS})` : 'Pickup — Call to Arrange Location')
+    : `Delivery by Vexon (${S.shipRegion}) — ${S.customerAddress}, ${S.customerCity}, ${S.shipPostcode}`;
+
+  const totalFormatted = totalQty > 0 ? fmt(grandGBP) : sourceLabel;
+
+  const record = {
+    orderId,
+    payRef,
+    createdAt: new Date().toISOString(),
+    customerName: S.customerName,
+    customerEmail: S.customerEmail,
+    customerPhone: S.customerPhone,
+    fulfilment: fulfilmentText,
+    items: itemsText,
+    totalFormatted,
+    currency: S.cur,
+    status: orderStatus,
+    paymentConfirmed: false,
+    rep: repLabel,
+    source: sourceLabel
+  };
+  saveTrackedOrder(record);
+
+  let emailDispatched = false;
+  try {
+    const res = await fetch(ORDER_DISPATCH_ENDPOINT, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify({
+        access_key: WEB3FORMS_ACCESS_KEY,
+        subject: `Vexon Order ${orderId} — ${S.customerName} (${totalFormatted})`,
+        from_name: "Vexon Wines",
+        replyto: S.customerEmail,
+        Order_ID: orderId,
+        Payment_Ref: payRef,
+        Customer_Name: S.customerName,
+        Customer_Email: S.customerEmail,
+        Customer_Phone: S.customerPhone,
+        Fulfilment: fulfilmentText,
+        Items: itemsText,
+        Total: totalFormatted,
+        Currency: S.cur,
+        Payment_Method: S.payMethod,
+        Rep_Referral: repLabel,
+        Source: sourceLabel,
+        Status: orderStatus
+      })
+    });
+    const data = await res.json().catch(() => ({}));
+    emailDispatched = Boolean(res.ok && data.success);
+  } catch (err) {
+    emailDispatched = false;
+  }
+
+  let checkoutUrl = STRIPE_CONFIG.paymentLinkUrl || "";
+  if (S.payMethod === 'stripe' && STRIPE_CONFIG.createSessionEndpoint) {
+    try {
+      const sRes = await fetch(STRIPE_CONFIG.createSessionEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          orderId,
+          payRef,
+          customerName: S.customerName,
+          customerEmail: S.customerEmail,
+          customerPhone: S.customerPhone,
+          fulfilment: fulfilmentText,
+          items: S.cart,
+          currency: S.cur,
+          amountGBP: grandGBP,
+          rep: repLabel
+        })
+      });
+      if (sRes.ok) {
+        const sData = await sRes.json().catch(() => ({}));
+        if (sData && sData.url) checkoutUrl = sData.url;
+      }
+    } catch (err) {}
+  }
+
+  S.cart = [];
+  renderCart();
+
+  document.getElementById('md').innerHTML = `
+    <button class="x" onclick="ov.classList.remove('on')">×</button>
+    <div class="bx" style="grid-column:1/-1; padding:30px; text-align:center;">
+      <div class="logo">VEX<b>O</b>N<small>WINES</small></div>
+      <div class="eb" style="color:var(--red); margin-top:10px;">Order Ticket Created</div>
+      <h2 style="margin:6px 0 8px;">Reference ${orderId}</h2>
+      <p style="color:var(--mu); max-width:500px; margin:0 auto;">
+        Save your Order ID <strong>${orderId}</strong> to track order &amp; payment status anytime via <strong>Track Order</strong>.
+      </p>
+
+      <div class="receipt-box">
+        <b>Order ${orderId} · ${totalFormatted}</b>
+        <div><strong>Payment Ref:</strong> ${payRef}</div>
+        <div><strong>Customer:</strong> ${S.customerName} (${S.customerEmail} · ${S.customerPhone})</div>
+        <div><strong>Fulfilment:</strong> ${fulfilmentText}</div>
+        <div><strong>Items:</strong> ${itemsText}</div>
+        <div><strong>Order Email:</strong> ${emailDispatched ? 'Dispatched to Vexon' : 'Logged locally (check Web3Forms if offline)'}</div>
+        <div><strong>Status:</strong> ${orderStatus}</div>
+      </div>
+
+      ${outOfRange ? `
+        <div class="vx-alert" style="margin-top:12px; text-align:left;">
+          <strong>Action Needed for Others Area:</strong> Please call or text <strong>+44 7534 297882</strong> referencing <strong>${orderId}</strong> to arrange &amp; confirm delivery.
+        </div>
+      ` : ''}
+
+      <div class="btn-group">
+        ${checkoutUrl
+          ? `<a class="btn" style="margin:0;" href="${checkoutUrl}" target="_blank" rel="noopener">Proceed to Stripe Payment</a>`
+          : `<button type="button" class="btn" style="margin:0;" onclick="openTrackModal('${orderId}')">Track Order (${orderId})</button>`}
+        <button type="button" class="btn o" style="margin:0; color:var(--ink); border-color:var(--ln);" onclick="ov.classList.remove('on')">Close</button>
+      </div>
+    </div>
+  `;
+  ov.classList.add('on');
+}
+
+function openTrackModal(prefill = '') {
+  const orders = getSavedOrders();
+  const latestId = prefill || (orders[0] ? orders[0].orderId : '');
+
+  document.getElementById('md').innerHTML = `
+    <button class="x" onclick="ov.classList.remove('on')">×</button>
+    <div class="bx" style="grid-column:1/-1; padding:30px; text-align:center;">
+      <div class="logo">VEX<b>O</b>N<small>WINES</small></div>
+      <div class="eb" style="color:var(--red); margin-top:10px;">Live Order &amp; Payment Tracker</div>
+      <h2 style="margin:6px 0 8px;">Track Your Order</h2>
+      <p style="color:var(--mu); max-width:480px; margin:0 auto 14px; font-size:13.5px;">
+        Enter your Order ID (e.g. <strong>VX-123456</strong>), email address, or phone number.
+      </p>
+
+      <div style="display:flex; gap:8px; max-width:520px; margin:0 auto;">
+        <input id="trkQuery" placeholder="Order ID, email, or phone…" value="${latestId}" style="flex:1;">
+        <button type="button" class="btn" style="margin:0; white-space:nowrap;" onclick="lookupOrder()">Check Status</button>
+      </div>
+
+      <div id="trkOutput" style="max-width:520px; margin:0 auto;"></div>
+    </div>
+  `;
+  ov.classList.add('on');
+  if (latestId) lookupOrder();
+}
+
+async function lookupOrder() {
+  const q = (document.getElementById('trkQuery')?.value || '').trim().toLowerCase();
+  const out = document.getElementById('trkOutput');
+  if (!out) return;
+
+  const localOrders = getSavedOrders();
+  let found = localOrders.find(o =>
+    o.orderId.toLowerCase() === q ||
+    (o.customerEmail && o.customerEmail.toLowerCase() === q) ||
+    (o.customerPhone && o.customerPhone.toLowerCase().includes(q))
+  );
+
+  if (!found && STRIPE_CONFIG.orderStatusEndpoint && q) {
+    try {
+      const r = await fetch(`${STRIPE_CONFIG.orderStatusEndpoint}?q=${encodeURIComponent(q)}`);
+      if (r.ok) {
+        const d = await r.json().catch(() => null);
+        if (d && d.orderId) {
+          found = d;
+          saveTrackedOrder(d);
+        }
+      }
+    } catch (e) {}
+  }
+
+  if (!found) {
+    out.innerHTML = `
+      <div class="trk-card">
+        <strong>No matching order found</strong>
+        <p style="margin:6px 0 0; color:var(--mu); font-size:12.5px;">
+          Double-check your Order ID (such as <strong>VX-123456</strong>) or email address, or call <strong>+44 7534 297882</strong> for assistance.
+        </p>
+      </div>
+    `;
+    return;
+  }
+
+  const isPaid = Boolean(found.paymentConfirmed) || /paid|confirmed/i.test(found.status || '');
+  out.innerHTML = `
+    <div class="trk-card">
+      <span class="trk-badge">${found.orderId}</span>
+      <div style="font-weight:700; font-size:15px; margin-bottom:4px;">${found.status || 'Order Logged'}</div>
+      <div style="font-size:12.5px; color:var(--mu);">
+        <div><strong>Customer:</strong> ${found.customerName || '—'} (${found.customerEmail || '—'})</div>
+        <div><strong>Fulfilment:</strong> ${found.fulfilment || '—'}</div>
+        <div><strong>Items:</strong> ${found.items || '—'}</div>
+        <div><strong>Total:</strong> ${found.totalFormatted || '—'} · <strong>Payment Ref:</strong> ${found.payRef || '—'}</div>
+      </div>
+      <div class="trk-steps">
+        <div class="trk-step done"><b>1. Ticket Created</b><br>Order recorded</div>
+        <div class="trk-step ${isPaid ? 'done' : ''}"><b>2. Payment</b><br>${isPaid ? 'Confirmed' : 'Pending / Verify'}</div>
+        <div class="trk-step ${isPaid ? 'done' : ''}"><b>3. Fulfilment</b><br>Vexon pickup / dispatch</div>
+      </div>
+    </div>
+  `;
+}
+
+if (activeRep) {
+  document.getElementById('topLine').textContent = activeRep.phone;
   document.querySelectorAll('.repPhone').forEach(el => {
     el.textContent = activeRep.phone;
   });
 }
 
 render();
-renderReviews();
 </script>
 </body>
 </html>
