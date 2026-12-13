@@ -23,7 +23,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:va
 .trk-btn{background:transparent;color:var(--gold);border:1px solid rgba(217,180,106,.55);border-radius:6px;padding:8px 12px;font-weight:600;white-space:nowrap}
 .trk-btn:hover{background:rgba(217,180,106,.14)}
 .cb{background:var(--red);color:#fff;border:0;border-radius:6px;padding:9px 14px;font-weight:600;white-space:nowrap}
-nav{display:flex;gap:26px;padding:0 5vw;border-top:1px solid #fff2;font-size:13px;overflow-x:auto;white-space:nowrap}
+nav{display:flex;gap:24px;padding:0 5vw;border-top:1px solid #fff2;font-size:13px;overflow-x:auto;white-space:nowrap}
 nav a{padding:11px 0;color:#d8cfcc;border-bottom:2px solid transparent}nav a:hover{color:#fff;border-color:var(--red)}
 .hero{background:radial-gradient(900px 500px at 75% 40%,#5c0d1d,#0d0809 70%);color:#fff;display:grid;grid-template-columns:1fr 1.15fr;gap:36px;align-items:center;padding:56px 5vw 42px;overflow:hidden}
 .eb{color:var(--gold);font-size:12px;letter-spacing:.28em;text-transform:uppercase;font-weight:600}
@@ -63,6 +63,18 @@ details{background:#fff;border:1px solid var(--ln);border-radius:10px;padding:14
 footer{background:var(--blk);color:#bdb2af;padding:44px 5vw 30px;font-size:13px}.fg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px}footer h4{color:#fff;margin:0 0 10px}footer a{display:block;margin:6px 0}
 .fb{border-top:1px solid #fff2;margin-top:28px;padding-top:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 
+.rev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-bottom:24px}
+.rev-card{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.rev-stars{color:var(--gold);font-size:14px;letter-spacing:2px}
+.rev-quote{margin:0;color:var(--ink);font-size:13.5px}
+.rev-author{font-size:12px;color:var(--mu);font-weight:600;margin-top:auto}
+.rev-form-box{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:20px;max-width:640px}
+
+.legal-box{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:24px;margin-bottom:18px}
+.legal-box h3{font-size:28px;margin-bottom:10px}
+.legal-box p,.legal-box li{color:var(--mu);font-size:13.5px}
+.legal-box ul{margin:6px 0 12px;padding-left:20px}
+
 .ov{position:fixed;inset:0;background:#000b;z-index:100;display:none;align-items:center;justify-content:center;padding:16px}.ov.on{display:flex}
 .md{background:#fff;border-radius:14px;max-width:820px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:.85fr 1.15fr;position:relative}
 .md .stage{height:100%;min-height:340px;cursor:default}.md .bx{padding:26px}
@@ -100,7 +112,7 @@ footer{background:var(--blk);color:#bdb2af;padding:44px 5vw 30px;font-size:13px}
 .co-form .w{grid-column:1/-1}
 .co-form label{display:block;font-size:11.5px;font-weight:600;color:var(--mu);margin-bottom:3px}
 .co-form input,.co-form select{background:#fff;padding:10px 12px;font-size:13.5px}
-.pay-methods{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.pay-methods{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
 .pay-m{border:1px solid var(--ln);background:#faf7f5;border-radius:8px;padding:10px;text-align:center;font-size:12px;font-weight:600}
 .pay-m.on{border-color:var(--red);background:#fff5f6;color:var(--red)}
 
@@ -118,7 +130,6 @@ footer{background:var(--blk);color:#bdb2af;padding:44px 5vw 30px;font-size:13px}
 .trk-step.done{border-color:var(--red);background:#fff5f6}
 
 #t{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 20px;border-radius:8px;font-size:13px;z-index:120;display:none}
-.tiny-note{font-size:11px;color:var(--mu);line-height:1.4;margin-top:6px}
 .receipt-box{background:#150b0d;border:1px solid var(--gold);border-radius:12px;padding:18px;text-align:left;color:#fff;margin-top:14px;font-size:13px;line-height:1.55}
 .receipt-box b{color:var(--gold);font-size:18px;display:block;margin-bottom:6px}
 .btn-group{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
@@ -139,7 +150,7 @@ footer{background:var(--blk);color:#bdb2af;padding:44px 5vw 30px;font-size:13px}
   <button type="button" class="trk-btn" onclick="openTrackModal()">Track Order</button>
   <button type="button" class="cb" onclick="dr.classList.add('on')">Basket (<span id="n">0</span>)</button>
 </div></div>
-<nav><a href="#shop" onclick="cat('All')">All drinks</a><a href="#shop" onclick="cat('Red')">Red</a><a href="#shop" onclick="cat('Rosé')">Rosé</a><a href="#shop" onclick="cat('Sparkling')">Sparkling</a><a href="#shop" onclick="cat('Spirits')">Spirits</a><a href="#shop" onclick="cat('Non-alcoholic')">Juice (0% Alc)</a><a href="#delivery">Pickup &amp; Delivery</a><a href="#trade">Trade &amp; events</a><a href="#story">Our story</a><a href="#faq">Help</a></nav></header>
+<nav><a href="#shop" onclick="cat('All')">All drinks</a><a href="#shop" onclick="cat('Red')">Red</a><a href="#shop" onclick="cat('Rosé')">Rosé</a><a href="#shop" onclick="cat('Sparkling')">Sparkling</a><a href="#shop" onclick="cat('Spirits')">Spirits</a><a href="#shop" onclick="cat('Non-alcoholic')">Juice (0% Alc)</a><a href="#delivery">Pickup &amp; Delivery</a><a href="#trade">Trade &amp; events</a><a href="#reviews">Reviews</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="#faq">Help</a></nav></header>
 
 <div class="hero">
   <div>
@@ -190,13 +201,58 @@ footer{background:var(--blk);color:#bdb2af;padding:44px 5vw 30px;font-size:13px}
 <section class="trade" id="trade"><div><div class="eb" style="color:var(--red)">Trade, events &amp; bulk</div><h2 style="margin-top:8px">Supplying restaurants, bars, hotels &amp; events</h2><p class="sub">Order by the pack, reserve stock for an event, or request a quote for wholesale supply.</p><p style="color:var(--mu); font-weight:600;">☎ <span class="repPhone">+44 7534 297882</span> &nbsp;·&nbsp; ✉ francis.onwuka@vexonenergy.com<br><span style="font-size:13px;font-weight:400;">📍 Vexon, 4-5 Hodgson Court, Wickford, SS11 8XR</span></p></div>
 <form onsubmit="event.preventDefault(); const formEl = this; start18Gate(() => { openCustomerInfoStep('Trade & Event Enquiry'); formEl.reset(); });"><input placeholder="Name" required><input type="email" placeholder="Email" required><select><option>Bulk / pack order</option><option>Reserve for an event</option><option>Wholesale account</option></select><input type="date"><input placeholder="Company (optional)"><select><option>London</option><option>Wessex</option><option>West Midlands</option><option>Others</option></select><textarea class="w" rows="3" placeholder="Which drinks and how many packs?"></textarea><button class="btn w" style="margin:0">Continue to 18+ Check &amp; Details</button></form></section>
 
+<section id="reviews">
+  <div class="eb" style="color:var(--red)">Customer Feedback</div>
+  <h2>Customer reviews</h2>
+  <p class="sub">Notes from hosts, event planners, and repeat buyers across the UK.</p>
+  <div class="rev-grid" id="revList"></div>
+  <div class="rev-form-box">
+    <h3 style="font-size:24px;margin-bottom:8px;">Leave a review</h3>
+    <form onsubmit="event.preventDefault(); addCustomerReview(this);">
+      <input name="author" placeholder="Your name" required>
+      <select name="rating">
+        <option value="5">★★★★★ (5/5)</option>
+        <option value="4">★★★★☆ (4/5)</option>
+      </select>
+      <textarea class="w" name="comment" rows="2" placeholder="Share your experience with our wines, pickup, or delivery…" required></textarea>
+      <button type="submit" class="btn w" style="margin:0;">Post Review</button>
+    </form>
+  </div>
+</section>
+
 <section id="faq"><h2>Help &amp; FAQs</h2><p class="sub">Fast answers for shop pickup, arranged collection, Delivery by Vexon, order tracking, and UK compliance.</p>
 <details><summary>How can I track my order and payment status?</summary><p>Every completed checkout generates a unique <strong>Order ID</strong> (for example <code>VX-123456</code>). Click <strong>Track Order</strong> in the top bar and enter your Order ID, email address, or phone number to view your order and payment status.</p></details>
 <details><summary>Where can I pick up my order for free?</summary><p>You can select <strong>Pickup @ Vexon Shop</strong> to collect from <strong>Vexon, 4-5 Hodgson Court, Wickford, SS11 8XR</strong>, or choose <strong>Call to Arrange Location</strong> inside your basket to coordinate a convenient collection spot directly with our team.</p></details>
 <details><summary>How does Delivery by Vexon work for London, Wessex, West Midlands, or Others?</summary><p>When choosing <strong>Delivery by Vexon</strong>, select your area from the dropdown (<strong>London</strong>, <strong>Wessex</strong>, <strong>West Midlands</strong>, or <strong>Others</strong>), enter your postcode, and provide your street address on the customer details step. If you select <strong>Others</strong>, please call or text <strong>+44 7534 297882</strong> to arrange and confirm delivery before completing payment.</p></details>
 <details><summary>What UK alcohol rules apply to pickup and delivery?</summary><p>Under UK licensing law (Licensing Act 2003), alcohol is for 18+ only. Challenge 25 physical photo ID may be checked at pickup or delivery, and alcohol is never left unattended.</p></details></section>
 
-<footer><div class="fg"><div><div class="logo" style="color:#fff">VEX<b>O</b>N</div><p>Vexon Energy Ltd trading as Vexon Wines.<br>4-5 Hodgson Court, Wickford, SS11 8XR, United Kingdom.</p></div><div><h4>Shop</h4><a href="#shop" onclick="cat('Red')">Red Wines</a><a href="#shop" onclick="cat('Sparkling')">Sparkling &amp; Sangria</a><a href="#shop" onclick="cat('Spirits')">Vodka &amp; Spirits</a><a href="#shop" onclick="cat('Non-alcoholic')">Non-alcoholic Juice</a></div><div><h4>Company</h4><a href="#delivery">Pickup &amp; Delivery</a><a href="#story">Our story</a><a href="#trade">Trade &amp; Bulk</a><a href="#faq">FAQs</a></div><div><h4>Contact</h4><a class="repPhone">+44 7534 297882</a><a>francis.onwuka@vexonenergy.com</a><a>4-5 Hodgson Court, Wickford, SS11 8XR</a></div></div><div class="fb"><span>© 2026 Vexon Energy Ltd · Vexon Wines</span><span>18+ only · Challenge 25 photo ID required · Please drink responsibly (drinkaware.co.uk)</span></div></footer>
+<section id="legal" style="padding-top:10px">
+  <div class="legal-box" id="privacy">
+    <div class="eb" style="color:var(--red)">Data &amp; Privacy</div>
+    <h3>Privacy Policy</h3>
+    <p><strong>Vexon Energy Ltd</strong> (trading as <strong>Vexon Wines</strong>, 4-5 Hodgson Court, Wickford, SS11 8XR, United Kingdom) respects your privacy and handles personal data in accordance with UK data protection law (UK GDPR and the Data Protection Act 2018).</p>
+    <ul>
+      <li><strong>Information we collect:</strong> Name, email address, phone/WhatsApp number, delivery address/postcode (when delivery is selected), order items, referral reference (such as <code>/pm</code>), and order tracking details.</li>
+      <li><strong>How we use it:</strong> To process and fulfil orders, coordinate pickup or delivery, send order/payment notifications, support order tracking, and meet UK alcohol licensing obligations.</li>
+      <li><strong>Payments:</strong> Card payments are processed securely through Stripe; full card numbers are never stored in this website's code.</li>
+      <li><strong>Contact:</strong> For privacy requests or questions, email <strong>francis.onwuka@vexonenergy.com</strong> or call/text <strong>+44 7534 297882</strong>.</li>
+    </ul>
+  </div>
+
+  <div class="legal-box" id="terms">
+    <div class="eb" style="color:var(--red)">Store Terms</div>
+    <h3>Terms &amp; Conditions</h3>
+    <p>By placing an order or enquiry with <strong>Vexon Energy Ltd</strong> (trading as <strong>Vexon Wines</strong>), you agree to the following terms:</p>
+    <ul>
+      <li><strong>Age Requirement (18+):</strong> Alcohol products are sold strictly to persons aged 18 and over under the UK Licensing Act 2003. Under our <strong>Challenge 25</strong> policy, valid physical photo ID (passport, driving licence, or PASS card) may be requested at collection or delivery.</li>
+      <li><strong>Handover &amp; Delivery Zones:</strong> Alcohol is never left unattended. Standard delivery zones cover London, Wessex, and West Midlands (free delivery on qualifying orders £150+); selections under <strong>Others</strong> require calling or texting <strong>+44 7534 297882</strong> to confirm delivery arrangements.</li>
+      <li><strong>Pricing &amp; Availability:</strong> Prices are calculated from your selected items and fulfilment option; stock availability is subject to change.</li>
+      <li><strong>Responsible Drinking:</strong> Please enjoy responsibly. For guidance and support, visit <a href="https://www.drinkaware.co.uk" target="_blank" rel="noopener" style="text-decoration:underline;color:var(--red)">drinkaware.co.uk</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<footer><div class="fg"><div><div class="logo" style="color:#fff">VEX<b>O</b>N</div><p>Vexon Energy Ltd trading as Vexon Wines.<br>4-5 Hodgson Court, Wickford, SS11 8XR, United Kingdom.</p></div><div><h4>Shop</h4><a href="#shop" onclick="cat('Red')">Red Wines</a><a href="#shop" onclick="cat('Sparkling')">Sparkling &amp; Sangria</a><a href="#shop" onclick="cat('Spirits')">Vodka &amp; Spirits</a><a href="#shop" onclick="cat('Non-alcoholic')">Non-alcoholic Juice</a></div><div><h4>Company &amp; Legal</h4><a href="#delivery">Pickup &amp; Delivery</a><a href="#reviews">Customer Reviews</a><a href="#privacy">Privacy Policy</a><a href="#terms">Terms &amp; Conditions</a></div><div><h4>Contact</h4><a class="repPhone">+44 7534 297882</a><a>francis.onwuka@vexonenergy.com</a><a>4-5 Hodgson Court, Wickford, SS11 8XR</a></div></div><div class="fb"><span>© 2026 Vexon Energy Ltd · Vexon Wines</span><span>18+ only · Challenge 25 photo ID required · Please drink responsibly (drinkaware.co.uk)</span></div></footer>
 
 <div class="ov" id="ov" onclick="if(event.target==this)ov.classList.remove('on')"><div class="md" id="md"></div></div>
 
@@ -253,9 +309,16 @@ const ORDER_DISPATCH_ENDPOINT = "https://formsubmit.co/ajax/charlestechsolutions
 const STRIPE_CONFIG = {
   createSessionEndpoint: "/api/create-checkout-session",
   orderStatusEndpoint: "/api/order-status",
-  paymentLinkUrl: "" // Optional fallback link if serverless API is not deployed
+  paymentLinkUrl: "" // Optional fallback payment link if configured
 };
 const ORDERS_STORAGE_KEY = "vexon_tracked_orders_v1";
+const REVIEWS_STORAGE_KEY = "vexon_customer_reviews_v1";
+
+const DEFAULT_REVIEWS = [
+  { author: "Tunde O.", rating: 5, comment: "Smooth ordering and clean pack presentation for our family dinner. Pickup at Wickford was quick and straightforward." },
+  { author: "Hannah B.", rating: 5, comment: "Great selection of red and sparkling wines for an event. Clear pricing and easy tracking." },
+  { author: "Daniel K.", rating: 5, comment: "Love having the option to pick up or arrange delivery. Everything arrived well packed and ready to serve." }
+];
 
 const REP_DIRECTORY = {
   'pm': { name: 'Premium Milestones', phone: '+447534297882' }
@@ -265,7 +328,7 @@ const urlParams = new URLSearchParams(window.location.search);
 const pathSegment = decodeURIComponent(window.location.pathname || '')
   .split('/')
   .filter(Boolean)[0] || '';
-const reservedPaths = new Set(['index.html', 'shop', 'delivery', 'trade', 'story', 'faq']);
+const reservedPaths = new Set(['index.html', 'shop', 'delivery', 'trade', 'story', 'reviews', 'privacy', 'terms', 'faq']);
 const rawRef = (
   urlParams.get('ref') ||
   (!reservedPaths.has(pathSegment.toLowerCase()) ? pathSegment : '')
@@ -354,6 +417,43 @@ function copyShopAddress() {
   }
 }
 
+function getReviews() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(REVIEWS_STORAGE_KEY) || 'null');
+    return Array.isArray(saved) && saved.length ? saved : DEFAULT_REVIEWS;
+  } catch (e) {
+    return DEFAULT_REVIEWS;
+  }
+}
+
+function renderReviews() {
+  const list = getReviews();
+  const box = document.getElementById('revList');
+  if (!box) return;
+  box.innerHTML = list.map(r => {
+    const stars = '★'.repeat(Number(r.rating) || 5) + '☆'.repeat(Math.max(0, 5 - (Number(r.rating) || 5)));
+    return `
+      <div class="rev-card">
+        <div class="rev-stars">${stars}</div>
+        <p class="rev-quote">"${r.comment}"</p>
+        <div class="rev-author">— ${r.author}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function addCustomerReview(formEl) {
+  const author = (formEl.author.value || '').trim();
+  const rating = Number(formEl.rating.value || 5);
+  const comment = (formEl.comment.value || '').trim();
+  if (!author || !comment) return;
+  const next = [{ author, rating, comment }, ...getReviews()].slice(0, 20);
+  localStorage.setItem(REVIEWS_STORAGE_KEY, JSON.stringify(next));
+  formEl.reset();
+  renderReviews();
+  showToast('Review added');
+}
+
 function getSavedOrders() {
   try {
     return JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || '[]');
@@ -413,7 +513,7 @@ function getFulfilmentOptions(subtotalGBP, totalPacks) {
     'London': { rate: 10.00, note: '£10.00 flat rate for London delivery' },
     'Wessex': { rate: 12.00, note: '£12.00 flat rate for Wessex delivery' },
     'West Midlands': { rate: 12.00, note: '£12.00 flat rate for West Midlands delivery' },
-    'Others': { rate: 15.00, note: 'Outside core zones — call to confirm delivery before payment' }
+    'Others': { rate: 15.00, note: 'Outside core zones — call to arrange & confirm delivery' }
   };
   const chosen = regionRates[S.shipRegion] || regionRates['Others'];
 
@@ -533,6 +633,7 @@ function render() {
     </article>
   `).join('');
 
+  renderReviews();
   renderCart();
 }
 
@@ -636,7 +737,7 @@ function renderCart() {
 
     if (S.shipRegion === 'Others') {
       outOfRangeBox.style.display = 'block';
-      outOfRangeBox.innerHTML = `<strong>Area Outside Standard Zones:</strong> Please kindly call or text <strong>+44 7534 297882</strong> to arrange and confirm delivery before completing payment. You can still pay for your drinks here or settle over the phone once delivery is confirmed.`;
+      outOfRangeBox.innerHTML = `<strong>Area Outside Standard Zones:</strong> Please kindly call or text <strong>+44 7534 297882</strong> to arrange and confirm delivery before completing payment.`;
     } else {
       outOfRangeBox.style.display = 'none';
     }
@@ -730,7 +831,7 @@ function openCustomerInfoStep(sourceLabel) {
 
       ${isDelivery && S.shipRegion === 'Others' ? `
         <div class="vx-alert" style="max-width:520px; margin:12px auto 0; text-align:left;">
-          <strong>Out-of-Zone Notice:</strong> Your selected area (<strong>Others</strong>) is outside our standard zones. Please kindly call or text <strong>+44 7534 297882</strong> to arrange and confirm delivery before completing payment—or pay here / confirm over the phone once arranged.
+          <strong>Out-of-Zone Notice:</strong> Your selected area (<strong>Others</strong>) is outside our standard zones. Please kindly call or text <strong>+44 7534 297882</strong> to arrange and confirm delivery.
         </div>
       ` : ''}
 
@@ -826,7 +927,7 @@ function openPaymentStep(sourceLabel) {
 
       ${outOfRange ? `
         <div class="vx-alert" style="max-width:520px; margin:0 auto 14px; text-align:left;">
-          <strong>Please Kindly Call to Arrange &amp; Confirm Delivery:</strong> Because your location is set to <strong>Others</strong>, please call or text <strong>+44 7534 297882</strong> to arrange and confirm delivery before completing payment. You can still log your order here or settle over the phone once delivery is confirmed.
+          <strong>Area Outside Standard Zones:</strong> Please kindly call or text <strong>+44 7534 297882</strong> to arrange and confirm delivery for <strong>Others</strong>.
         </div>
       ` : ''}
 
@@ -834,7 +935,6 @@ function openPaymentStep(sourceLabel) {
         <div class="w pay-methods">
           <button type="button" class="pay-m ${S.payMethod === 'stripe' ? 'on' : ''}" onclick="S.payMethod='stripe'; openPaymentStep('${sourceLabel.replace(/'/g, "\\'")}')">💳 Stripe Checkout</button>
           <button type="button" class="pay-m ${S.payMethod === 'link' ? 'on' : ''}" onclick="S.payMethod='link'; openPaymentStep('${sourceLabel.replace(/'/g, "\\'")}')">🔗 Stripe Payment Link</button>
-          <button type="button" class="pay-m ${S.payMethod === 'phone_confirm' ? 'on' : ''}" onclick="S.payMethod='phone_confirm'; openPaymentStep('${sourceLabel.replace(/'/g, "\\'")}')">📞 Pay Over Phone</button>
         </div>
 
         <div class="w" style="background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:12px;font-size:12.5px;color:var(--mu);">
@@ -843,9 +943,7 @@ function openPaymentStep(sourceLabel) {
           <div style="margin-top:4px;"><strong style="color:var(--ink);">Total Due:</strong> ${amountDisplay}</div>
         </div>
 
-        <button type="submit" class="btn w" style="margin:6px 0 0;">
-          ${S.payMethod === 'phone_confirm' ? 'Create Order Ticket & Confirm by Phone' : `Create Ticket & Proceed (${amountDisplay})`}
-        </button>
+        <button type="submit" class="btn w" style="margin:6px 0 0;">Create Ticket &amp; Proceed (${amountDisplay})</button>
       </form>
     </div>
   `;
@@ -867,7 +965,7 @@ async function submitOrderTicket(sourceLabel, grandGBP) {
   const outOfRange = S.fulfilMode === 'delivery' && S.shipRegion === 'Others';
   const orderStatus = outOfRange
     ? 'Awaiting Delivery Confirmation (Others)'
-    : (S.payMethod === 'phone_confirm' ? 'Pending Phone Payment / Confirmation' : 'Ticket Created · Awaiting Stripe Webhook');
+    : 'Ticket Created · Awaiting Stripe Webhook';
 
   const itemsText = S.cart.map(item => {
     const p = P.find(prod => prod.id === item.id);
@@ -951,7 +1049,7 @@ async function submitOrderTicket(sourceLabel, grandGBP) {
         if (data && data.url) stripeCheckoutUrl = data.url;
       }
     } catch (err) {
-      // Fall back to configured payment link if endpoint is not yet live
+      // Fall back to configured payment link if endpoint is not yet active
     }
   }
 
@@ -974,7 +1072,7 @@ async function submitOrderTicket(sourceLabel, grandGBP) {
 
       ${outOfRange ? `
         <div class="vx-alert" style="max-width:500px; margin:12px auto 0; text-align:left;">
-          <strong>Please Kindly Call to Arrange &amp; Confirm Delivery:</strong> Your delivery location is set to <strong>Others</strong>. Please call or text <strong>+44 7534 297882</strong> to confirm delivery before final dispatch or phone payment.
+          <strong>Area Outside Standard Zones:</strong> Your delivery location is set to <strong>Others</strong>. Please call or text <strong>+44 7534 297882</strong> to confirm delivery arrangements.
         </div>
       ` : ''}
 
