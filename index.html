@@ -142,7 +142,7 @@ footer{background:var(--blk);color:#bdb2af;padding:44px 5vw 30px;font-size:13px}
 @media(max-width:860px){.hero,.story,.trade,.md,.ship-band,.trk-steps{grid-template-columns:1fr}.ship-tiers{grid-template-columns:1fr}.cats{grid-template-columns:repeat(3,1fr)}.trust{grid-template-columns:1fr 1fr}.fg{grid-template-columns:1fr 1fr}.srch{display:none}.hr{gap:10px}.line{grid-template-columns:1fr 1fr;height:auto;padding:0}.line img{height:190px}.ic{margin-left:auto}.btn-group,.co-form,.pay-methods{grid-template-columns:1fr}}
 </style></head><body>
 
-<div class="top">Free Pickup at Wickford (SS11 8XR) · Delivery by Vexon across London, Wessex, West Midlands &amp; UK · Call <strong id="topLine">+44 7534 297882</strong></div>
+<div class="top">Free Pickup at Wickford (SS11 8XR) · Delivery by Vexon across London, Essex, West Midlands &amp; UK · Call <strong id="topLine">+44 7534 297882</strong></div>
 
 <header><div class="hr"><a class="logo" href="/">VEX<b>O</b>N<small>WINES</small></a>
 <div class="srch"><input id="q" placeholder="Search wines, juices, spirits…" oninput="S.q=this.value;render();location.hash='#shop'"></div>
@@ -196,7 +196,7 @@ footer{background:var(--blk);color:#bdb2af;padding:44px 5vw 30px;font-size:13px}
     <div class="ship-tier">
       <span>From £10 Flat Rate</span>
       <b>Delivery by Vexon</b>
-      <p>Select <strong>London</strong>, <strong>Wessex</strong>, <strong>West Midlands</strong>, or <strong>Others</strong> in your basket, with postcode &amp; address capture.</p>
+      <p>Select <strong>London</strong>, <strong>Essex</strong>, <strong>West Midlands</strong>, or <strong>Others</strong> in your basket, with postcode &amp; address capture.</p>
     </div>
   </div>
 </div>
@@ -274,7 +274,7 @@ footer{background:var(--blk);color:#bdb2af;padding:44px 5vw 30px;font-size:13px}
     <div id="deliveryGeoRow" class="vx-row" style="display:none;">
       <select id="shipRegion" onchange="setShipRegion(this.value)">
         <option value="London">London</option>
-        <option value="Wessex">Wessex</option>
+        <option value="Wessex">Essex</option>
         <option value="West Midlands">West Midlands</option>
         <option value="Others">Others</option>
       </select>
@@ -915,7 +915,7 @@ function openCustomerInfoStep(sourceLabel) {
             <label>Delivery Location / Region *</label>
             <select id="coRegion" onchange="S.shipRegion=this.value; openCustomerInfoStep('${sourceLabel.replace(/'/g, "\\'")}');">
               <option value="London" ${S.shipRegion === 'London' ? 'selected' : ''}>London</option>
-              <option value="Wessex" ${S.shipRegion === 'Wessex' ? 'selected' : ''}>Wessex</option>
+              <option value="Wessex" ${S.shipRegion === 'Essex' ? 'selected' : ''}>Wessex</option>
               <option value="West Midlands" ${S.shipRegion === 'West Midlands' ? 'selected' : ''}>West Midlands</option>
               <option value="Others" ${S.shipRegion === 'Others' ? 'selected' : ''}>Others</option>
             </select>
