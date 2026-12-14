@@ -118,7 +118,10 @@ footer{background:var(--blk);color:#bdb2af;padding:44px 5vw 30px;font-size:13px}
 .co-form .w{grid-column:1/-1}
 .co-form label{display:block;font-size:11.5px;font-weight:600;color:var(--mu);margin-bottom:3px}
 .co-form input,.co-form select{background:#fff;padding:10px 12px;font-size:13.5px}
-.pay-methods{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.field-err{color:var(--red);font-size:11.5px;font-weight:600;margin-top:4px;display:none}
+.field-err.on{display:block}
+input.invalid{border-color:var(--red);background:#fff5f6}
+.pay-methods{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:10px}
 .pay-m{border:1px solid var(--ln);background:#faf7f5;border-radius:8px;padding:10px;text-align:center;font-size:12px;font-weight:600}
 .pay-m.on{border-color:var(--red);background:#fff5f6;color:var(--red)}
 
@@ -151,7 +154,7 @@ footer{background:var(--blk);color:#bdb2af;padding:44px 5vw 30px;font-size:13px}
     <option value="GBP">GBP (£)</option>
     <option value="USD">USD ($)</option>
     <option value="EUR">EUR (€)</option>
-    <option value="NGN">NGN (₦)</option>
+    <option value="NGN">NGN ()</option>
   </select>
   <button type="button" class="trk-btn" onclick="openTrackModal()">Track Order</button>
   <button type="button" class="cb" onclick="dr.classList.add('on')">Basket (<span id="n">0</span>)</button>
@@ -169,7 +172,7 @@ footer{background:var(--blk);color:#bdb2af;padding:44px 5vw 30px;font-size:13px}
   <div class="line" id="hl"></div>
 </div>
 
-<div class="trust"><div><b>Vexon Shop Pickup</b>4-5 Hodgson Court, Wickford</div><div><b>Call to Arrange</b>Flexible collection location</div><div><b>Delivery by Vexon</b>London, Wessex, West Midlands &amp; more</div><div><b>Challenge 25 Policy</b>18+ photo ID at handover</div></div>
+<div class="trust"><div><b>Vexon Shop Pickup</b>4-5 Hodgson Court, Wickford</div><div><b>Call to Arrange</b>Flexible collection location</div><div><b>Delivery by Vexon</b>London, Essex, West Midlands &amp; more</div><div><b>Challenge 25 Policy</b>18+ photo ID at handover</div></div>
 
 <section><div class="eb" style="color:var(--red)">Browse</div><h2>Shop by category</h2><p class="sub">Curated wines, non-alcoholic drinks, and spirits for every occasion.</p><div class="cats" id="cats"></div></section>
 
@@ -204,8 +207,8 @@ footer{background:var(--blk);color:#bdb2af;padding:44px 5vw 30px;font-size:13px}
 
 <section class="story" id="story"><div><div class="eb">Our story</div><h2 style="margin-top:10px">Timeless heritage. Premium character.</h2><em>We believe wine should never be ordinary.</em><p>Exceptional wines inspired by generations of expertise and a passion for bold flavour. For the host, the dreamers, the achievers and for those who appreciate heritage and embrace quality.</p><div class="st3"><div><b>2014</b>Year founded</div><div><b>15+</b>Labels in the range</div><div><b>18+</b>Responsible sales</div></div></div><div style="background:var(--st);border-radius:14px;min-height:380px;height:auto;display:flex;align-items:center;justify-content:center;padding:18px;overflow:hidden" id="sb"></div></section>
 
-<section class="trade" id="trade"><div><div class="eb" style="color:var(--red)">Trade, events &amp; bulk</div><h2 style="margin-top:8px">Supplying restaurants, bars, hotels &amp; events</h2><p class="sub">Order by the pack, reserve stock for an event, or request a quote for wholesale supply.</p><p style="color:var(--mu); font-weight:600;">☎ <span class="repPhone">+44 7534 297882</span> &nbsp;·&nbsp; ✉ francis.onwuka@vexonenergy.com<br><span style="font-size:13px;font-weight:400;">📍 Vexon, 4-5 Hodgson Court, Wickford, SS11 8XR</span></p></div>
-<form onsubmit="event.preventDefault(); const formEl = this; start18Gate(() => { openCustomerInfoStep('Trade & Event Enquiry'); formEl.reset(); });"><input placeholder="Name" required><input type="email" placeholder="Email" required><select><option>Bulk / pack order</option><option>Reserve for an event</option><option>Wholesale account</option></select><input type="date"><input placeholder="Company (optional)"><select><option>London</option><option>Wessex</option><option>West Midlands</option><option>Others</option></select><textarea class="w" rows="3" placeholder="Which drinks and how many packs?"></textarea><button class="btn w" style="margin:0">Continue to 18+ Check &amp; Details</button></form></section>
+<section class="trade" id="trade"><div><div class="eb" style="color:var(--red)">Trade, events &amp; bulk</div><h2 style="margin-top:8px">Supplying restaurants, bars, hotels &amp; events</h2><p class="sub">Order by the pack, reserve stock for an event, or request a quote for wholesale supply.</p><p style="color:var(--mu); font-weight:600;"> <span class="repPhone">+44 7534 297882</span> &nbsp;·&nbsp;  francis.onwuka@vexonenergy.com<br><span style="font-size:13px;font-weight:400;"> Vexon, 4-5 Hodgson Court, Wickford, SS11 8XR</span></p></div>
+<form onsubmit="event.preventDefault(); const formEl = this; start18Gate(() => { openCustomerInfoStep('Trade & Event Enquiry'); formEl.reset(); });"><input placeholder="Name" required><input type="email" placeholder="Email" required><select><option>Bulk / pack order</option><option>Reserve for an event</option><option>Wholesale account</option></select><input type="date"><input placeholder="Company (optional)"><select><option>London</option><option>Essex</option><option>West Midlands</option><option>Others</option></select><textarea class="w" rows="3" placeholder="Which drinks and how many packs?"></textarea><button class="btn w" style="margin:0">Continue to 18+ Check &amp; Details</button></form></section>
 
 <section id="reviews">
   <div class="eb" style="color:var(--red)">Customer Feedback</div>
@@ -217,8 +220,8 @@ footer{background:var(--blk);color:#bdb2af;padding:44px 5vw 30px;font-size:13px}
     <form onsubmit="event.preventDefault(); addCustomerReview(this);">
       <input name="author" placeholder="Your name" required>
       <select name="rating">
-        <option value="5">★★★★★ (5/5)</option>
-        <option value="4">★★★★☆ (4/5)</option>
+        <option value="5"> (5/5)</option>
+        <option value="4"> (4/5)</option>
       </select>
       <textarea class="w" name="comment" rows="2" placeholder="Share your experience with our wines, pickup, or delivery…" required></textarea>
       <button type="submit" class="btn w" style="margin:0;">Post Review</button>
@@ -229,7 +232,7 @@ footer{background:var(--blk);color:#bdb2af;padding:44px 5vw 30px;font-size:13px}
 <section id="faq"><h2>Help &amp; FAQs</h2><p class="sub">Fast answers for shop pickup, arranged collection, Delivery by Vexon, order tracking, and UK compliance.</p>
 <details><summary>How can I track my order and payment status?</summary><p>Every completed checkout generates a unique <strong>Order ID</strong> (for example <code>VX-123456</code>). Click <strong>Track Order</strong> in the top bar and enter your Order ID, email address, or phone number to view your order and payment status.</p></details>
 <details><summary>Where can I pick up my order for free?</summary><p>You can select <strong>Pickup @ Vexon Shop</strong> to collect from <strong>Vexon, 4-5 Hodgson Court, Wickford, SS11 8XR</strong>, or choose <strong>Call to Arrange Location</strong> inside your basket to coordinate a convenient collection spot directly with our team.</p></details>
-<details><summary>How does Delivery by Vexon work for London, Wessex, West Midlands, or Others?</summary><p>When choosing <strong>Delivery by Vexon</strong>, select your area from the dropdown (<strong>London</strong>, <strong>Wessex</strong>, <strong>West Midlands</strong>, or <strong>Others</strong>), enter your postcode, and provide your street address on the customer details step. If you select <strong>Others</strong>, please call or text <strong>+44 7534 297882</strong> to arrange and confirm delivery before completing payment.</p></details>
+<details><summary>How does Delivery by Vexon work for London, Essex, West Midlands, or Others?</summary><p>When choosing <strong>Delivery by Vexon</strong>, select your area from the dropdown (<strong>London</strong>, <strong>Essex</strong>, <strong>West Midlands</strong>, or <strong>Others</strong>), enter your postcode, and provide your street address on the customer details step. If you select <strong>Others</strong>, please call or text <strong>+44 7534 297882</strong> to arrange and confirm delivery before completing payment.</p></details>
 <details><summary>What UK alcohol rules apply to pickup and delivery?</summary><p>Under UK licensing law (Licensing Act 2003), alcohol is for 18+ only. Challenge 25 physical photo ID may be checked at pickup or delivery, and alcohol is never left unattended.</p></details></section>
 
 <section id="legal" style="padding-top:10px">
@@ -274,7 +277,7 @@ footer{background:var(--blk);color:#bdb2af;padding:44px 5vw 30px;font-size:13px}
     <div id="deliveryGeoRow" class="vx-row" style="display:none;">
       <select id="shipRegion" onchange="setShipRegion(this.value)">
         <option value="London">London</option>
-        <option value="Wessex">Essex</option>
+        <option value="Essex">Essex</option>
         <option value="West Midlands">West Midlands</option>
         <option value="Others">Others</option>
       </select>
@@ -343,7 +346,7 @@ const activeRep = currentRef
   : null;
 
 const DIR = "/vexon_product_photos/";
-const RATES = { GBP: { s: '£', r: 1 }, USD: { s: '$', r: 1.2999 }, EUR: { s: '€', r: 1.1956 }, NGN: { s: '₦', r: 1764.6 } };
+const RATES = { GBP: { s: '£', r: 1 }, USD: { s: '$', r: 1.2999 }, EUR: { s: '€', r: 1.1956 }, NGN: { s: '', r: 1764.6 } };
 const SHOP_ADDRESS = "Vexon, 4-5 Hodgson Court, Wickford, SS11 8XR";
 
 const P = [
@@ -440,7 +443,7 @@ function openLegalModal(tab = 'privacy', afterAccept = null) {
             <strong>Terms &amp; Conditions</strong>
             <ul>
               <li><strong>18+ &amp; Challenge 25:</strong> Alcohol is strictly for ages 18+ under the UK Licensing Act 2003. Photo ID may be requested at collection or delivery; alcohol is never left unattended.</li>
-              <li><strong>Pickup &amp; Delivery:</strong> Free shop pickup at 4-5 Hodgson Court, Wickford, SS11 8XR, or arranged collection. Delivery covers London, Wessex, West Midlands, and Others (please call or text +44 7534 297882 for Others).</li>
+              <li><strong>Pickup &amp; Delivery:</strong> Free shop pickup at 4-5 Hodgson Court, Wickford, SS11 8XR, or arranged collection. Delivery covers London, Essex, West Midlands, and Others (please call or text +44 7534 297882 for Others).</li>
               <li><strong>Orders &amp; Pricing:</strong> Totals reflect your selected items and delivery option; stock is subject to availability.</li>
               <li>Please drink responsibly — <a href="https://www.drinkaware.co.uk" target="_blank" rel="noopener" style="text-decoration:underline;color:var(--red)">drinkaware.co.uk</a>.</li>
             </ul>
@@ -493,7 +496,7 @@ function renderReviews() {
   const box = document.getElementById('revList');
   if (!box) return;
   box.innerHTML = list.map(r => {
-    const stars = '★'.repeat(Number(r.rating) || 5) + '☆'.repeat(Math.max(0, 5 - (Number(r.rating) || 5)));
+    const stars = ''.repeat(Number(r.rating) || 5) + ''.repeat(Math.max(0, 5 - (Number(r.rating) || 5)));
     return `
       <div class="rev-card">
         <div class="rev-stars">${stars}</div>
@@ -573,7 +576,7 @@ function getFulfilmentOptions(subtotalGBP, totalPacks) {
 
   const regionRates = {
     'London': { rate: 10.00, note: '£10.00 flat rate for London delivery' },
-    'Wessex': { rate: 12.00, note: '£12.00 flat rate for Wessex delivery' },
+    'Essex': { rate: 12.00, note: '£12.00 flat rate for Essex delivery' },
     'West Midlands': { rate: 12.00, note: '£12.00 flat rate for West Midlands delivery' },
     'Others': { rate: 15.00, note: 'Outside core zones — call to arrange & confirm delivery' }
   };
@@ -840,7 +843,7 @@ function openModal(id) {
       <b style="font-size:24px; color:var(--ink); display:block; margin-bottom:10px;">${fmt(p.gbp)} <small style="font-size:13px; font-weight:500; color:var(--mu);">(${p.inStock ? p.unit : 'Out of Stock'})</small></b>
       <p style="color:var(--mu); margin-bottom:10px;">${p.desc}</p>
       <div style="background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:10px 12px;font-size:12px;color:var(--mu);margin-bottom:14px;">
-        <strong style="color:var(--ink);">Pickup or Delivery by Vexon:</strong> Free pickup at Wickford (SS11 8XR) or call to arrange location; Delivery by Vexon across London, Wessex, West Midlands &amp; Others.
+        <strong style="color:var(--ink);">Pickup or Delivery by Vexon:</strong> Free pickup at Wickford (SS11 8XR) or call to arrange location; Delivery by Vexon across London, Essex, West Midlands &amp; Others.
       </div>
       <button class="add" style="padding:14px; font-size:16px;" ${p.inStock ? `onclick="addCart(${p.id}); ov.classList.remove('on');"` : 'disabled'}>${p.inStock ? `Add ${p.unit} to Basket` : 'Out of Stock'}</button>
     </div>
@@ -875,6 +878,31 @@ function start18Gate(onConfirmed) {
   ov.classList.add('on');
 }
 
+function isValidFullName(name) {
+  const cleaned = (name || '').trim().replace(/\s+/g, ' ');
+  const parts = cleaned.split(' ');
+  if (parts.length < 2) return false;
+  return parts.every(part => /^[A-Za-zÀ-ÖØ-öø-ÿ'-]{2,}$/.test(part));
+}
+
+function isValidStrictEmail(email) {
+  const val = (email || '').trim().toLowerCase();
+  const match = val.match(/^[a-z0-9._%+-]+@([a-z0-9-]+(?:\.[a-z0-9-]+)+)$/);
+  if (!match) return false;
+  const domain = match[1];
+  const blockedDomains = new Set([
+    'example.com', 'example.org', 'example.net',
+    'test.com', 'fake.com', 'invalid.com',
+    'anotheremail.com', 'youremail.com', 'email.com'
+  ]);
+  if (blockedDomains.has(domain)) return false;
+  const labels = domain.split('.');
+  const tld = labels[labels.length - 1];
+  if (!/^[a-z]{2,6}$/.test(tld)) return false;
+  if (labels[0].length < 2) return false;
+  return true;
+}
+
 function openCustomerInfoStep(sourceLabel) {
   const isDelivery = S.fulfilMode === 'delivery';
   const pcFormatted = S.shipPostcode.trim().toUpperCase();
@@ -887,8 +915,8 @@ function openCustomerInfoStep(sourceLabel) {
       <h2 style="margin:6px 0 8px;">Your Details</h2>
       <p style="color:var(--mu); max-width:480px; margin:0 auto; font-size:13.5px;">
         ${isDelivery
-          ? `Delivery by Vexon (${S.shipRegion}) — enter your contact details, postcode, and street address.`
-          : `Pickup (${S.shipTier === 'pickup_shop' ? 'Vexon Shop, Wickford' : 'Call to Arrange Location'}) — enter your contact details.`}
+          ? `Delivery by Vexon (${S.shipRegion}) — enter your full name (first &amp; last name), valid email, phone, postcode, and street address.`
+          : `Pickup (${S.shipTier === 'pickup_shop' ? 'Vexon Shop, Wickford' : 'Call to Arrange Location'}) — enter your full name (first &amp; last name), valid email, and phone.`}
       </p>
 
       ${isDelivery && S.shipRegion === 'Others' ? `
@@ -897,47 +925,54 @@ function openCustomerInfoStep(sourceLabel) {
         </div>
       ` : ''}
 
-      <form class="co-form" onsubmit="event.preventDefault(); saveCustomerInfo('${sourceLabel.replace(/'/g, "\\'")}');">
+      <form class="co-form" id="coDetailsForm" novalidate onsubmit="event.preventDefault(); saveCustomerInfo('${sourceLabel.replace(/'/g, "\\'")}');">
         <div>
-          <label>Full Name *</label>
-          <input id="coName" required placeholder="Full name" value="${S.customerName}">
+          <label>Full Name (First &amp; Last Name) *</label>
+          <input id="coName" required placeholder="e.g. Alex Ezeonye" value="${S.customerName}" oninput="clearFieldError('coName','coNameErr')">
+          <div class="field-err" id="coNameErr">Please enter both your first and last name (at least 2 letters each).</div>
         </div>
         <div>
           <label>Phone / WhatsApp *</label>
-          <input id="coPhone" required placeholder="+44..." value="${S.customerPhone}">
+          <input id="coPhone" required placeholder="+44..." value="${S.customerPhone}" oninput="clearFieldError('coPhone','coPhoneErr')">
+          <div class="field-err" id="coPhoneErr">Please enter a valid phone or WhatsApp number.</div>
         </div>
         <div class="w">
           <label>Email Address (for order &amp; tracking updates) *</label>
-          <input id="coEmail" type="email" required placeholder="you@example.com" value="${S.customerEmail}">
+          <input id="coEmail" type="email" required placeholder="name@domain.com" value="${S.customerEmail}" oninput="clearFieldError('coEmail','coEmailErr')">
+          <div class="field-err" id="coEmailErr">Please enter a valid email address (e.g. name@gmail.com or name@company.co.uk).</div>
         </div>
         ${isDelivery ? `
           <div>
             <label>Delivery Location / Region *</label>
             <select id="coRegion" onchange="S.shipRegion=this.value; openCustomerInfoStep('${sourceLabel.replace(/'/g, "\\'")}');">
               <option value="London" ${S.shipRegion === 'London' ? 'selected' : ''}>London</option>
-              <option value="Wessex" ${S.shipRegion === 'Essex' ? 'selected' : ''}>Wessex</option>
+              <option value="Essex" ${S.shipRegion === 'Essex' ? 'selected' : ''}>Essex</option>
               <option value="West Midlands" ${S.shipRegion === 'West Midlands' ? 'selected' : ''}>West Midlands</option>
               <option value="Others" ${S.shipRegion === 'Others' ? 'selected' : ''}>Others</option>
             </select>
           </div>
           <div>
             <label>Postcode *</label>
-            <input id="coPostcode" required placeholder="e.g. SS11 8XR" value="${pcFormatted}">
+            <input id="coPostcode" required placeholder="e.g. SS11 8XR" value="${pcFormatted}" oninput="clearFieldError('coPostcode','coPostcodeErr')">
+            <div class="field-err" id="coPostcodeErr">Please enter your delivery postcode.</div>
           </div>
           <div class="w">
             <label>Delivery Street Address *</label>
-            <input id="coAddress" required placeholder="House/flat number and street name" value="${S.customerAddress}">
+            <input id="coAddress" required placeholder="House/flat number and street name" value="${S.customerAddress}" oninput="clearFieldError('coAddress','coAddressErr')">
+            <div class="field-err" id="coAddressErr">Please enter your street address.</div>
           </div>
           <div class="w">
             <label>Town / City *</label>
-            <input id="coCity" required placeholder="Town or city" value="${S.customerCity}">
+            <input id="coCity" required placeholder="Town or city" value="${S.customerCity}" oninput="clearFieldError('coCity','coCityErr')">
+            <div class="field-err" id="coCityErr">Please enter your town or city.</div>
           </div>
         ` : ''}
 
         <label class="w chk-row" style="margin:2px 0 0;">
-          <input type="checkbox" id="coAgreeChk" required ${S.termsAccepted ? 'checked' : ''}>
+          <input type="checkbox" id="coAgreeChk" ${S.termsAccepted ? 'checked' : ''} onchange="clearFieldError('coAgreeChk','coTermsErr')">
           <span>I agree to the <a href="#legal" onclick="event.preventDefault(); openLegalModal('terms')" style="text-decoration:underline;color:var(--red)">Terms &amp; Conditions</a> and <a href="#legal" onclick="event.preventDefault(); openLegalModal('privacy')" style="text-decoration:underline;color:var(--red)">Privacy Policy</a>.</span>
         </label>
+        <div class="w field-err" id="coTermsErr" style="margin-top:0;">Please agree to the Terms &amp; Conditions and Privacy Policy to continue.</div>
 
         <button type="submit" class="btn w" style="margin:6px 0 0;">Continue to Payment</button>
       </form>
@@ -946,11 +981,85 @@ function openCustomerInfoStep(sourceLabel) {
   ov.classList.add('on');
 }
 
+function setFieldError(inputId, errId, message) {
+  const inputEl = document.getElementById(inputId);
+  const errEl = document.getElementById(errId);
+  if (inputEl && inputEl.tagName === 'INPUT' && inputEl.type !== 'checkbox') {
+    inputEl.classList.add('invalid');
+  }
+  if (errEl) {
+    if (message) errEl.textContent = message;
+    errEl.classList.add('on');
+  }
+}
+
+function clearFieldError(inputId, errId) {
+  const inputEl = document.getElementById(inputId);
+  const errEl = document.getElementById(errId);
+  if (inputEl && inputEl.tagName === 'INPUT' && inputEl.type !== 'checkbox') {
+    inputEl.classList.remove('invalid');
+  }
+  if (errEl) {
+    errEl.classList.remove('on');
+  }
+}
+
 function saveCustomerInfo(sourceLabel) {
-  S.customerName = document.getElementById('coName').value.trim();
-  S.customerPhone = document.getElementById('coPhone').value.trim();
-  S.customerEmail = document.getElementById('coEmail').value.trim();
-  S.termsAccepted = Boolean(document.getElementById('coAgreeChk')?.checked);
+  const nameVal = (document.getElementById('coName')?.value || '').trim().replace(/\s+/g, ' ');
+  const phoneVal = (document.getElementById('coPhone')?.value || '').trim();
+  const emailVal = (document.getElementById('coEmail')?.value || '').trim();
+  const termsVal = Boolean(document.getElementById('coAgreeChk')?.checked);
+
+  let hasError = false;
+
+  if (!isValidFullName(nameVal)) {
+    setFieldError('coName', 'coNameErr', 'Please enter your full name (both first and last name).');
+    hasError = true;
+  }
+
+  const digitsOnly = phoneVal.replace(/\D/g, '');
+  if (digitsOnly.length < 7) {
+    setFieldError('coPhone', 'coPhoneErr', 'Please enter a valid phone or WhatsApp number.');
+    hasError = true;
+  }
+
+  if (!isValidStrictEmail(emailVal)) {
+    setFieldError('coEmail', 'coEmailErr', 'Invalid email address. Please enter a real email (e.g. name@domain.com).');
+    hasError = true;
+  }
+
+  if (S.fulfilMode === 'delivery') {
+    const pcVal = (document.getElementById('coPostcode')?.value || '').trim().toUpperCase();
+    const addrVal = (document.getElementById('coAddress')?.value || '').trim();
+    const cityVal = (document.getElementById('coCity')?.value || '').trim();
+    if (pcVal.length < 3) {
+      setFieldError('coPostcode', 'coPostcodeErr', 'Please enter a valid postcode.');
+      hasError = true;
+    }
+    if (addrVal.length < 3) {
+      setFieldError('coAddress', 'coAddressErr', 'Please enter your street address.');
+      hasError = true;
+    }
+    if (cityVal.length < 2) {
+      setFieldError('coCity', 'coCityErr', 'Please enter your town or city.');
+      hasError = true;
+    }
+  }
+
+  if (!termsVal) {
+    setFieldError('coAgreeChk', 'coTermsErr', 'Please accept the Terms & Conditions and Privacy Policy to continue.');
+    hasError = true;
+  }
+
+  if (hasError) {
+    showToast('Please fix the highlighted details before continuing.');
+    return;
+  }
+
+  S.customerName = nameVal;
+  S.customerPhone = phoneVal;
+  S.customerEmail = emailVal;
+  S.termsAccepted = termsVal;
 
   if (S.fulfilMode === 'delivery') {
     S.shipRegion = document.getElementById('coRegion').value;
@@ -968,6 +1077,7 @@ function saveCustomerInfo(sourceLabel) {
 }
 
 function openPaymentStep(sourceLabel) {
+  S.payMethod = "stripe";
   const totalQty = S.cart.reduce((sum, item) => sum + item.qty, 0);
   const subtotalGBP = S.cart.reduce((sum, item) => {
     const p = P.find(prod => prod.id === item.id);
@@ -1002,8 +1112,7 @@ function openPaymentStep(sourceLabel) {
 
       <form class="co-form" onsubmit="event.preventDefault(); submitOrderTicket('${sourceLabel.replace(/'/g, "\\'")}', ${grandGBP});">
         <div class="w pay-methods">
-          <button type="button" class="pay-m ${S.payMethod === 'stripe' ? 'on' : ''}" onclick="S.payMethod='stripe'; openPaymentStep('${sourceLabel.replace(/'/g, "\\'")}')">💳 Stripe Checkout</button>
-          <button type="button" class="pay-m ${S.payMethod === 'link' ? 'on' : ''}" onclick="S.payMethod='link'; openPaymentStep('${sourceLabel.replace(/'/g, "\\'")}')">🔗 Stripe Payment Link</button>
+          <div class="pay-m on">Stripe Checkout</div>
         </div>
 
         <div class="w" style="background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:12px;font-size:12.5px;color:var(--mu);">
@@ -1087,7 +1196,7 @@ async function submitOrderTicket(sourceLabel, grandGBP) {
         Items: itemsText,
         Total: totalFormatted,
         Currency: S.cur,
-        Payment_Method: S.payMethod,
+        Payment_Method: "stripe",
         Rep_Referral: repLabel,
         Source: sourceLabel,
         Status: orderStatus
@@ -1099,8 +1208,8 @@ async function submitOrderTicket(sourceLabel, grandGBP) {
     emailDispatched = false;
   }
 
-  let checkoutUrl = STRIPE_CONFIG.paymentLinkUrl || "";
-  if (S.payMethod === 'stripe' && STRIPE_CONFIG.createSessionEndpoint) {
+  let checkoutUrl = "";
+  if (STRIPE_CONFIG.createSessionEndpoint) {
     try {
       const sRes = await fetch(STRIPE_CONFIG.createSessionEndpoint, {
         method: "POST",
