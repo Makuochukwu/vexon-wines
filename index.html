@@ -52,6 +52,7 @@ section{padding:56px 5vw}h2{font-size:clamp(30px,4vw,44px)}.sub{color:var(--mu);
 .bd.oos-bd{background:#3a3230;color:#f3ebe8}
 .info{padding:14px 16px 16px;display:flex;flex-direction:column;gap:3px;flex:1}.info h3{font-size:20px;line-height:1.25}.mt{font-size:12.5px;color:var(--mu)}
 .pr{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px}.pr b{font-size:18px}.pr small{color:var(--mu)}
+.fmt-sel{margin-top:8px;width:100%;border:1px solid var(--ln);border-radius:6px;padding:7px 9px;font-size:12.5px;background:var(--bg);color:var(--ink)}
 .add{background:var(--ink);color:#fff;border:0;border-radius:6px;padding:10px;margin-top:10px;font-weight:600;width:100%}.add:hover:not(:disabled){background:var(--red)}.add:disabled{background:#9d918e;color:#fff;cursor:not-allowed}
 .story{background:var(--blk);color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
 .story p{color:#cfc4c1}.story em{font:italic 600 24px 'Cormorant Garamond',serif;color:var(--gold);display:block;margin:14px 0}
@@ -350,17 +351,17 @@ const RATES = { GBP: { s: '£', r: 1 }, USD: { s: '$', r: 1.2999 }, EUR: { s: '�
 const SHOP_ADDRESS = "Vexon, 4-5 Hodgson Court, Wickford, SS11 8XR";
 
 const P = [
-  { id: 1, n: "Alexander The Great Merlot", c: "Red", gbp: 48, abv: 13, unit: "Pack of 6", inStock: true, desc: "13% Alc · Pack of 6 · Varietal dry red wine with ripe dark fruit and a velvety finish.", img: DIR + "alexander-the-great-merlot.jpg", bd: "Pack of 6" },
-  { id: 2, n: "Alexander The Great Cabernet Sauvignon", c: "Red", gbp: 48, abv: 13, unit: "Pack of 6", inStock: true, desc: "13% Alc · Pack of 6 · Full-bodied dry red wine with deep ruby color and structured tannins.", img: DIR + "alexander-the-great-cabernet-sauvignon.jpg", bd: "Pack of 6" },
-  { id: 3, n: "La Reserva Premium Gamza (2017)", c: "Red", gbp: 48, abv: 13, unit: "Pack of 6", inStock: true, desc: "13% Alc · Pack of 6 · Premium sweet red wine with notes of cassis, plum, and spice.", img: DIR + "la-reserva-gamza-premium.png", bd: "Pack of 6" },
-  { id: 4, n: "Varna Semi Sweet Red Wine", c: "Red", gbp: 48, abv: 11, unit: "Pack of 6", inStock: true, desc: "11% Alc · Pack of 6 · Smooth semi-sweet red wine crafted with traditional Bulgarian methods.", img: DIR + "varna-semi-sweet-red.jpg", bd: "Pack of 6" },
-  { id: 5, n: "Friends & Family Red Sweet Wine", c: "Red", gbp: 40, abv: 11, unit: "Pack of 6", inStock: true, desc: "Pack of 6 · Smooth and full-bodied red sweet wine perfect for sharing and dinner gatherings.", img: DIR + "Redsweetwine.png", bd: "Pack of 6" },
-  { id: 6, n: "Friends & Family Rose Sweet Wine", c: "Rosé", gbp: 40, abv: 11, unit: "Pack of 6", inStock: true, desc: "Pack of 6 · Fruity and refreshing rosé sweet wine with delicate floral aromas.", img: DIR + "Rosesweetwine.png", bd: "Pack of 6" },
-  { id: 7, n: "Friends & Family White Sweet Wine", c: "White", gbp: 40, abv: 11, unit: "Pack of 6", inStock: true, desc: "Pack of 6 · Crisp and approachable sweet white wine with balanced citrus undertones.", img: DIR + "Whitesweetwine.png", bd: "Pack of 6" },
-  { id: 8, n: "Varna Semi Sweet Rosé Wine", c: "Rosé", gbp: 48, abv: 11, unit: "Pack of 6", inStock: true, desc: "11% Alc · Pack of 6 · Elegant semi-sweet rosé wine with crisp strawberry finish.", img: DIR + "varna-semi-sweet-ros.jpg", bd: "Pack of 6" },
-  { id: 9, n: "Velito Sparkling Rosé Fruit Wine", c: "Sparkling", gbp: 35, abv: 9.5, unit: "Pack of 6", inStock: true, desc: "9.5% Alc · Pack of 6 · Fine sparkling fruit wine with bright forest berry aromas.", img: DIR + "velito-sparkling-ros-fruit-wine.jpg", bd: "Pack of 6" },
-  { id: 10, n: "Velito Sparkling Red Fruit Wine", c: "Sparkling", gbp: 35, abv: 9.5, unit: "Pack of 6", inStock: true, desc: "9.5% Alc · Pack of 6 · Crisp and lively red sparkling fruit wine for celebrations.", img: DIR + "velito-sparkling-red-fruit-wine.jpg", bd: "Pack of 6" },
-  { id: 12, n: "Friends & Family Sangria (1L)", c: "Sparkling", gbp: 35, abv: 9, unit: "Pack of 12", inStock: true, desc: "9% Alc · Pack of 12 (1L) · Vibrant red fruit drink with refreshing citrus blend.", img: DIR + "Sangria.png", bd: "Pack of 12" },
+  { id: 1, n: "Alexander The Great Merlot", c: "Red", gbp: 48, singleGbp: 8.30, abv: 13, unit: "Pack of 6", inStock: true, desc: "13% Alc · Pack of 6 · Varietal dry red wine with ripe dark fruit and a velvety finish.", img: DIR + "alexander-the-great-merlot.jpg", bd: "Pack of 6" },
+  { id: 2, n: "Alexander The Great Cabernet Sauvignon", c: "Red", gbp: 48, singleGbp: 8.30, abv: 13, unit: "Pack of 6", inStock: true, desc: "13% Alc · Pack of 6 · Full-bodied dry red wine with deep ruby color and structured tannins.", img: DIR + "alexander-the-great-cabernet-sauvignon.jpg", bd: "Pack of 6" },
+  { id: 3, n: "La Reserva Premium Gamza (2017)", c: "Red", gbp: 48, singleGbp: 8.30, abv: 13, unit: "Pack of 6", inStock: true, desc: "13% Alc · Pack of 6 · Premium sweet red wine with notes of cassis, plum, and spice.", img: DIR + "la-reserva-gamza-premium.png", bd: "Pack of 6" },
+  { id: 4, n: "Varna Semi Sweet Red Wine", c: "Red", gbp: 48, singleGbp: 8.30, abv: 11, unit: "Pack of 6", inStock: true, desc: "11% Alc · Pack of 6 · Smooth semi-sweet red wine crafted with traditional Bulgarian methods.", img: DIR + "varna-semi-sweet-red.jpg", bd: "Pack of 6" },
+  { id: 5, n: "Friends & Family Red Sweet Wine", c: "Red", gbp: 40, singleGbp: 7.00, abv: 11, unit: "Pack of 6", inStock: true, desc: "Pack of 6 · Smooth and full-bodied red sweet wine perfect for sharing and dinner gatherings.", img: DIR + "Redsweetwine.png", bd: "Pack of 6" },
+  { id: 6, n: "Friends & Family Rose Sweet Wine", c: "Rosé", gbp: 40, singleGbp: 7.00, abv: 11, unit: "Pack of 6", inStock: true, desc: "Pack of 6 · Fruity and refreshing rosé sweet wine with delicate floral aromas.", img: DIR + "Rosesweetwine.png", bd: "Pack of 6" },
+  { id: 7, n: "Friends & Family White Sweet Wine", c: "White", gbp: 40, singleGbp: 7.00, abv: 11, unit: "Pack of 6", inStock: true, desc: "Pack of 6 · Crisp and approachable sweet white wine with balanced citrus undertones.", img: DIR + "Whitesweetwine.png", bd: "Pack of 6" },
+  { id: 8, n: "Varna Semi Sweet Rosé Wine", c: "Rosé", gbp: 48, singleGbp: 8.30, abv: 11, unit: "Pack of 6", inStock: true, desc: "11% Alc · Pack of 6 · Elegant semi-sweet rosé wine with crisp strawberry finish.", img: DIR + "varna-semi-sweet-ros.jpg", bd: "Pack of 6" },
+  { id: 9, n: "Velito Sparkling Rosé Fruit Wine", c: "Sparkling", gbp: 35, singleGbp: 6.25, abv: 9.5, unit: "Pack of 6", inStock: true, desc: "9.5% Alc · Pack of 6 · Fine sparkling fruit wine with bright forest berry aromas.", img: DIR + "velito-sparkling-ros-fruit-wine.jpg", bd: "Pack of 6" },
+  { id: 10, n: "Velito Sparkling Red Fruit Wine", c: "Sparkling", gbp: 35, singleGbp: 6.25, abv: 9.5, unit: "Pack of 6", inStock: true, desc: "9.5% Alc · Pack of 6 · Crisp and lively red sparkling fruit wine for celebrations.", img: DIR + "velito-sparkling-red-fruit-wine.jpg", bd: "Pack of 6" },
+  { id: 12, n: "Friends & Family Sangria (1L)", c: "Sparkling", gbp: 35, singleGbp: 3.30, abv: 9, unit: "Pack of 12", inStock: true, desc: "9% Alc · Pack of 12 (1L) · Vibrant red fruit drink with refreshing citrus blend.", img: DIR + "Sangria.png", bd: "Pack of 12" },
   { id: 13, n: "Eternia Sparkling Red Grape Juice (Bottle)", c: "Non-alcoholic", gbp: 12, abv: 0, unit: "Bottle", inStock: false, desc: "0% Alc · Currently out of stock · 100% natural grapes, rich non-alcoholic sparkling red grape juice.", img: DIR + "eternia-sparkling-red-grape-juice-non-alcoholic.jpg", bd: "Out of Stock" },
   { id: 14, n: "Eternia Red Grape Juice (Can)", c: "Non-alcoholic", gbp: 8, abv: 0, unit: "Can", inStock: false, desc: "0% Alc · Currently out of stock · Chilled single-serve can of 100% natural red grape juice.", img: DIR + "eternia-red-grape-juice-can-non-alcoholic.jpg", bd: "Out of Stock" },
   { id: 17, n: "Xtaz Vodka Premium", c: "Spirits", gbp: 28, abv: 38, unit: "1.0L", inStock: false, desc: "38% Alc · 1.0L · Currently out of stock · Mountain honey vodka.", img: DIR + "xtaz_vodka.png", bd: "Out of Stock" },
@@ -389,6 +390,18 @@ let S = {
 
 function imgTag(src, alt, style = "") {
   return `<img src="${src}" alt="${alt}" style="${style}" onerror="this.style.display='none';">`;
+}
+
+function getItemUnitGBP(p, fmtType = 'pack') {
+  if (!p) return 0;
+  if (fmtType === 'single' && p.singleGbp) return p.singleGbp;
+  return p.gbp;
+}
+
+function getItemFormatLabel(p, fmtType = 'pack') {
+  if (!p) return '';
+  if (!p.singleGbp) return p.unit;
+  return fmtType === 'single' ? 'Single Bottle' : p.unit;
 }
 
 function fmt(gbp) {
@@ -677,43 +690,65 @@ function render() {
   if (S.sort === 'desc') list.sort((a,b) => b.gbp - a.gbp);
 
   document.getElementById('cn').textContent = list.length;
-  document.getElementById('g').innerHTML = list.map(p => `
+  document.getElementById('g').innerHTML = list.map(p => {
+    const hasSingle = Boolean(p.inStock && p.singleGbp);
+    const initFmt = 'pack';
+    const initPrice = getItemUnitGBP(p, initFmt);
+    return `
     <article class="card ${p.inStock ? '' : 'oos'}">
       <div class="stage" onclick="openModal(${p.id})">
         <span class="bd ${p.inStock ? '' : 'oos-bd'}">${p.bd}</span>
         ${imgTag(p.img, p.n)}
       </div>
       <div class="info">
-        <div class="mt">${p.c} · ${p.unit}</div>
+        <div class="mt">${p.c} · ${p.unit}${hasSingle ? ` · Single ${fmt(p.singleGbp)}` : ''}</div>
         <h3>${p.n}</h3>
         <p class="mt">${p.desc}</p>
+        ${hasSingle ? `
+          <select class="fmt-sel" id="cardFmt_${p.id}" onchange="updateCardPrice(${p.id}, this.value)">
+            <option value="pack" selected>${p.unit} — ${fmt(p.gbp)}</option>
+            <option value="single">Single Bottle — ${fmt(p.singleGbp)}</option>
+          </select>
+        ` : ''}
         <div class="pr">
           <div>
-            <b>${fmt(p.gbp)}</b>
-            <small style="display:block; font-size:11px;">${p.inStock ? `${S.cur} · ${p.unit}` : 'Out of Stock'}</small>
+            <b id="cardPrice_${p.id}">${fmt(initPrice)}</b>
+            <small id="cardUnit_${p.id}" style="display:block; font-size:11px;">${p.inStock ? `${S.cur} · ${getItemFormatLabel(p, initFmt)}` : 'Out of Stock'}</small>
           </div>
-          <button class="add" style="width:auto; padding:8px 14px;" ${p.inStock ? `onclick="addCart(${p.id})"` : 'disabled'}>${p.inStock ? 'Add' : 'Out of Stock'}</button>
+          <button class="add" style="width:auto; padding:8px 14px;" ${p.inStock ? `onclick="addCart(${p.id}, document.getElementById('cardFmt_${p.id}')?.value || 'pack')"` : 'disabled'}>${p.inStock ? 'Add' : 'Out of Stock'}</button>
         </div>
       </div>
     </article>
-  `).join('');
+  `;
+  }).join('');
 
   renderReviews();
   renderCart();
 }
 
-function addCart(id) {
+function updateCardPrice(id, fmtType) {
   const p = P.find(item => item.id === id);
-  if (!p || !p.inStock) return;
-  const row = S.cart.find(i => i.id === id);
-  if (row) row.qty += 1;
-  else S.cart.push({ id, qty: 1 });
-  renderCart();
-  showToast(`Added ${p.n} to basket`);
+  if (!p) return;
+  const priceEl = document.getElementById(`cardPrice_${id}`);
+  const unitEl = document.getElementById(`cardUnit_${id}`);
+  if (priceEl) priceEl.textContent = fmt(getItemUnitGBP(p, fmtType));
+  if (unitEl) unitEl.textContent = `${S.cur} · ${getItemFormatLabel(p, fmtType)}`;
 }
 
-function changeQty(id, delta) {
-  const idx = S.cart.findIndex(i => i.id === id);
+function addCart(id, fmtType = 'pack') {
+  const p = P.find(item => item.id === id);
+  if (!p || !p.inStock) return;
+  const chosenFmt = p.singleGbp ? fmtType : 'pack';
+  const key = `${id}__${chosenFmt}`;
+  const row = S.cart.find(i => i.key === key);
+  if (row) row.qty += 1;
+  else S.cart.push({ key, id, fmtType: chosenFmt, qty: 1 });
+  renderCart();
+  showToast(`Added ${p.n} (${getItemFormatLabel(p, chosenFmt)}) to basket`);
+}
+
+function changeQty(key, delta) {
+  const idx = S.cart.findIndex(i => (i.key || `${i.id}__${i.fmtType || 'pack'}`) === key);
   if (idx === -1) return;
   S.cart[idx].qty += delta;
   if (S.cart[idx].qty <= 0) S.cart.splice(idx, 1);
@@ -752,20 +787,24 @@ function renderCart() {
     const p = P.find(prod => prod.id === item.id);
     if (!p) return '';
     if (p.abv > 0) hasAlcohol = true;
-    subtotalGBP += p.gbp * item.qty;
+    const itemFmt = item.fmtType || 'pack';
+    const itemKey = item.key || `${p.id}__${itemFmt}`;
+    const unitGBP = getItemUnitGBP(p, itemFmt);
+    const fmtLabel = getItemFormatLabel(p, itemFmt);
+    subtotalGBP += unitGBP * item.qty;
     return `
       <div class="ln">
         ${imgTag(p.img, p.n)}
         <div>
           <div style="font-weight:600;font-size:13px;">${p.n}</div>
-          <small style="color:var(--mu);">${p.unit} · ${fmt(p.gbp)} each</small>
+          <small style="color:var(--mu);">${fmtLabel} · ${fmt(unitGBP)} each</small>
           <div style="display:flex; gap:6px; align-items:center; margin-top:4px;">
-            <button onclick="changeQty(${p.id}, -1)" style="padding:1px 8px;border:1px solid var(--ln);border-radius:4px;background:#fff;">-</button>
+            <button onclick="changeQty('${itemKey}', -1)" style="padding:1px 8px;border:1px solid var(--ln);border-radius:4px;background:#fff;">-</button>
             <span style="font-size:13px;font-weight:600;">${item.qty}</span>
-            <button onclick="changeQty(${p.id}, 1)" style="padding:1px 8px;border:1px solid var(--ln);border-radius:4px;background:#fff;">+</button>
+            <button onclick="changeQty('${itemKey}', 1)" style="padding:1px 8px;border:1px solid var(--ln);border-radius:4px;background:#fff;">+</button>
           </div>
         </div>
-        <div style="font-weight:700;font-size:13.5px;">${fmt(p.gbp * item.qty)}</div>
+        <div style="font-weight:700;font-size:13.5px;">${fmt(unitGBP * item.qty)}</div>
       </div>
     `;
   }).join('');
@@ -832,20 +871,30 @@ function beginBasketCheckout() {
 function openModal(id) {
   const p = P.find(item => item.id === id);
   if (!p) return;
+  const hasSingle = Boolean(p.inStock && p.singleGbp);
   document.getElementById('md').innerHTML = `
     <button class="x" onclick="ov.classList.remove('on')">×</button>
     <div class="stage">
       ${imgTag(p.img, p.n)}
     </div>
     <div class="bx">
-      <div class="eb" style="color:var(--red);">${p.c} · ${p.unit}</div>
+      <div class="eb" style="color:var(--red);">${p.c} · ${p.unit}${hasSingle ? ` · Single ${fmt(p.singleGbp)}` : ''}</div>
       <h2 style="margin:6px 0 10px;">${p.n}</h2>
-      <b style="font-size:24px; color:var(--ink); display:block; margin-bottom:10px;">${fmt(p.gbp)} <small style="font-size:13px; font-weight:500; color:var(--mu);">(${p.inStock ? p.unit : 'Out of Stock'})</small></b>
+      <b id="mdPrice" style="font-size:24px; color:var(--ink); display:block; margin-bottom:10px;">${fmt(p.gbp)} <small id="mdUnit" style="font-size:13px; font-weight:500; color:var(--mu);">(${p.inStock ? p.unit : 'Out of Stock'})</small></b>
       <p style="color:var(--mu); margin-bottom:10px;">${p.desc}</p>
+      ${hasSingle ? `
+        <div style="margin-bottom:12px;">
+          <label style="display:block;font-size:12px;font-weight:600;color:var(--mu);margin-bottom:4px;">Choose Option</label>
+          <select id="mdFmt" style="width:100%;padding:9px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);" onchange="const f=this.value; document.getElementById('mdPrice').innerHTML = fmt(getItemUnitGBP(P.find(x=>x.id===${p.id}), f)) + ' <small style=\'font-size:13px;font-weight:500;color:var(--mu)\'>(' + getItemFormatLabel(P.find(x=>x.id===${p.id}), f) + ')</small>'; document.getElementById('mdAddBtn').textContent = 'Add ' + getItemFormatLabel(P.find(x=>x.id===${p.id}), f) + ' to Basket';">
+            <option value="pack" selected>${p.unit} — ${fmt(p.gbp)}</option>
+            <option value="single">Single Bottle — ${fmt(p.singleGbp)}</option>
+          </select>
+        </div>
+      ` : ''}
       <div style="background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:10px 12px;font-size:12px;color:var(--mu);margin-bottom:14px;">
         <strong style="color:var(--ink);">Pickup or Delivery by Vexon:</strong> Free pickup at Wickford (SS11 8XR) or call to arrange location; Delivery by Vexon across London, Essex, West Midlands &amp; Others.
       </div>
-      <button class="add" style="padding:14px; font-size:16px;" ${p.inStock ? `onclick="addCart(${p.id}); ov.classList.remove('on');"` : 'disabled'}>${p.inStock ? `Add ${p.unit} to Basket` : 'Out of Stock'}</button>
+      <button id="mdAddBtn" class="add" style="padding:14px; font-size:16px;" ${p.inStock ? `onclick="addCart(${p.id}, document.getElementById('mdFmt')?.value || 'pack'); ov.classList.remove('on');"` : 'disabled'}>${p.inStock ? `Add ${p.unit} to Basket` : 'Out of Stock'}</button>
     </div>
   `;
   ov.classList.add('on');
@@ -925,7 +974,7 @@ function openCustomerInfoStep(sourceLabel) {
         </div>
       ` : ''}
 
-      <form class="co-form" id="coDetailsForm" novalidate onsubmit="event.preventDefault(); saveCustomerInfo('${sourceLabel.replace(/'/g, "\\'")}');">
+      <form class="co-form" id="coDetailsForm" novalidate onsubmit="event.preventDefault(); saveCustomerInfo('${sourceLabel.replace(/'/g, "\'")}');">
         <div>
           <label>Full Name (First &amp; Last Name) *</label>
           <input id="coName" required placeholder="e.g. Alex Ezeonye" value="${S.customerName}" oninput="clearFieldError('coName','coNameErr')">
@@ -944,7 +993,7 @@ function openCustomerInfoStep(sourceLabel) {
         ${isDelivery ? `
           <div>
             <label>Delivery Location / Region *</label>
-            <select id="coRegion" onchange="S.shipRegion=this.value; openCustomerInfoStep('${sourceLabel.replace(/'/g, "\\'")}');">
+            <select id="coRegion" onchange="S.shipRegion=this.value; openCustomerInfoStep('${sourceLabel.replace(/'/g, "\'")}');">
               <option value="London" ${S.shipRegion === 'London' ? 'selected' : ''}>London</option>
               <option value="Essex" ${S.shipRegion === 'Essex' ? 'selected' : ''}>Essex</option>
               <option value="West Midlands" ${S.shipRegion === 'West Midlands' ? 'selected' : ''}>West Midlands</option>
@@ -1081,7 +1130,7 @@ function openPaymentStep(sourceLabel) {
   const totalQty = S.cart.reduce((sum, item) => sum + item.qty, 0);
   const subtotalGBP = S.cart.reduce((sum, item) => {
     const p = P.find(prod => prod.id === item.id);
-    return sum + (p ? p.gbp * item.qty : 0);
+    return sum + (p ? getItemUnitGBP(p, item.fmtType || 'pack') * item.qty : 0);
   }, 0);
   const options = getFulfilmentOptions(subtotalGBP, totalQty);
   const activeOpt = options.find(o => o.id === S.shipTier) || options[0];
@@ -1091,7 +1140,10 @@ function openPaymentStep(sourceLabel) {
 
   const lineBreakdown = S.cart.map(item => {
     const p = P.find(prod => prod.id === item.id);
-    return p ? `${item.qty}x ${p.n} (${fmt(p.gbp * item.qty)})` : '';
+    if (!p) return '';
+    const uPrice = getItemUnitGBP(p, item.fmtType || 'pack');
+    const fLbl = getItemFormatLabel(p, item.fmtType || 'pack');
+    return `${item.qty}x ${p.n} [${fLbl}] (${fmt(uPrice * item.qty)})`;
   }).filter(Boolean).join(', ');
 
   document.getElementById('md').innerHTML = `
@@ -1110,7 +1162,7 @@ function openPaymentStep(sourceLabel) {
         </div>
       ` : ''}
 
-      <form class="co-form" onsubmit="event.preventDefault(); submitOrderTicket('${sourceLabel.replace(/'/g, "\\'")}', ${grandGBP});">
+      <form class="co-form" onsubmit="event.preventDefault(); submitOrderTicket('${sourceLabel.replace(/'/g, "\'")}');">
         <div class="w pay-methods">
           <div class="pay-m on">Stripe Checkout</div>
         </div>
@@ -1132,7 +1184,7 @@ async function submitOrderTicket(sourceLabel, grandGBP) {
   const totalQty = S.cart.reduce((sum, item) => sum + item.qty, 0);
   const subtotalGBP = S.cart.reduce((sum, item) => {
     const p = P.find(prod => prod.id === item.id);
-    return sum + (p ? p.gbp * item.qty : 0);
+    return sum + (p ? getItemUnitGBP(p, item.fmtType || 'pack') * item.qty : 0);
   }, 0);
   const options = getFulfilmentOptions(subtotalGBP, totalQty);
   const activeOpt = options.find(o => o.id === S.shipTier) || options[0];
@@ -1147,7 +1199,10 @@ async function submitOrderTicket(sourceLabel, grandGBP) {
 
   const itemsText = S.cart.map(item => {
     const p = P.find(prod => prod.id === item.id);
-    return p ? `${item.qty}x ${p.n} (${fmt(p.gbp * item.qty)})` : '';
+    if (!p) return '';
+    const uPrice = getItemUnitGBP(p, item.fmtType || 'pack');
+    const fLbl = getItemFormatLabel(p, item.fmtType || 'pack');
+    return `${item.qty}x ${p.n} [${fLbl}] (${fmt(uPrice * item.qty)})`;
   }).filter(Boolean).join('; ') || sourceLabel;
 
   const fulfilmentText = S.fulfilMode === 'pickup'
