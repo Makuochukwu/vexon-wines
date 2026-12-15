@@ -43,16 +43,21 @@ section{padding:56px 5vw}h2{font-size:clamp(30px,4vw,44px)}.sub{color:var(--mu);
 .tb{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
 .pill{background:#fff;border:1px solid var(--ln);border-radius:99px;padding:7px 16px;font-size:13px;cursor:pointer}.pill.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .tb select{margin-left:auto;border:1px solid var(--ln);border-radius:6px;padding:8px;background:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
 .card{background:var(--card);border:1px solid var(--ln);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}.card:hover{box-shadow:0 14px 34px #0002;transform:translateY(-3px)}
 .card.oos{opacity:.78}
 .stage{background:var(--st);height:240px;display:flex;align-items:center;justify-content:center;padding:12px;position:relative;cursor:pointer;overflow:hidden}
 .stage img{max-height:100%;max-width:100%;object-fit:contain;border-radius:8px;box-shadow:0 10px 14px #0008}
 .bd{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;z-index:2}
 .bd.oos-bd{background:#3a3230;color:#f3ebe8}
-.info{padding:14px 16px 16px;display:flex;flex-direction:column;gap:3px;flex:1}.info h3{font-size:20px;line-height:1.25}.mt{font-size:12.5px;color:var(--mu)}
+.info{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}.info h3{font-size:20px;line-height:1.25}.mt{font-size:12.5px;color:var(--mu)}
+.opt-pills{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.opt-pill{border:1px solid var(--ln);background:var(--bg);color:var(--ink);border-radius:7px;padding:6px 8px;font-size:11.5px;font-weight:600;text-align:center;line-height:1.25;transition:.15s}
+.opt-pill span{display:block;font-size:10.5px;font-weight:500;color:var(--mu)}
+.opt-pill:hover{border-color:#c9bdb9}
+.opt-pill.on{border-color:var(--red);background:#fff5f6;color:var(--red)}
+.opt-pill.on span{color:var(--ink)}
 .pr{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px}.pr b{font-size:18px}.pr small{color:var(--mu)}
-.fmt-sel{margin-top:8px;width:100%;border:1px solid var(--ln);border-radius:6px;padding:7px 9px;font-size:12.5px;background:var(--bg);color:var(--ink)}
 .add{background:var(--ink);color:#fff;border:0;border-radius:6px;padding:10px;margin-top:10px;font-weight:600;width:100%}.add:hover:not(:disabled){background:var(--red)}.add:disabled{background:#9d918e;color:#fff;cursor:not-allowed}
 .story{background:var(--blk);color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
 .story p{color:#cfc4c1}.story em{font:italic 600 24px 'Cormorant Garamond',serif;color:var(--gold);display:block;margin:14px 0}
@@ -155,7 +160,7 @@ input.invalid{border-color:var(--red);background:#fff5f6}
     <option value="GBP">GBP (£)</option>
     <option value="USD">USD ($)</option>
     <option value="EUR">EUR (€)</option>
-    <option value="NGN">NGN ()</option>
+    <option value="NGN">NGN (₦)</option>
   </select>
   <button type="button" class="trk-btn" onclick="openTrackModal()">Track Order</button>
   <button type="button" class="cb" onclick="dr.classList.add('on')">Basket (<span id="n">0</span>)</button>
@@ -166,7 +171,7 @@ input.invalid{border-color:var(--red);background:#fff5f6}
   <div>
     <div class="eb">Est. 2014 · Vexon Energy Ltd</div>
     <h1>Where heritage meets bold taste.</h1>
-    <p>Premium wines, sparkling fruit drinks, and fine spirits crafted with history. Add drinks to your basket, choose Pickup or Delivery by Vexon, verify 18+, and complete checkout smoothly.</p>
+    <p>Premium wines, sparkling fruit drinks, and fine spirits crafted with history. Order by the single unit or full pack, choose Pickup or Delivery by Vexon, verify 18+, and complete checkout smoothly.</p>
     <a class="btn" href="#shop">Shop all drinks</a>
     <a class="btn o" href="#trade">Order for events &amp; trade</a>
   </div>
@@ -177,7 +182,7 @@ input.invalid{border-color:var(--red);background:#fff5f6}
 
 <section><div class="eb" style="color:var(--red)">Browse</div><h2>Shop by category</h2><p class="sub">Curated wines, non-alcoholic drinks, and spirits for every occasion.</p><div class="cats" id="cats"></div></section>
 
-<section id="shop" style="padding-top:10px"><h2>The collection</h2><p class="sub"><span id="cn"></span> products · prices displayed in <span id="curLabel">GBP (£)</span></p>
+<section id="shop" style="padding-top:10px"><h2>The collection</h2><p class="sub"><span id="cn"></span> products · choose Single Unit or Full Pack · prices in <span id="curLabel">GBP (£)</span></p>
 <div class="tb" id="tb"></div><div class="grid" id="g"></div>
 
 <div class="ship-band" id="delivery">
@@ -208,8 +213,8 @@ input.invalid{border-color:var(--red);background:#fff5f6}
 
 <section class="story" id="story"><div><div class="eb">Our story</div><h2 style="margin-top:10px">Timeless heritage. Premium character.</h2><em>We believe wine should never be ordinary.</em><p>Exceptional wines inspired by generations of expertise and a passion for bold flavour. For the host, the dreamers, the achievers and for those who appreciate heritage and embrace quality.</p><div class="st3"><div><b>2014</b>Year founded</div><div><b>15+</b>Labels in the range</div><div><b>18+</b>Responsible sales</div></div></div><div style="background:var(--st);border-radius:14px;min-height:380px;height:auto;display:flex;align-items:center;justify-content:center;padding:18px;overflow:hidden" id="sb"></div></section>
 
-<section class="trade" id="trade"><div><div class="eb" style="color:var(--red)">Trade, events &amp; bulk</div><h2 style="margin-top:8px">Supplying restaurants, bars, hotels &amp; events</h2><p class="sub">Order by the pack, reserve stock for an event, or request a quote for wholesale supply.</p><p style="color:var(--mu); font-weight:600;"> <span class="repPhone">+44 7534 297882</span> &nbsp;·&nbsp;  francis.onwuka@vexonenergy.com<br><span style="font-size:13px;font-weight:400;"> Vexon, 4-5 Hodgson Court, Wickford, SS11 8XR</span></p></div>
-<form onsubmit="event.preventDefault(); const formEl = this; start18Gate(() => { openCustomerInfoStep('Trade & Event Enquiry'); formEl.reset(); });"><input placeholder="Name" required><input type="email" placeholder="Email" required><select><option>Bulk / pack order</option><option>Reserve for an event</option><option>Wholesale account</option></select><input type="date"><input placeholder="Company (optional)"><select><option>London</option><option>Essex</option><option>West Midlands</option><option>Others</option></select><textarea class="w" rows="3" placeholder="Which drinks and how many packs?"></textarea><button class="btn w" style="margin:0">Continue to 18+ Check &amp; Details</button></form></section>
+<section class="trade" id="trade"><div><div class="eb" style="color:var(--red)">Trade, events &amp; bulk</div><h2 style="margin-top:8px">Supplying restaurants, bars, hotels &amp; events</h2><p class="sub">Order by the unit or pack, reserve stock for an event, or request a quote for wholesale supply.</p><p style="color:var(--mu); font-weight:600;"> <span class="repPhone">+44 7534 297882</span> &nbsp;·&nbsp;  francis.onwuka@vexonenergy.com<br><span style="font-size:13px;font-weight:400;"> Vexon, 4-5 Hodgson Court, Wickford, SS11 8XR</span></p></div>
+<form onsubmit="event.preventDefault(); const formEl = this; start18Gate(() => { openCustomerInfoStep('Trade & Event Enquiry'); formEl.reset(); });"><input placeholder="Name" required><input type="email" placeholder="Email" required><select><option>Bulk / pack order</option><option>Reserve for an event</option><option>Wholesale account</option></select><input type="date"><input placeholder="Company (optional)"><select><option>London</option><option>Essex</option><option>West Midlands</option><option>Others</option></select><textarea class="w" rows="3" placeholder="Which drinks and how many units or packs?"></textarea><button class="btn w" style="margin:0">Continue to 18+ Check &amp; Details</button></form></section>
 
 <section id="reviews">
   <div class="eb" style="color:var(--red)">Customer Feedback</div>
@@ -221,8 +226,8 @@ input.invalid{border-color:var(--red);background:#fff5f6}
     <form onsubmit="event.preventDefault(); addCustomerReview(this);">
       <input name="author" placeholder="Your name" required>
       <select name="rating">
-        <option value="5"> (5/5)</option>
-        <option value="4"> (4/5)</option>
+        <option value="5">★★★★★ (5/5)</option>
+        <option value="4">★★★★☆ (4/5)</option>
       </select>
       <textarea class="w" name="comment" rows="2" placeholder="Share your experience with our wines, pickup, or delivery…" required></textarea>
       <button type="submit" class="btn w" style="margin:0;">Post Review</button>
@@ -231,6 +236,7 @@ input.invalid{border-color:var(--red);background:#fff5f6}
 </section>
 
 <section id="faq"><h2>Help &amp; FAQs</h2><p class="sub">Fast answers for shop pickup, arranged collection, Delivery by Vexon, order tracking, and UK compliance.</p>
+<details><summary>Can I buy a single bottle/unit instead of a full pack?</summary><p>Yes. On every wine or Sangria card, choose between <strong>Single Unit</strong> and the full pack (<strong>Pack of 6</strong> or <strong>Pack of 12</strong>), then adjust the quantity in your basket (1, 3, or any amount you need).</p></details>
 <details><summary>How can I track my order and payment status?</summary><p>Every completed checkout generates a unique <strong>Order ID</strong> (for example <code>VX-123456</code>). Click <strong>Track Order</strong> in the top bar and enter your Order ID, email address, or phone number to view your order and payment status.</p></details>
 <details><summary>Where can I pick up my order for free?</summary><p>You can select <strong>Pickup @ Vexon Shop</strong> to collect from <strong>Vexon, 4-5 Hodgson Court, Wickford, SS11 8XR</strong>, or choose <strong>Call to Arrange Location</strong> inside your basket to coordinate a convenient collection spot directly with our team.</p></details>
 <details><summary>How does Delivery by Vexon work for London, Essex, West Midlands, or Others?</summary><p>When choosing <strong>Delivery by Vexon</strong>, select your area from the dropdown (<strong>London</strong>, <strong>Essex</strong>, <strong>West Midlands</strong>, or <strong>Others</strong>), enter your postcode, and provide your street address on the customer details step. If you select <strong>Others</strong>, please call or text <strong>+44 7534 297882</strong> to arrange and confirm delivery before completing payment.</p></details>
@@ -347,25 +353,145 @@ const activeRep = currentRef
   : null;
 
 const DIR = "/vexon_product_photos/";
-const RATES = { GBP: { s: '£', r: 1 }, USD: { s: '$', r: 1.2999 }, EUR: { s: '€', r: 1.1956 }, NGN: { s: '', r: 1764.6 } };
+const RATES = { GBP: { s: '£', r: 1 }, USD: { s: '$', r: 1.2999 }, EUR: { s: '€', r: 1.1956 }, NGN: { s: '₦', r: 1764.6 } };
 const SHOP_ADDRESS = "Vexon, 4-5 Hodgson Court, Wickford, SS11 8XR";
 
+function round2(n) {
+  return Math.round((n + Number.EPSILON) * 100) / 100;
+}
+
 const P = [
-  { id: 1, n: "Alexander The Great Merlot", c: "Red", gbp: 48, singleGbp: 8.30, abv: 13, unit: "Pack of 6", inStock: true, desc: "13% Alc · Pack of 6 · Varietal dry red wine with ripe dark fruit and a velvety finish.", img: DIR + "alexander-the-great-merlot.jpg", bd: "Pack of 6" },
-  { id: 2, n: "Alexander The Great Cabernet Sauvignon", c: "Red", gbp: 48, singleGbp: 8.30, abv: 13, unit: "Pack of 6", inStock: true, desc: "13% Alc · Pack of 6 · Full-bodied dry red wine with deep ruby color and structured tannins.", img: DIR + "alexander-the-great-cabernet-sauvignon.jpg", bd: "Pack of 6" },
-  { id: 3, n: "La Reserva Premium Gamza (2017)", c: "Red", gbp: 48, singleGbp: 8.30, abv: 13, unit: "Pack of 6", inStock: true, desc: "13% Alc · Pack of 6 · Premium sweet red wine with notes of cassis, plum, and spice.", img: DIR + "la-reserva-gamza-premium.png", bd: "Pack of 6" },
-  { id: 4, n: "Varna Semi Sweet Red Wine", c: "Red", gbp: 48, singleGbp: 8.30, abv: 11, unit: "Pack of 6", inStock: true, desc: "11% Alc · Pack of 6 · Smooth semi-sweet red wine crafted with traditional Bulgarian methods.", img: DIR + "varna-semi-sweet-red.jpg", bd: "Pack of 6" },
-  { id: 5, n: "Friends & Family Red Sweet Wine", c: "Red", gbp: 40, singleGbp: 7.00, abv: 11, unit: "Pack of 6", inStock: true, desc: "Pack of 6 · Smooth and full-bodied red sweet wine perfect for sharing and dinner gatherings.", img: DIR + "Redsweetwine.png", bd: "Pack of 6" },
-  { id: 6, n: "Friends & Family Rose Sweet Wine", c: "Rosé", gbp: 40, singleGbp: 7.00, abv: 11, unit: "Pack of 6", inStock: true, desc: "Pack of 6 · Fruity and refreshing rosé sweet wine with delicate floral aromas.", img: DIR + "Rosesweetwine.png", bd: "Pack of 6" },
-  { id: 7, n: "Friends & Family White Sweet Wine", c: "White", gbp: 40, singleGbp: 7.00, abv: 11, unit: "Pack of 6", inStock: true, desc: "Pack of 6 · Crisp and approachable sweet white wine with balanced citrus undertones.", img: DIR + "Whitesweetwine.png", bd: "Pack of 6" },
-  { id: 8, n: "Varna Semi Sweet Rosé Wine", c: "Rosé", gbp: 48, singleGbp: 8.30, abv: 11, unit: "Pack of 6", inStock: true, desc: "11% Alc · Pack of 6 · Elegant semi-sweet rosé wine with crisp strawberry finish.", img: DIR + "varna-semi-sweet-ros.jpg", bd: "Pack of 6" },
-  { id: 9, n: "Velito Sparkling Rosé Fruit Wine", c: "Sparkling", gbp: 35, singleGbp: 6.25, abv: 9.5, unit: "Pack of 6", inStock: true, desc: "9.5% Alc · Pack of 6 · Fine sparkling fruit wine with bright forest berry aromas.", img: DIR + "velito-sparkling-ros-fruit-wine.jpg", bd: "Pack of 6" },
-  { id: 10, n: "Velito Sparkling Red Fruit Wine", c: "Sparkling", gbp: 35, singleGbp: 6.25, abv: 9.5, unit: "Pack of 6", inStock: true, desc: "9.5% Alc · Pack of 6 · Crisp and lively red sparkling fruit wine for celebrations.", img: DIR + "velito-sparkling-red-fruit-wine.jpg", bd: "Pack of 6" },
-  { id: 12, n: "Friends & Family Sangria (1L)", c: "Sparkling", gbp: 35, singleGbp: 3.30, abv: 9, unit: "Pack of 12", inStock: true, desc: "9% Alc · Pack of 12 (1L) · Vibrant red fruit drink with refreshing citrus blend.", img: DIR + "Sangria.png", bd: "Pack of 12" },
-  { id: 13, n: "Eternia Sparkling Red Grape Juice (Bottle)", c: "Non-alcoholic", gbp: 12, abv: 0, unit: "Bottle", inStock: false, desc: "0% Alc · Currently out of stock · 100% natural grapes, rich non-alcoholic sparkling red grape juice.", img: DIR + "eternia-sparkling-red-grape-juice-non-alcoholic.jpg", bd: "Out of Stock" },
-  { id: 14, n: "Eternia Red Grape Juice (Can)", c: "Non-alcoholic", gbp: 8, abv: 0, unit: "Can", inStock: false, desc: "0% Alc · Currently out of stock · Chilled single-serve can of 100% natural red grape juice.", img: DIR + "eternia-red-grape-juice-can-non-alcoholic.jpg", bd: "Out of Stock" },
-  { id: 17, n: "Xtaz Vodka Premium", c: "Spirits", gbp: 28, abv: 38, unit: "1.0L", inStock: false, desc: "38% Alc · 1.0L · Currently out of stock · Mountain honey vodka.", img: DIR + "xtaz_vodka.png", bd: "Out of Stock" },
-  { id: 18, n: "Xtaz Gin", c: "Spirits", gbp: 28, abv: 38, unit: "1.0L", inStock: false, desc: "38% Alc · 1.0L · Currently out of stock · Classic juniper gin.", img: DIR + "xtaz_gin.png", bd: "Out of Stock" }
+  {
+    id: 1, n: "Alexander The Great Merlot", c: "Red", abv: 13, inStock: true,
+    desc: "13% Alc · Varietal dry red wine with ripe dark fruit and a velvety finish.",
+    img: DIR + "alexander-the-great-merlot.jpg",
+    options: [
+      { key: "pack6", label: "Pack of 6", gbp: 48 },
+      { key: "unit", label: "Single Unit", gbp: round2(48 / 6) }
+    ]
+  },
+  {
+    id: 2, n: "Alexander The Great Cabernet Sauvignon", c: "Red", abv: 13, inStock: true,
+    desc: "13% Alc · Full-bodied dry red wine with deep ruby color and structured tannins.",
+    img: DIR + "alexander-the-great-cabernet-sauvignon.jpg",
+    options: [
+      { key: "pack6", label: "Pack of 6", gbp: 48 },
+      { key: "unit", label: "Single Unit", gbp: round2(48 / 6) }
+    ]
+  },
+  {
+    id: 3, n: "La Reserva Premium Gamza (2017)", c: "Red", abv: 13, inStock: true,
+    desc: "13% Alc · Premium sweet red wine with notes of cassis, plum, and spice.",
+    img: DIR + "la-reserva-gamza-premium.png",
+    options: [
+      { key: "pack6", label: "Pack of 6", gbp: 48 },
+      { key: "unit", label: "Single Unit", gbp: round2(48 / 6) }
+    ]
+  },
+  {
+    id: 4, n: "Varna Semi Sweet Red Wine", c: "Red", abv: 11, inStock: true,
+    desc: "11% Alc · Smooth semi-sweet red wine crafted with traditional Bulgarian methods.",
+    img: DIR + "varna-semi-sweet-red.jpg",
+    options: [
+      { key: "pack6", label: "Pack of 6", gbp: 48 },
+      { key: "unit", label: "Single Unit", gbp: round2(48 / 6) }
+    ]
+  },
+  {
+    id: 5, n: "Friends & Family Red Sweet Wine", c: "Red", abv: 11, inStock: true,
+    desc: "11% Alc · Smooth and full-bodied red sweet wine perfect for sharing and dinner gatherings.",
+    img: DIR + "Redsweetwine.png",
+    options: [
+      { key: "pack6", label: "Pack of 6", gbp: 40 },
+      { key: "unit", label: "Single Unit", gbp: round2(40 / 6) }
+    ]
+  },
+  {
+    id: 6, n: "Friends & Family Rose Sweet Wine", c: "Rosé", abv: 11, inStock: true,
+    desc: "11% Alc · Fruity and refreshing rosé sweet wine with delicate floral aromas.",
+    img: DIR + "Rosesweetwine.png",
+    options: [
+      { key: "pack6", label: "Pack of 6", gbp: 40 },
+      { key: "unit", label: "Single Unit", gbp: round2(40 / 6) }
+    ]
+  },
+  {
+    id: 7, n: "Friends & Family White Sweet Wine", c: "White", abv: 11, inStock: true,
+    desc: "11% Alc · Crisp and approachable sweet white wine with balanced citrus undertones.",
+    img: DIR + "Whitesweetwine.png",
+    options: [
+      { key: "pack6", label: "Pack of 6", gbp: 40 },
+      { key: "unit", label: "Single Unit", gbp: round2(40 / 6) }
+    ]
+  },
+  {
+    id: 8, n: "Varna Semi Sweet Rosé Wine", c: "Rosé", abv: 11, inStock: true,
+    desc: "11% Alc · Elegant semi-sweet rosé wine with crisp strawberry finish.",
+    img: DIR + "varna-semi-sweet-ros.jpg",
+    options: [
+      { key: "pack6", label: "Pack of 6", gbp: 48 },
+      { key: "unit", label: "Single Unit", gbp: round2(48 / 6) }
+    ]
+  },
+  {
+    id: 9, n: "Velito Sparkling Rosé Fruit Wine", c: "Sparkling", abv: 9.5, inStock: true,
+    desc: "9.5% Alc · Fine sparkling fruit wine with bright forest berry aromas.",
+    img: DIR + "velito-sparkling-ros-fruit-wine.jpg",
+    options: [
+      { key: "pack6", label: "Pack of 6", gbp: 35 },
+      { key: "unit", label: "Single Unit", gbp: round2(35 / 6) }
+    ]
+  },
+  {
+    id: 10, n: "Velito Sparkling Red Fruit Wine", c: "Sparkling", abv: 9.5, inStock: true,
+    desc: "9.5% Alc · Crisp and lively red sparkling fruit wine for celebrations.",
+    img: DIR + "velito-sparkling-red-fruit-wine.jpg",
+    options: [
+      { key: "pack6", label: "Pack of 6", gbp: 35 },
+      { key: "unit", label: "Single Unit", gbp: round2(35 / 6) }
+    ]
+  },
+  {
+    id: 12, n: "Friends & Family Sangria (1L)", c: "Sparkling", abv: 9, inStock: true,
+    desc: "9% Alc · 1L · Vibrant red fruit drink with refreshing citrus blend.",
+    img: DIR + "Sangria.png",
+    options: [
+      { key: "pack12", label: "Pack of 12", gbp: 35 },
+      { key: "unit", label: "Single Unit (1L)", gbp: round2(35 / 12) }
+    ]
+  },
+  {
+    id: 13, n: "Eternia Sparkling Red Grape Juice (Bottle)", c: "Non-alcoholic", abv: 0, inStock: false,
+    desc: "0% Alc · Currently out of stock · 100% natural grapes, rich non-alcoholic sparkling red grape juice.",
+    img: DIR + "eternia-sparkling-red-grape-juice-non-alcoholic.jpg",
+    options: [
+      { key: "unit", label: "Bottle", gbp: 12 }
+    ]
+  },
+  {
+    id: 14, n: "Eternia Red Grape Juice (Can)", c: "Non-alcoholic", abv: 0, inStock: false,
+    desc: "0% Alc · Currently out of stock · Chilled single-serve can of 100% natural red grape juice.",
+    img: DIR + "eternia-red-grape-juice-can-non-alcoholic.jpg",
+    options: [
+      { key: "unit", label: "Can", gbp: 8 }
+    ]
+  },
+  {
+    id: 17, n: "Xtaz Vodka Premium", c: "Spirits", abv: 38, inStock: false,
+    desc: "38% Alc · 1.0L · Currently out of stock · Mountain honey vodka.",
+    img: DIR + "xtaz_vodka.png",
+    options: [
+      { key: "unit", label: "Single Unit (1.0L)", gbp: 28 }
+    ]
+  },
+  {
+    id: 18, n: "Xtaz Gin", c: "Spirits", abv: 38, inStock: false,
+    desc: "38% Alc · 1.0L · Currently out of stock · Classic juniper gin.",
+    img: DIR + "xtaz_gin.png",
+    options: [
+      { key: "unit", label: "Single Unit (1.0L)", gbp: 28 }
+    ]
+  }
 ];
 
 let S = {
@@ -373,6 +499,7 @@ let S = {
   sort: "feat",
   q: "",
   cur: "GBP",
+  selectedOpt: {},
   cart: [],
   ageVerified: false,
   termsAccepted: false,
@@ -388,20 +515,19 @@ let S = {
   payMethod: "stripe"
 };
 
+function getActiveOption(p) {
+  const chosenKey = S.selectedOpt[p.id];
+  return p.options.find(o => o.key === chosenKey) || p.options[0];
+}
+
+function selectProductOption(id, optKey, insideModal = false) {
+  S.selectedOpt[id] = optKey;
+  render();
+  if (insideModal) openModal(id);
+}
+
 function imgTag(src, alt, style = "") {
   return `<img src="${src}" alt="${alt}" style="${style}" onerror="this.style.display='none';">`;
-}
-
-function getItemUnitGBP(p, fmtType = 'pack') {
-  if (!p) return 0;
-  if (fmtType === 'single' && p.singleGbp) return p.singleGbp;
-  return p.gbp;
-}
-
-function getItemFormatLabel(p, fmtType = 'pack') {
-  if (!p) return '';
-  if (!p.singleGbp) return p.unit;
-  return fmtType === 'single' ? 'Single Bottle' : p.unit;
 }
 
 function fmt(gbp) {
@@ -457,7 +583,7 @@ function openLegalModal(tab = 'privacy', afterAccept = null) {
             <ul>
               <li><strong>18+ &amp; Challenge 25:</strong> Alcohol is strictly for ages 18+ under the UK Licensing Act 2003. Photo ID may be requested at collection or delivery; alcohol is never left unattended.</li>
               <li><strong>Pickup &amp; Delivery:</strong> Free shop pickup at 4-5 Hodgson Court, Wickford, SS11 8XR, or arranged collection. Delivery covers London, Essex, West Midlands, and Others (please call or text +44 7534 297882 for Others).</li>
-              <li><strong>Orders &amp; Pricing:</strong> Totals reflect your selected items and delivery option; stock is subject to availability.</li>
+              <li><strong>Orders &amp; Pricing:</strong> Totals reflect your selected options (Single Unit or Pack) and delivery option; stock is subject to availability.</li>
               <li>Please drink responsibly — <a href="https://www.drinkaware.co.uk" target="_blank" rel="noopener" style="text-decoration:underline;color:var(--red)">drinkaware.co.uk</a>.</li>
             </ul>
           `}
@@ -509,7 +635,8 @@ function renderReviews() {
   const box = document.getElementById('revList');
   if (!box) return;
   box.innerHTML = list.map(r => {
-    const stars = ''.repeat(Number(r.rating) || 5) + ''.repeat(Math.max(0, 5 - (Number(r.rating) || 5)));
+    const n = Math.max(1, Math.min(5, Number(r.rating) || 5));
+    const stars = '★'.repeat(n) + '☆'.repeat(5 - n);
     return `
       <div class="rev-card">
         <div class="rev-stars">${stars}</div>
@@ -556,8 +683,8 @@ function updateTrackedOrderStatus(orderId, newStatus, paidFlag) {
   return updated;
 }
 
-function getFulfilmentOptions(subtotalGBP, totalPacks) {
-  if (totalPacks === 0) return [];
+function getFulfilmentOptions(subtotalGBP, totalItems) {
+  if (totalItems === 0) return [];
 
   if (S.fulfilMode === 'pickup') {
     return [
@@ -686,73 +813,76 @@ function render() {
     return okC && okQ;
   });
 
-  if (S.sort === 'asc') list.sort((a,b) => a.gbp - b.gbp);
-  if (S.sort === 'desc') list.sort((a,b) => b.gbp - a.gbp);
+  if (S.sort === 'asc') list.sort((a,b) => getActiveOption(a).gbp - getActiveOption(b).gbp);
+  if (S.sort === 'desc') list.sort((a,b) => getActiveOption(b).gbp - getActiveOption(a).gbp);
 
   document.getElementById('cn').textContent = list.length;
   document.getElementById('g').innerHTML = list.map(p => {
-    const hasSingle = Boolean(p.inStock && p.singleGbp);
-    const initFmt = 'pack';
-    const initPrice = getItemUnitGBP(p, initFmt);
+    const opt = getActiveOption(p);
+    const badgeText = p.inStock ? opt.label : 'Out of Stock';
+    const hasChoices = p.inStock && p.options.length > 1;
     return `
-    <article class="card ${p.inStock ? '' : 'oos'}">
-      <div class="stage" onclick="openModal(${p.id})">
-        <span class="bd ${p.inStock ? '' : 'oos-bd'}">${p.bd}</span>
-        ${imgTag(p.img, p.n)}
-      </div>
-      <div class="info">
-        <div class="mt">${p.c} · ${p.unit}${hasSingle ? ` · Single ${fmt(p.singleGbp)}` : ''}</div>
-        <h3>${p.n}</h3>
-        <p class="mt">${p.desc}</p>
-        ${hasSingle ? `
-          <select class="fmt-sel" id="cardFmt_${p.id}" onchange="updateCardPrice(${p.id}, this.value)">
-            <option value="pack" selected>${p.unit} — ${fmt(p.gbp)}</option>
-            <option value="single">Single Bottle — ${fmt(p.singleGbp)}</option>
-          </select>
-        ` : ''}
-        <div class="pr">
-          <div>
-            <b id="cardPrice_${p.id}">${fmt(initPrice)}</b>
-            <small id="cardUnit_${p.id}" style="display:block; font-size:11px;">${p.inStock ? `${S.cur} · ${getItemFormatLabel(p, initFmt)}` : 'Out of Stock'}</small>
-          </div>
-          <button class="add" style="width:auto; padding:8px 14px;" ${p.inStock ? `onclick="addCart(${p.id}, document.getElementById('cardFmt_${p.id}')?.value || 'pack')"` : 'disabled'}>${p.inStock ? 'Add' : 'Out of Stock'}</button>
+      <article class="card ${p.inStock ? '' : 'oos'}">
+        <div class="stage" onclick="openModal(${p.id})">
+          <span class="bd ${p.inStock ? '' : 'oos-bd'}">${badgeText}</span>
+          ${imgTag(p.img, p.n)}
         </div>
-      </div>
-    </article>
-  `;
+        <div class="info">
+          <div class="mt">${p.c} · ${opt.label}</div>
+          <h3>${p.n}</h3>
+          <p class="mt">${p.desc}</p>
+          ${hasChoices ? `
+            <div class="opt-pills">
+              ${p.options.map(o => `
+                <button type="button" class="opt-pill ${o.key === opt.key ? 'on' : ''}" onclick="selectProductOption(${p.id}, '${o.key}', false)">
+                  ${o.label}
+                  <span>${fmt(o.gbp)}</span>
+                </button>
+              `).join('')}
+            </div>
+          ` : ''}
+          <div class="pr">
+            <div>
+              <b>${fmt(opt.gbp)}</b>
+              <small style="display:block; font-size:11px;">${p.inStock ? `${S.cur} · ${opt.label}` : 'Out of Stock'}</small>
+            </div>
+            <button class="add" style="width:auto; padding:8px 14px;" ${p.inStock ? `onclick="addCart(${p.id}, '${opt.key}')"` : 'disabled'}>${p.inStock ? 'Add' : 'Out of Stock'}</button>
+          </div>
+        </div>
+      </article>
+    `;
   }).join('');
 
   renderReviews();
   renderCart();
 }
 
-function updateCardPrice(id, fmtType) {
-  const p = P.find(item => item.id === id);
-  if (!p) return;
-  const priceEl = document.getElementById(`cardPrice_${id}`);
-  const unitEl = document.getElementById(`cardUnit_${id}`);
-  if (priceEl) priceEl.textContent = fmt(getItemUnitGBP(p, fmtType));
-  if (unitEl) unitEl.textContent = `${S.cur} · ${getItemFormatLabel(p, fmtType)}`;
-}
-
-function addCart(id, fmtType = 'pack') {
+function addCart(id, optKey = null) {
   const p = P.find(item => item.id === id);
   if (!p || !p.inStock) return;
-  const chosenFmt = p.singleGbp ? fmtType : 'pack';
-  const key = `${id}__${chosenFmt}`;
-  const row = S.cart.find(i => i.key === key);
+  const opt = optKey
+    ? (p.options.find(o => o.key === optKey) || getActiveOption(p))
+    : getActiveOption(p);
+  const row = S.cart.find(i => i.id === id && i.optKey === opt.key);
   if (row) row.qty += 1;
-  else S.cart.push({ key, id, fmtType: chosenFmt, qty: 1 });
+  else S.cart.push({ id, optKey: opt.key, qty: 1 });
   renderCart();
-  showToast(`Added ${p.n} (${getItemFormatLabel(p, chosenFmt)}) to basket`);
+  showToast(`Added ${p.n} (${opt.label}) to basket`);
 }
 
-function changeQty(key, delta) {
-  const idx = S.cart.findIndex(i => (i.key || `${i.id}__${i.fmtType || 'pack'}`) === key);
+function changeQty(id, optKey, delta) {
+  const idx = S.cart.findIndex(i => i.id === id && i.optKey === optKey);
   if (idx === -1) return;
   S.cart[idx].qty += delta;
   if (S.cart[idx].qty <= 0) S.cart.splice(idx, 1);
   renderCart();
+}
+
+function getCartLineDetails(item) {
+  const p = P.find(prod => prod.id === item.id);
+  if (!p) return null;
+  const opt = p.options.find(o => o.key === item.optKey) || p.options[0];
+  return { p, opt, lineGBP: round2(opt.gbp * item.qty) };
 }
 
 function renderCart() {
@@ -766,7 +896,7 @@ function renderCart() {
   const outOfRangeBox = document.getElementById('vxOutOfRangeNote');
 
   if (!S.cart.length) {
-    listContainer.innerHTML = `<p style="color:var(--mu); padding:22px 0; text-align:center;">Your basket is empty.<br>Select drinks and click <strong>Add</strong> to build your order.</p>`;
+    listContainer.innerHTML = `<p style="color:var(--mu); padding:22px 0; text-align:center;">Your basket is empty.<br>Select Single Unit or Pack and click <strong>Add</strong> to build your order.</p>`;
     vxSection.style.display = 'none';
     outOfRangeBox.style.display = 'none';
     document.getElementById('subT').textContent = fmt(0);
@@ -784,27 +914,24 @@ function renderCart() {
   document.getElementById('deliveryGeoRow').style.display = S.fulfilMode === 'delivery' ? 'grid' : 'none';
 
   listContainer.innerHTML = S.cart.map(item => {
-    const p = P.find(prod => prod.id === item.id);
-    if (!p) return '';
+    const line = getCartLineDetails(item);
+    if (!line) return '';
+    const { p, opt, lineGBP } = line;
     if (p.abv > 0) hasAlcohol = true;
-    const itemFmt = item.fmtType || 'pack';
-    const itemKey = item.key || `${p.id}__${itemFmt}`;
-    const unitGBP = getItemUnitGBP(p, itemFmt);
-    const fmtLabel = getItemFormatLabel(p, itemFmt);
-    subtotalGBP += unitGBP * item.qty;
+    subtotalGBP = round2(subtotalGBP + lineGBP);
     return `
       <div class="ln">
         ${imgTag(p.img, p.n)}
         <div>
           <div style="font-weight:600;font-size:13px;">${p.n}</div>
-          <small style="color:var(--mu);">${fmtLabel} · ${fmt(unitGBP)} each</small>
+          <small style="color:var(--mu);">${opt.label} · ${fmt(opt.gbp)} each</small>
           <div style="display:flex; gap:6px; align-items:center; margin-top:4px;">
-            <button onclick="changeQty('${itemKey}', -1)" style="padding:1px 8px;border:1px solid var(--ln);border-radius:4px;background:#fff;">-</button>
+            <button onclick="changeQty(${p.id}, '${opt.key}', -1)" style="padding:1px 8px;border:1px solid var(--ln);border-radius:4px;background:#fff;">-</button>
             <span style="font-size:13px;font-weight:600;">${item.qty}</span>
-            <button onclick="changeQty('${itemKey}', 1)" style="padding:1px 8px;border:1px solid var(--ln);border-radius:4px;background:#fff;">+</button>
+            <button onclick="changeQty(${p.id}, '${opt.key}', 1)" style="padding:1px 8px;border:1px solid var(--ln);border-radius:4px;background:#fff;">+</button>
           </div>
         </div>
-        <div style="font-weight:700;font-size:13.5px;">${fmt(unitGBP * item.qty)}</div>
+        <div style="font-weight:700;font-size:13.5px;">${fmt(lineGBP)}</div>
       </div>
     `;
   }).join('');
@@ -850,7 +977,7 @@ function renderCart() {
   document.getElementById('subT').textContent = fmt(subtotalGBP);
   document.getElementById('shipLabel').textContent = activeOpt.name;
   document.getElementById('shipT').textContent = activeOpt.gbp === 0 ? 'FREE' : fmt(activeOpt.gbp);
-  document.getElementById('T').textContent = fmt(subtotalGBP + activeOpt.gbp);
+  document.getElementById('T').textContent = fmt(round2(subtotalGBP + activeOpt.gbp));
 
   const pct = Math.min(100, (subtotalGBP / 150) * 100);
   document.getElementById('bi').style.width = pct + '%';
@@ -871,30 +998,32 @@ function beginBasketCheckout() {
 function openModal(id) {
   const p = P.find(item => item.id === id);
   if (!p) return;
-  const hasSingle = Boolean(p.inStock && p.singleGbp);
+  const opt = getActiveOption(p);
+  const hasChoices = p.inStock && p.options.length > 1;
   document.getElementById('md').innerHTML = `
     <button class="x" onclick="ov.classList.remove('on')">×</button>
     <div class="stage">
       ${imgTag(p.img, p.n)}
     </div>
     <div class="bx">
-      <div class="eb" style="color:var(--red);">${p.c} · ${p.unit}${hasSingle ? ` · Single ${fmt(p.singleGbp)}` : ''}</div>
+      <div class="eb" style="color:var(--red);">${p.c} · ${opt.label}</div>
       <h2 style="margin:6px 0 10px;">${p.n}</h2>
-      <b id="mdPrice" style="font-size:24px; color:var(--ink); display:block; margin-bottom:10px;">${fmt(p.gbp)} <small id="mdUnit" style="font-size:13px; font-weight:500; color:var(--mu);">(${p.inStock ? p.unit : 'Out of Stock'})</small></b>
+      <b style="font-size:24px; color:var(--ink); display:block; margin-bottom:10px;">${fmt(opt.gbp)} <small style="font-size:13px; font-weight:500; color:var(--mu);">(${p.inStock ? opt.label : 'Out of Stock'})</small></b>
       <p style="color:var(--mu); margin-bottom:10px;">${p.desc}</p>
-      ${hasSingle ? `
-        <div style="margin-bottom:12px;">
-          <label style="display:block;font-size:12px;font-weight:600;color:var(--mu);margin-bottom:4px;">Choose Option</label>
-          <select id="mdFmt" style="width:100%;padding:9px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);" onchange="const f=this.value; document.getElementById('mdPrice').innerHTML = fmt(getItemUnitGBP(P.find(x=>x.id===${p.id}), f)) + ' <small style=\'font-size:13px;font-weight:500;color:var(--mu)\'>(' + getItemFormatLabel(P.find(x=>x.id===${p.id}), f) + ')</small>'; document.getElementById('mdAddBtn').textContent = 'Add ' + getItemFormatLabel(P.find(x=>x.id===${p.id}), f) + ' to Basket';">
-            <option value="pack" selected>${p.unit} — ${fmt(p.gbp)}</option>
-            <option value="single">Single Bottle — ${fmt(p.singleGbp)}</option>
-          </select>
+      ${hasChoices ? `
+        <div class="opt-pills" style="margin-bottom:12px;">
+          ${p.options.map(o => `
+            <button type="button" class="opt-pill ${o.key === opt.key ? 'on' : ''}" onclick="selectProductOption(${p.id}, '${o.key}', true)">
+              ${o.label}
+              <span>${fmt(o.gbp)}</span>
+            </button>
+          `).join('')}
         </div>
       ` : ''}
       <div style="background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:10px 12px;font-size:12px;color:var(--mu);margin-bottom:14px;">
         <strong style="color:var(--ink);">Pickup or Delivery by Vexon:</strong> Free pickup at Wickford (SS11 8XR) or call to arrange location; Delivery by Vexon across London, Essex, West Midlands &amp; Others.
       </div>
-      <button id="mdAddBtn" class="add" style="padding:14px; font-size:16px;" ${p.inStock ? `onclick="addCart(${p.id}, document.getElementById('mdFmt')?.value || 'pack'); ov.classList.remove('on');"` : 'disabled'}>${p.inStock ? `Add ${p.unit} to Basket` : 'Out of Stock'}</button>
+      <button class="add" style="padding:14px; font-size:16px;" ${p.inStock ? `onclick="addCart(${p.id}, '${opt.key}'); ov.classList.remove('on');"` : 'disabled'}>${p.inStock ? `Add ${opt.label} to Basket` : 'Out of Stock'}</button>
     </div>
   `;
   ov.classList.add('on');
@@ -974,7 +1103,7 @@ function openCustomerInfoStep(sourceLabel) {
         </div>
       ` : ''}
 
-      <form class="co-form" id="coDetailsForm" novalidate onsubmit="event.preventDefault(); saveCustomerInfo('${sourceLabel.replace(/'/g, "\'")}');">
+      <form class="co-form" id="coDetailsForm" novalidate onsubmit="event.preventDefault(); saveCustomerInfo('${sourceLabel.replace(/'/g, "\\'")}');">
         <div>
           <label>Full Name (First &amp; Last Name) *</label>
           <input id="coName" required placeholder="e.g. Alex Ezeonye" value="${S.customerName}" oninput="clearFieldError('coName','coNameErr')">
@@ -993,7 +1122,7 @@ function openCustomerInfoStep(sourceLabel) {
         ${isDelivery ? `
           <div>
             <label>Delivery Location / Region *</label>
-            <select id="coRegion" onchange="S.shipRegion=this.value; openCustomerInfoStep('${sourceLabel.replace(/'/g, "\'")}');">
+            <select id="coRegion" onchange="S.shipRegion=this.value; openCustomerInfoStep('${sourceLabel.replace(/'/g, "\\'")}');">
               <option value="London" ${S.shipRegion === 'London' ? 'selected' : ''}>London</option>
               <option value="Essex" ${S.shipRegion === 'Essex' ? 'selected' : ''}>Essex</option>
               <option value="West Midlands" ${S.shipRegion === 'West Midlands' ? 'selected' : ''}>West Midlands</option>
@@ -1128,22 +1257,19 @@ function saveCustomerInfo(sourceLabel) {
 function openPaymentStep(sourceLabel) {
   S.payMethod = "stripe";
   const totalQty = S.cart.reduce((sum, item) => sum + item.qty, 0);
-  const subtotalGBP = S.cart.reduce((sum, item) => {
-    const p = P.find(prod => prod.id === item.id);
-    return sum + (p ? getItemUnitGBP(p, item.fmtType || 'pack') * item.qty : 0);
-  }, 0);
+  const subtotalGBP = round2(S.cart.reduce((sum, item) => {
+    const line = getCartLineDetails(item);
+    return sum + (line ? line.lineGBP : 0);
+  }, 0));
   const options = getFulfilmentOptions(subtotalGBP, totalQty);
   const activeOpt = options.find(o => o.id === S.shipTier) || options[0];
-  const grandGBP = subtotalGBP + (activeOpt ? activeOpt.gbp : 0);
+  const grandGBP = round2(subtotalGBP + (activeOpt ? activeOpt.gbp : 0));
   const outOfRange = S.fulfilMode === 'delivery' && S.shipRegion === 'Others';
   const amountDisplay = totalQty > 0 ? fmt(grandGBP) : sourceLabel;
 
   const lineBreakdown = S.cart.map(item => {
-    const p = P.find(prod => prod.id === item.id);
-    if (!p) return '';
-    const uPrice = getItemUnitGBP(p, item.fmtType || 'pack');
-    const fLbl = getItemFormatLabel(p, item.fmtType || 'pack');
-    return `${item.qty}x ${p.n} [${fLbl}] (${fmt(uPrice * item.qty)})`;
+    const line = getCartLineDetails(item);
+    return line ? `${item.qty}x ${line.p.n} [${line.opt.label}] (${fmt(line.lineGBP)})` : '';
   }).filter(Boolean).join(', ');
 
   document.getElementById('md').innerHTML = `
@@ -1162,7 +1288,7 @@ function openPaymentStep(sourceLabel) {
         </div>
       ` : ''}
 
-      <form class="co-form" onsubmit="event.preventDefault(); submitOrderTicket('${sourceLabel.replace(/'/g, "\'")}');">
+      <form class="co-form" onsubmit="event.preventDefault(); submitOrderTicket('${sourceLabel.replace(/'/g, "\\'")}', ${grandGBP});">
         <div class="w pay-methods">
           <div class="pay-m on">Stripe Checkout</div>
         </div>
@@ -1182,10 +1308,10 @@ function openPaymentStep(sourceLabel) {
 
 async function submitOrderTicket(sourceLabel, grandGBP) {
   const totalQty = S.cart.reduce((sum, item) => sum + item.qty, 0);
-  const subtotalGBP = S.cart.reduce((sum, item) => {
-    const p = P.find(prod => prod.id === item.id);
-    return sum + (p ? getItemUnitGBP(p, item.fmtType || 'pack') * item.qty : 0);
-  }, 0);
+  const subtotalGBP = round2(S.cart.reduce((sum, item) => {
+    const line = getCartLineDetails(item);
+    return sum + (line ? line.lineGBP : 0);
+  }, 0));
   const options = getFulfilmentOptions(subtotalGBP, totalQty);
   const activeOpt = options.find(o => o.id === S.shipTier) || options[0];
   const repLabel = activeRep ? `${activeRep.name} (/${currentRef})` : 'Direct';
@@ -1198,12 +1324,21 @@ async function submitOrderTicket(sourceLabel, grandGBP) {
     : 'Ticket Created · Awaiting Stripe Webhook';
 
   const itemsText = S.cart.map(item => {
-    const p = P.find(prod => prod.id === item.id);
-    if (!p) return '';
-    const uPrice = getItemUnitGBP(p, item.fmtType || 'pack');
-    const fLbl = getItemFormatLabel(p, item.fmtType || 'pack');
-    return `${item.qty}x ${p.n} [${fLbl}] (${fmt(uPrice * item.qty)})`;
+    const line = getCartLineDetails(item);
+    return line ? `${item.qty}x ${line.p.n} [${line.opt.label}] (${fmt(line.lineGBP)})` : '';
   }).filter(Boolean).join('; ') || sourceLabel;
+
+  const serializedItems = S.cart.map(item => {
+    const line = getCartLineDetails(item);
+    return line ? {
+      id: line.p.id,
+      name: line.p.n,
+      option: line.opt.label,
+      optKey: line.opt.key,
+      qty: item.qty,
+      unitGBP: line.opt.gbp
+    } : null;
+  }).filter(Boolean);
 
   const fulfilmentText = S.fulfilMode === 'pickup'
     ? (S.shipTier === 'pickup_shop' ? `Pickup @ Vexon Shop (${SHOP_ADDRESS})` : 'Pickup — Call to Arrange Location')
@@ -1276,7 +1411,7 @@ async function submitOrderTicket(sourceLabel, grandGBP) {
           customerEmail: S.customerEmail,
           customerPhone: S.customerPhone,
           fulfilment: fulfilmentText,
-          items: S.cart,
+          items: serializedItems,
           currency: S.cur,
           amountGBP: grandGBP,
           rep: repLabel
